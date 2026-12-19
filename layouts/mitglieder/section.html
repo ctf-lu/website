@@ -1,0 +1,112 @@
+{{/* Seite für Mitglieder. Texte: content/mitglieder/_index.<sprache>.md, Börse: data/boerse.yaml, Formularlinks: data/links.yaml.
+     Reihenfolge: Kopf mit den häufigsten Erledigungen, Gartenberatung, Börse, Vorteile, Fragen.
+     Ist ein Formular noch "#", führen die Links zum Kontakt im Fuß. Die Anker (#beratung, #boerse, #rabatt …) nutzt auch das Menü. */}}
+{{ define "main" }}
+{{- $p := .Params }}
+{{- $l := site.Language.Lang }}
+{{- $tel := printf `<a href="%s" class="num">%s</a>` site.Params.telefonLink site.Params.telefon | safeHTML }}
+
+<section class="page-head lav">
+<div class="wrap stack" style="gap:2rem">
+<div class="mg-kopf">
+<div class="stack" style="gap:1rem">
+<h1 class="h2-lead">{{ .Title }}</h1>
+<p class="lede">{{ $p.intro }}</p>
+</div>
+{{- $b := partial "bild.html" (dict "src" "images/topfpflanze.png" "w" 420) }}
+<img class="mg-kopf-bild" src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="">
+</div>
+<div id="schnell" class="stack" style="gap:0.9rem">
+<h2 class="kicker">{{ $p.schnell_titel }}</h2>
+<ul class="schnell">
+{{- range $p.schnell }}
+<li><a href="{{ with .ziel }}{{ . }}{{ else }}{{ partial "formular.html" (dict "key" .form) }}{{ end }}"><b>{{ .titel }}</b><span>{{ .text }}</span></a></li>
+{{- end }}
+</ul>
+<a href="#fragen" class="more" style="align-self:flex-start"><span>{{ $p.fragen_link }}</span></a>
+</div>
+</div>
+</section>
+
+{{/* Gartenberatung */}}
+{{- with $p.beratung }}
+<section id="beratung" class="band beratung" aria-labelledby="beratung-titel">
+<div class="wrap split">
+{{- $b := partial "bild.html" (dict "src" "images/gaertner-zu-zweit.png" "w" 640) }}
+<div class="ber-bild"><img src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="" loading="lazy"></div>
+<div class="stack ber-text">
+<p class="kicker">{{ .kicker }}</p>
+<h2 class="h2-lead" id="beratung-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+<div class="join-cta"><a href="{{ partial "formular.html" (dict "key" "gartenberatung") }}" class="btn btn-green btn-gross">{{ .knopf }}</a><span class="tel">{{ T "rather_phone" }}&nbsp;{{ $tel }}</span></div>
+</div>
+</div>
+</section>
+{{- end }}
+
+{{/* Kleingärtnerbörse: Farbe der Karte = Art der Anzeige */}}
+{{- with $p.boerse }}
+{{- $knopf := .interesse }}
+<section id="boerse" class="band" aria-labelledby="boerse-titel">
+<div class="wrap stack" style="gap:2rem">
+<div class="boerse-kopf">
+<div class="stack" style="gap:0.8rem;max-width:40rem">
+<h2 class="h2" id="boerse-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+</div>
+<a href="{{ partial "formular.html" (dict "key" "kleingaertnerboerse") }}" class="btn btn-outline">{{ .knopf }}</a>
+</div>
+{{- if hugo.Data.boerse.beispieldaten }}<p class="sample-note">{{ T "b_sample" }}</p>{{ end }}
+<ul class="anzeigen">
+{{- range sort hugo.Data.boerse.anzeigen "datum" "desc" }}
+{{- $tx := or (index . $l) .de }}
+<li class="anzeige az-{{ .art }}"{{ if not (index . $l) }} lang="de"{{ end }}>
+<p class="az-art"><span>{{ T (printf "b_%s" .art) }}</span>{{ with .preis }}<b class="num">{{ . }}</b>{{ end }}</p>
+<h3>{{ $tx.titel }}</h3>
+<p>{{ $tx.text }}</p>
+<p class="az-fuss"><span>{{ .ort }} · <time datetime="{{ .datum }}">{{ time.Format ":date_medium" .datum }}</time></span>
+<a href="{{ partial "formular.html" (dict "key" "kleingaertnerboerse") }}" class="more"><span>{{ $knopf }}</span></a></p>
+</li>
+{{- end }}
+</ul>
+</div>
+</section>
+{{- end }}
+
+{{/* Vorteile: kurz, vier nebeneinander */}}
+{{- with $p.vorteile }}
+<section id="vorteile" class="band vorteile-band" aria-labelledby="vorteile-titel">
+<div class="wrap stack" style="gap:2rem">
+<h2 class="h2" id="vorteile-titel">{{ .titel }}</h2>
+<ul class="vorteile">
+{{- range .liste }}
+<li id="{{ .id }}">
+<div class="vt-bild" aria-hidden="true">
+{{- if eq .id "heft" }}<span class="vt-hefte">{{ range slice "07" "08" }}{{ partial "menue-bild.html" (dict "src" (printf "images/magazin-%s.jpg" .) "w" 220) }}{{ end }}</span>
+{{- else }}{{ partial "menue-bild.html" (dict "src" .bild "w" 260) }}{{ end }}
+</div>
+<h3>{{ .titel | safeHTML }}</h3>
+<p>{{ .text }}</p>
+{{- if .link }}<a href="{{ if .ziel }}{{ .ziel }}{{ else if .form }}{{ partial "formular.html" (dict "key" .form) }}{{ else }}{{ partial "ziel.html" .seite }}{{ end }}" class="more"><span>{{ .link }}</span></a>{{ end }}
+</li>
+{{- end }}
+</ul>
+</div>
+</section>
+{{- end }}
+
+{{/* Häufige Fragen. Ein Link auf #<id> klappt die Frage auf (site.js). */}}
+{{- with $p.fragen }}
+<section id="fragen" class="band fragen-band" aria-labelledby="fragen-titel">
+<div class="wrap"><div class="stack" style="gap:1.6rem;max-width:52rem">
+<h2 class="h2" id="fragen-titel">{{ .titel }}</h2>
+<div class="fragen">
+{{- range .liste }}
+<details id="{{ .id }}"><summary><h3>{{ .frage }}</h3></summary><div class="antwort">{{ .antwort | markdownify }}
+{{- if .kontakt }}<p class="sl-kontakt">{{ $tel }} <span class="muted">({{ T "hours" }})</span><br>{{ partial "email.html" (dict) }}</p>{{ end }}</div></details>
+{{- end }}
+</div>
+</div></div>
+</section>
+{{- end }}
+{{ end }}

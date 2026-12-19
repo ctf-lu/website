@@ -201,3 +201,9 @@ t_anmeldung_ja: Merci de t’inscrire à l’avance.
 t_anmeldung_nein: Pas besoin de t’inscrire, passe simplement.
 t_kontakt_anmeldung: Inscription et questions
 t_kontakt_fragen: Pour toute question
+# Page pour les membres
+on_this_page: Sur cette page
+b_verkauf: À vendre
+b_tausch: À échanger
+b_verschenken: À donner
+b_sample: "Exemples : les vraies annonces suivront."

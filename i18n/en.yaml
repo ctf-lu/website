@@ -201,3 +201,9 @@ t_anmeldung_ja: Please sign up in advance.
 t_anmeldung_nein: No need to sign up, just come along.
 t_kontakt_anmeldung: Sign-up and questions
 t_kontakt_fragen: Questions
+# Members' page
+on_this_page: On this page
+b_verkauf: For sale
+b_tausch: To swap
+b_verschenken: Free to a good home
+b_sample: "Sample listings: the real ones will follow."

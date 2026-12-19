@@ -13,6 +13,8 @@ The website of the Liga Gaart an Heem, built with [Hugo](https://gohugo.io). Hug
 | Photos in the strip under the welcome | `data/fotos.yaml` |
 | Sections (search, map, section pages) | `data/sektionen.yaml` |
 | Jotform / shop / social media links | `data/links.yaml` |
+| Kleingärtnerbörse listings (sample data for now) | `data/boerse.yaml` |
+| Members' page texts and questions | `content/mitglieder/_index.<language>.md` |
 | Homepage texts | `content/_index.de.md`, `_index.fr.md`, `_index.en.md` |
 | Landing page texts | `content/<page>/_index.<language>.md` |
 | Buttons, menu and footer texts | `i18n/de.yaml`, `fr.yaml`, `en.yaml` |

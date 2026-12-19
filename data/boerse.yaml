@@ -1,0 +1,45 @@
+# Kleingärtnerbörse: Anzeigen von Mitgliedern.
+# BEISPIELDATEN: Solange "beispieldaten: true" steht, zeigt die Seite einen Hinweis. Die echten Anzeigen kommen später über ein Formular.
+# art: verkauf, tausch oder verschenken. preis nur bei verkauf. ort: Ort oder Verein, ohne Namen von Personen.
+# Fehlen fr/en, wird der deutsche Text gezeigt.
+beispieldaten: true
+anzeigen:
+  - art: verschenken
+    datum: 2026-12-16
+    ort: Bettembourg
+    de: { titel: "Rhabarber-Ableger", text: "Drei kräftige Stücke von einer alten, sehr ertragreichen Sorte. Im März abzuholen, gern mit eigenem Spaten." }
+    fr: { titel: "Rejets de rhubarbe", text: "Trois beaux morceaux d’une ancienne variété très productive. À venir chercher en mars, de préférence avec ta bêche." }
+    en: { titel: "Rhubarb crowns", text: "Three strong pieces of an old, very productive variety. Collect in March, ideally with your own spade." }
+  - art: verkauf
+    preis: "60 €"
+    datum: 2026-12-14
+    ort: Differdange
+    de: { titel: "Elektro-Häcksler", text: "Gut erhalten, zwei Saisons benutzt, schafft Äste bis 4 cm. Mit Auffangbox." }
+    fr: { titel: "Broyeur électrique", text: "Bon état, utilisé deux saisons, broie des branches jusqu’à 4 cm. Avec bac." }
+    en: { titel: "Electric garden shredder", text: "Good condition, used for two seasons, handles branches up to 4 cm. Comes with collection box." }
+  - art: tausch
+    datum: 2026-12-12
+    ort: Ettelbruck
+    de: { titel: "Feuerbohnen-Saatgut", text: "Aus eigener Ernte, rot blühend. Ich tausche gern gegen Tomatensamen, am liebsten alte Sorten." }
+    fr: { titel: "Graines de haricots d’Espagne", text: "De ma propre récolte, fleurs rouges. À échanger contre des graines de tomates, idéalement des variétés anciennes." }
+    en: { titel: "Runner bean seeds", text: "From my own harvest, red-flowering. Happy to swap for tomato seeds, old varieties preferred." }
+  - art: verkauf
+    preis: "25 €"
+    datum: 2026-12-10
+    ort: Esch-sur-Alzette
+    de: { titel: "Regentonne, 300 Liter", text: "Mit Deckel und Auslaufhahn, dunkelgrün. Muss abgeholt werden." }
+    fr: { titel: "Récupérateur d’eau, 300 litres", text: "Avec couvercle et robinet, vert foncé. À venir chercher." }
+    en: { titel: "Rain barrel, 300 litres", text: "With lid and tap, dark green. Collection only." }
+  - art: verschenken
+    datum: 2026-12-08
+    ort: Mamer
+    de: { titel: "Tontöpfe in allen Größen", text: "Rund 40 Stück, vom Anzuchttopf bis zum großen Kübel. Einfach vorbeikommen und mitnehmen, was du brauchst." }
+    fr: { titel: "Pots en terre cuite de toutes tailles", text: "Une quarantaine, du petit pot à semis au grand bac. Passe prendre ce dont tu as besoin." }
+    en: { titel: "Clay pots in all sizes", text: "Around 40, from seedling pots to large tubs. Just drop by and take what you need." }
+  - art: verkauf
+    preis: "150 €"
+    datum: 2026-12-03
+    ort: Diekirch
+    de: { titel: "Gewächshaus, 2 × 3 Meter", text: "Alurahmen mit Hohlkammerplatten, alles vollständig. Abbau gern gemeinsam mit dir." }
+    fr: { titel: "Serre, 2 × 3 mètres", text: "Cadre en aluminium et plaques alvéolaires, complète. On peut la démonter ensemble." }
+    en: { titel: "Greenhouse, 2 × 3 metres", text: "Aluminium frame with polycarbonate panels, complete. Happy to take it down together with you." }

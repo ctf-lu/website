@@ -339,3 +339,11 @@ if (finderBox) {
   if (start) { ort.value = start; ladeOrte().then(() => form.requestSubmit()); }
   else if (finderBox.hasAttribute('data-alle')) zeige(null);
 }
+
+// Häufige Fragen: ein Link auf #frage klappt die passende Frage auf
+function frageAuf() {
+  const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+}
+window.addEventListener('hashchange', frageAuf);
+frageAuf();

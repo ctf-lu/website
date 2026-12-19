@@ -200,3 +200,9 @@ t_anmeldung_ja: Bitte melde dich vorher an.
 t_anmeldung_nein: Keine Anmeldung nötig, komm einfach vorbei.
 t_kontakt_anmeldung: Anmeldung und Fragen
 t_kontakt_fragen: Bei Fragen
+# Seite für Mitglieder
+on_this_page: Auf dieser Seite
+b_verkauf: Zu verkaufen
+b_tausch: Zum Tauschen
+b_verschenken: Zu verschenken
+b_sample: "Beispieldaten: Die echten Anzeigen folgen."

@@ -62,27 +62,27 @@
 <div class="gruppe">
 <h3>{{ T "m_vorteile" }}</h3>
 <ul class="nur-mobil">
-<li><a href="{{ $url.mitglieder }}">{{ T "m_vorteile" }}</a></li>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "digitale_ausgabe" "seite" $mitglieder) }}"><span>{{ T "m_digital_abo" | safeHTML }}</span></a></li>
+<li><a href="{{ (partial "menue-ziel.html" (dict "seite" $mitglieder "anker" "vorteile")) }}">{{ T "m_vorteile" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "digitale_ausgabe" "seite" $mitglieder "anker" "heft") }}"><span>{{ T "m_digital_abo" | safeHTML }}</span></a></li>
 </ul>
 <ul class="nur-desktop-liste">
-<li><a href="{{ $url.mitglieder }}"><span>{{ T "m_magazin" | safeHTML }}</span></a></li>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "gartenberatung" "seite" $mitglieder) }}">{{ T "m_beratung" }}</a></li>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "kleingaertnerboerse" "seite" $mitglieder) }}">{{ T "m_boerse" }}</a></li>
-<li><a href="{{ $url.mitglieder }}">{{ T "m_partner" }}</a></li>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "mitgliederreise" "seite" $mitglieder) }}">{{ T "m_reise" }}</a></li>
+<li><a href="{{ (partial "menue-ziel.html" (dict "seite" $mitglieder "anker" "heft")) }}"><span>{{ T "m_magazin" | safeHTML }}</span></a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "gartenberatung" "seite" $mitglieder "anker" "beratung") }}">{{ T "m_beratung" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "kleingaertnerboerse" "seite" $mitglieder "anker" "boerse") }}">{{ T "m_boerse" }}</a></li>
+<li><a href="{{ (partial "menue-ziel.html" (dict "seite" $mitglieder "anker" "partner")) }}">{{ T "m_partner" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "mitgliederreise" "seite" $mitglieder "anker" "reise") }}">{{ T "m_reise" }}</a></li>
 </ul>
 </div>
 <div class="gruppe">
 <h3>{{ T "m_service" }}</h3>
 <ul>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "adresse_aendern" "seite" $mitglieder) }}">{{ T "m_adresse" }}</a></li>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "mitglied_uebertragen" "seite" $mitglieder) }}">{{ T "m_sektion_wechseln" }}</a></li>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "shop" "seite" $mitglieder) }}">{{ T "m_shop" }}</a></li>
-<li><a href="{{ $url.mitglieder }}">{{ T "m_faq" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "adresse_aendern" "seite" $mitglieder "anker" "schnell") }}">{{ T "m_adresse" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "mitglied_uebertragen" "seite" $mitglieder "anker" "schnell") }}">{{ T "m_sektion_wechseln" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "shop" "seite" $mitglieder "anker" "shop") }}">{{ T "m_shop" }}</a></li>
+<li><a href="{{ (partial "menue-ziel.html" (dict "seite" $mitglieder "anker" "fragen")) }}">{{ T "m_faq" }}</a></li>
 </ul>
 </div>
-<a href="{{ partial "menue-ziel.html" (dict "form" "digitale_ausgabe" "seite" $mitglieder) }}" class="duo duo-lav nur-desktop">
+<a href="{{ partial "menue-ziel.html" (dict "form" "digitale_ausgabe" "seite" $mitglieder "anker" "heft") }}" class="duo duo-lav nur-desktop">
 <span class="duo-tag">{{ T "m_neu" }}</span>
 <span class="faecher" aria-hidden="true">{{ range slice "01" "06" "07" }}{{ partial "menue-bild.html" (dict "src" (printf "images/magazin-%s.jpg" .) "w" 240) }}{{ end }}</span>
 <h4>{{ T "m_digital_titel" }}</h4>

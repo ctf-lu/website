@@ -132,3 +132,71 @@
 .join-band{background:var(--peach-soft);padding-block:clamp(3rem,7vw,5rem);margin-bottom:0}
 .join-band .tel{font-family:var(--display);font-weight:500}
 .finder .check input{flex:none;width:1.3rem;height:1.3rem;min-height:0;padding:0;border-radius:4px;border:0}
+
+/* ---------- Seite für Mitglieder (Farbe laut Stilvorlage: Lavendel) ---------- */
+.page-head.lav{background:var(--lavender)}
+.mg-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem}
+.mg-kopf > .stack{max-width:44rem}
+.mg-kopf-bild{flex:none;width:clamp(6rem,12vw,9rem);height:auto}
+@media (max-width:640px){.mg-kopf-bild{display:none}}
+.kicker{margin:0;font-family:var(--display);font-weight:600;font-size:0.95rem;line-height:1.3;letter-spacing:0.1em;text-transform:uppercase}
+
+/* Schnell erledigt: weiße Karten auf dem Lavendel-Kopf */
+.schnell{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
+.schnell a{display:flex;flex-direction:column;gap:0.25rem;height:100%;padding:1.2rem 3rem 1.25rem 1.4rem;border-radius:var(--r-ui);background:var(--white);text-decoration:none;position:relative;transition:transform .2s ease-out,box-shadow .2s ease-out}
+.schnell a::after{content:"";position:absolute;right:1.2rem;top:50%;width:1.2rem;height:1.2rem;margin-top:-0.6rem;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transition:transform .2s ease-out}
+.schnell a:hover{color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(43,38,34,0.35)}
+.schnell a:hover::after{transform:translateX(3px)}
+.schnell b{font-family:var(--display);font-size:1.2rem;line-height:1.25}
+.schnell span{color:var(--muted);font-size:1rem;line-height:1.4}
+
+/* Gartenberatung: das eine Farbband der Seite */
+.beratung{background:var(--mint)}
+.ber-bild{flex:1 1 260px;max-width:340px;margin-inline:auto}
+.ber-bild img{width:100%;height:auto;display:block}
+.ber-text{flex:1 1 440px;min-width:0;gap:1rem}
+.beratung .lede{max-width:36rem}
+.btn-gross{font-size:1.2rem;padding:1rem 2.3rem;min-height:58px}
+
+/* Kleingärtnerbörse: Farbe nach Art (verschenken Salbei, verkaufen Aprikose, tauschen Lavendel) */
+.boerse-kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 2rem}
+.anzeigen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.25rem}
+.anzeige{display:flex;flex-direction:column;gap:0.55rem;border-radius:var(--r-ui);padding:1.4rem 1.5rem 1.1rem;background:var(--mint-soft)}
+.anzeige.az-verkauf{background:var(--peach-soft)}
+.anzeige.az-tausch{background:var(--lavender-soft)}
+.anzeige h3{font-size:1.3rem;line-height:1.2}
+.anzeige > p{margin:0}
+.az-art{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-family:var(--display)}
+.az-art span{font-weight:600;font-size:0.92rem;letter-spacing:0.08em;text-transform:uppercase}
+.az-art b{font-size:1.35rem}
+.az-fuss{margin-top:auto!important;padding-top:0.6rem;border-top:2px dotted var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1rem;font-family:var(--display);font-size:1rem}
+
+/* Vorteile: vier schmale Spalten, Bild oben */
+.vorteile-band{padding-top:0}
+.vorteile{list-style:none;margin:0;padding:2rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:2rem 2.5rem;border-top:2px dotted var(--rule)}
+.vorteile li{display:flex;flex-direction:column;gap:0.5rem}
+.vt-bild{height:6.5rem;display:flex;align-items:flex-end;margin-bottom:0.4rem}
+.vt-bild img{max-height:6.5rem;width:auto;height:auto;max-width:7rem}
+.vt-hefte{position:relative;display:block;width:7rem;height:6.5rem}
+.vt-hefte img{position:absolute;width:4.2rem;height:auto;max-height:none;border-radius:4px;box-shadow:0 6px 14px rgba(43,38,34,0.18)}
+.vt-hefte img:first-child{left:0;top:0.6rem;transform:rotate(-7deg)}
+.vt-hefte img:last-child{left:2.4rem;top:0.2rem;transform:rotate(5deg)}
+.vorteile h3{font-size:1.3rem;line-height:1.2}
+.vorteile p{margin:0}
+.vorteile .more{align-self:flex-start;margin-top:auto}
+
+/* Häufige Fragen: aufklappbar */
+.fragen-band{padding-top:0}
+.fragen{border-top:2px dotted var(--rule)}
+.fragen details{border-bottom:2px dotted var(--rule);scroll-margin-top:6rem}
+.fragen summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px;padding:1.1rem 0;cursor:pointer;list-style:none}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary h3{font-size:1.2rem;line-height:1.3;font-weight:600}
+.fragen summary::after{content:"+";flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--lavender-soft);font-family:var(--display);font-size:1.5rem;line-height:1;transition:transform .2s ease-out}
+.fragen details[open] summary::after{transform:rotate(45deg)}
+.fragen summary:hover h3{text-decoration:underline;text-underline-offset:0.2em}
+.antwort{padding:0 0 1.3rem;max-width:42rem}
+.antwort p{margin:0 0 0.6em}
+.sl-kontakt{font-family:var(--display);font-weight:600}
+.sl-kontakt a{display:inline-flex;min-height:36px;align-items:center}
+@media (prefers-reduced-motion:reduce){.fragen summary::after,.schnell a,.schnell a::after{transition:none}.schnell a:hover{transform:none}}
