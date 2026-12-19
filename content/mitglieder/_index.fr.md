@@ -2,7 +2,7 @@
 title: "Pour les membres"
 url: /fr/membres/
 # Brouillon de Claude, à relire. [?] = encore à clarifier.
-intro: "Contents de te compter parmi nous ! Avec ton adhésion, tu fais vivre une tradition née en 1926 et tu aides à créer et entretenir des jardins partout au Luxembourg. Merci !"
+intro: "Depuis 1926, nos membres font en sorte que des jardins naissent et soient entretenus partout au Luxembourg. Avec ton adhésion, tu en fais partie."
 schnell_titel: Que veux-tu faire aujourd’hui ?
 
 schnell:

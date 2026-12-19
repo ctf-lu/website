@@ -2,7 +2,7 @@
 title: "For members"
 url: /en/members/
 # Draft by Claude, to be checked. [?] = still to clarify.
-intro: "We’re glad you’re with us! Your membership keeps a tradition alive that began in 1926, and helps gardens grow and be cared for all over Luxembourg. Thank you!"
+intro: "Since 1926, our members have helped gardens grow and be cared for all over Luxembourg. With your membership, you’re part of that."
 schnell_titel: What would you like to do today?
 
 schnell:

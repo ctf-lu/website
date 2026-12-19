@@ -3,7 +3,7 @@ title: "Für Mitglieder"
 url: /mitglieder/
 # Texte der Seite für Mitglieder. Aufbau: layouts/mitglieder/section.html, Börse-Anzeigen: data/boerse.yaml.
 # [?] = noch zu klären, bitte vor dem Livegang ersetzen.
-intro: "Schön, dass du dabei bist! Mit deiner Mitgliedschaft hältst du eine Tradition lebendig, die 1926 begann, und hilfst mit, dass überall in Luxemburg Gärten entstehen und gepflegt werden. Danke dafür!"
+intro: "Seit 1926 sorgen unsere Mitglieder dafür, dass überall in Luxemburg Gärten entstehen und gepflegt werden. Mit deiner Mitgliedschaft bist du ein Teil davon."
 schnell_titel: Was möchtest du heute erledigen?
 
 # Kacheln oben im Kopf. ziel: "#abschnitt" auf dieser Seite, oder form: ein Formular aus data/links.yaml.
