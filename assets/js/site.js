@@ -100,37 +100,58 @@ addEventListener('load', () => setTimeout(() => {
   if (!mobil()) nav.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
 }, 300));
 
-// Foto-Streifen: rastet auf jedem Foto ein, Zähler, Pfeile (auch Pfeiltasten), mit der Maus ziehen, per Touch wischen
+// Foto-Streifen ohne Ende: die Fotos stehen dreimal hintereinander (Kopien davor und dahinter),
+// man startet in der Mitte. Kommt man an eine Kopie, springt der Streifen unbemerkt zurück in die Mitte.
+// Rastet auf jedem Foto ein, Zähler, Pfeile (auch Pfeiltasten), mit der Maus ziehen, per Touch wischen.
 document.querySelectorAll('.strip').forEach(strip => {
-  const box = strip.querySelector('.carousel'), items = [...strip.querySelectorAll('.tile')];
+  const box = strip.querySelector('.carousel'), track = strip.querySelector('.track');
+  const originals = [...track.querySelectorAll('.tile')], n = originals.length;
   const prev = strip.querySelector('[data-dir="-1"]'), next = strip.querySelector('[data-dir="1"]');
   const cur = strip.querySelector('.cur');
-  strip.querySelector('.tot').textContent = items.length;
-  const centre = () => box.scrollLeft + box.clientWidth / 2;
-  const current = () => items.reduce((best, el, i) => Math.abs(el.offsetLeft + el.offsetWidth / 2 - centre()) < Math.abs(items[best].offsetLeft + items[best].offsetWidth / 2 - centre()) ? i : best, 0);
-  const go = i => {
-    i = Math.max(0, Math.min(items.length - 1, i));
-    const el = items[i];
-    box.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  strip.querySelector('.tot').textContent = n;
+  if (n > 1) {
+    const copy = el => { const c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; c.querySelectorAll('img').forEach(i => { i.alt = ''; i.loading = 'lazy'; }); return c; };
+    originals.slice().reverse().forEach(el => track.prepend(copy(el)));
+    originals.forEach(el => track.append(copy(el)));
+  }
+  const items = [...track.querySelectorAll('.tile')], first = n > 1 ? n : 0;
+  const centreOf = el => el.offsetLeft + el.offsetWidth / 2;
+  const current = () => { const c = box.scrollLeft + box.clientWidth / 2; return items.reduce((best, el, i) => Math.abs(centreOf(el) - c) < Math.abs(centreOf(items[best]) - c) ? i : best, 0); };
+  let ziel = first, bis = 0; // wohin die Pfeile gerade unterwegs sind (damit schnelle Klicks nicht verloren gehen)
+  const go = (i, instant) => {
+    i = ziel = Math.max(0, Math.min(items.length - 1, i));
+    bis = Date.now() + 1000;
+    box.scrollTo({ left: centreOf(items[i]) - box.clientWidth / 2, behavior: instant || reduce ? 'auto' : 'smooth' });
+  };
+  // Aus einer Kopie zurück zum gleichen Foto in der Mitte springen (ohne Bewegung)
+  const recentre = () => {
+    if (n < 2 || drag) return;
+    const i = current();
+    if (i >= first && i < first + n) return;
+    const shift = centreOf(items[first]) - centreOf(items[0]);
+    box.style.scrollSnapType = 'none';
+    box.scrollLeft += i < first ? shift : -shift;
+    requestAnimationFrame(() => { box.style.scrollSnapType = ''; });
   };
   const update = () => {
-    const i = current();
-    cur.textContent = i + 1;
-    prev.setAttribute('aria-disabled', i === 0);
-    next.setAttribute('aria-disabled', i === items.length - 1);
+    // Noch unterwegs zum Ziel? Dann später nachsehen.
+    if (Date.now() < bis && current() !== ziel) { clearTimeout(t); t = setTimeout(update, 120); return; }
+    recentre();
+    ziel = current();
+    cur.textContent = (ziel % n) + 1;
   };
-  prev.addEventListener('click', () => go(current() - 1));
-  next.addEventListener('click', () => go(current() + 1));
+  prev.addEventListener('click', () => go(ziel - 1));
+  next.addEventListener('click', () => go(ziel + 1));
   box.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(ziel + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(ziel - 1); }
   });
-  let t; box.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+  let t; box.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 120); }, { passive: true });
   let drag = null;
   box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, s: box.scrollLeft }; box.classList.add('dragging'); box.setPointerCapture(e.pointerId); });
   box.addEventListener('pointermove', e => { if (drag) box.scrollLeft = drag.s - (e.clientX - drag.x); });
   ['pointerup', 'pointercancel'].forEach(type => box.addEventListener(type, () => { if (!drag) return; drag = null; box.classList.remove('dragging'); go(current()); }));
-  go(0); update();
+  go(first, true); update();
 });
 
 // E-Mail-Adressen zusammensetzen (im HTML stehen sie rückwärts, damit Spam-Roboter sie nicht finden)
