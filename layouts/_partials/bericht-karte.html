@@ -3,6 +3,6 @@
 {{ $farben := slice "mint" "peach" "lav" }}
 <a href="{{ $p.RelPermalink }}" class="story ev-{{ index $farben (mod .i 3) }}"{{ if $p.Params.fallback }} lang="de"{{ end }}>
 {{- with $b.bild }}{{ $img := partial "bild.html" (dict "src" . "w" 800) }}<img src="{{ $img.url }}" alt="" width="{{ $img.w }}" height="{{ $img.h }}" loading="lazy">{{ end }}
-<span class="when">{{ time.Format ":date_long" $b.datum }}{{ with $b.sektion }} · {{ . }}{{ end }}</span>
+<span class="when">{{ time.Format ":date_long" $b.datum }}{{ with $b.sektion }} · {{ strings.TrimPrefix "Sektion " . }}{{ end }}</span>
 <h3>{{ $p.Title }}</h3>
 </a>

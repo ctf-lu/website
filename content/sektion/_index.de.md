@@ -1,4 +1,4 @@
 ---
-title: Alle Sektionen
-intro: "Unsere Sektionen im ganzen Land, sortiert nach Gemeinde."
+title: Alle Vereine
+intro: "Unsere Vereine im ganzen Land, sortiert nach Gemeinde."
 ---

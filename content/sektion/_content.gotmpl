@@ -3,7 +3,7 @@
 {{ range hugo.Data.sektionen.sektionen }}
   {{ $.AddPage (dict
       "path" (urlize (strings.TrimPrefix "Sektion " .name))
-      "title" .name
+      "title" (strings.TrimPrefix "Sektion " .name)
       "params" (dict "sektion" .)
   ) }}
 {{ end }}

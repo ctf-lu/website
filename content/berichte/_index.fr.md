@@ -1,3 +1,3 @@
 ---
-title: "Reportages des sections"
+title: "Reportages des associations"
 ---

@@ -18,7 +18,7 @@
   {{ with .breite }}{{ $la = . }}{{ end }}{{ with .laenge }}{{ $lo = . }}{{ end }}
   {{ $seite := site.GetPage (printf "/sektion/%s" $slug) }}
   {{ $liste = $liste | append (dict
-      "name" .name "slug" $slug "ort" (.ort | default "") "gemeinde" (.gemeinde | default "")
+      "name" (strings.TrimPrefix "Sektion " .name) "intern" .name "slug" $slug "ort" (.ort | default "") "gemeinde" (.gemeinde | default "")
       "la" $la "lo" $lo "zentral" (.zentral | default false)
       "kg" (.kleingaerten | default false) "gg" (.gemeinschaftsgarten | default false)
       "url" (cond (ne $seite nil) $seite.RelPermalink "#")

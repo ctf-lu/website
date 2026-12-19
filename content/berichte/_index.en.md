@@ -1,3 +1,3 @@
 ---
-title: "Stories from the sections"
+title: "Stories from the clubs"
 ---

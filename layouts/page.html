@@ -9,7 +9,7 @@
 <a href="{{ .Parent.RelPermalink }}" class="more back"><span>{{ if .Params.termin }}{{ T "back_events" }}{{ else }}{{ T "back_stories" }}{{ end }}</span></a>
 <p class="when">
 {{- with .Params.termin }}{{ partial "datum.html" (dict "von" .datum "bis" .datum_bis) }}{{ with .uhrzeit }}, {{ . }}{{ end }}{{ with .ort }} · {{ . }}{{ end }}{{ end }}
-{{- with .Params.bericht }}{{ time.Format ":date_long" .datum }}{{ with .sektion }} · {{ . }}{{ end }}{{ end }}
+{{- with .Params.bericht }}{{ time.Format ":date_long" .datum }}{{ with .sektion }} · {{ strings.TrimPrefix "Sektion " . }}{{ end }}{{ end }}
 </p>
 <h1 class="h2-lead">{{ .Title }}</h1>
 {{ with $tx.kurz }}<p class="lede">{{ . }}</p>{{ end }}

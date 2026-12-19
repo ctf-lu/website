@@ -29,7 +29,7 @@
 {{- end }}
 </div>
 
-{{- $name := .Title }}
+{{- $name := $s.intern }}{{/* voller Name wie in data/sektionen.yaml, so steht er auch bei Terminen und Berichten */}}
 {{- $termine := slice }}{{ range partial "termine-kommend.html" . }}{{ if eq .Params.termin.sektion $name }}{{ $termine = $termine | append . }}{{ end }}{{ end }}
 {{- with $termine }}
 <h2 class="h2">{{ T "section_events" }}</h2>

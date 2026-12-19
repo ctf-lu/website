@@ -1,3 +1,3 @@
 ---
-title: "Berichte aus den Sektionen"
+title: "Berichte aus den Vereinen"
 ---

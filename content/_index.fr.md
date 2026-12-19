@@ -1,12 +1,12 @@
 ---
 # Textes de la page d'accueil (français). ENTWURF (von Claude übersetzt): bitte prüfen.
 title: Liga Gaart an Heem
-description: Depuis 1926, nous réunissons au Luxembourg celles et ceux qui aiment jardiner. 90 sections locales, des cours, des événements et le magazine Gaart & Heem.
+description: Depuis 1926, nous réunissons au Luxembourg celles et ceux qui aiment jardiner. 90 associations locales, des cours, des événements et le magazine Gaart & Heem.
 
 hero:
   titel: 'Bienvenue chez Gaart <span class="amp">&amp;</span>&nbsp;Heem.'
   text: "Un coin de verdure, des gens sympas et les meilleures tomates de ta vie. Il ne manque plus que toi."
-  link: Trouver une section ou un jardin
+  link: Trouver une association ou un jardin
 
 einstieg:
   - titel: Nouveau ici ?
@@ -21,7 +21,7 @@ einstieg:
 
 wer:
   titel: L’association qui rend le Luxembourg plus vert
-  text: Depuis 100 ans, nous réunissons celles et ceux qui aiment jardiner – au jardin ouvrier, derrière la maison ou sur le balcon. En tant que fédération des jardiniers, nous défendons plus d’espaces verts, soutenons nos 90 sections locales et proposons des cours et des événements à toutes celles et ceux qui veulent apprendre.
+  text: Depuis 100 ans, nous réunissons celles et ceux qui aiment jardiner – au jardin ouvrier, derrière la maison ou sur le balcon. En tant que fédération des jardiniers, nous défendons plus d’espaces verts, soutenons nos 90 associations locales et proposons des cours et des événements à toutes celles et ceux qui veulent apprendre.
   badges: [Association de protection de la nature agréée, Reconnue d’utilité publique, Relation compliquée avec les limaces]
   mehr: En savoir plus sur nous
   foto_alt: Dessin d’une jeune pousse
@@ -37,7 +37,7 @@ beitreten:
   sticker: [dès, "20&nbsp;€", par an]
   foto_alt: Dessin de deux jardiniers au travail
   schritte:
-    - titel: Choisir sa section
+    - titel: Choisir son association
       text: Indique ta commune ou ton code postal et nous te montrons les possibilités.
     - titel: S’inscrire en 5 minutes
       text: Remplir en ligne ou demander le formulaire papier.
@@ -46,13 +46,13 @@ beitreten:
   knopf: Devenir membre maintenant
 
 finden:
-  titel: Ta section au coin de la rue
-  text: Nos 90 sections locales gèrent des jardins et organisent des événements dans tout le pays. Découvre qui est actif près de chez toi.
-  karte: Toutes les sections sur la carte
+  titel: Ton association au coin de la rue
+  text: Nos 90 associations locales gèrent des jardins et organisent des événements dans tout le pays. Découvre qui est actif près de chez toi.
+  karte: Toutes les associations sur la carte
   foto_alt: Potager avec bacs surélevés devant une cabane en bois
 
 magazin:
-  text: Quatre fois par an, de la pratique locale du jardinage, des astuces éprouvées pour la maison et le jardin, des recettes et des nouvelles des sections. Inclus pour nos membres, depuis 1921.
+  text: Quatre fois par an, de la pratique locale du jardinage, des astuces éprouvées pour la maison et le jardin, des recettes et des nouvelles des associations. Inclus pour nos membres, depuis 1921.
   leseprobe: Voir un extrait
   digital: Lire en numérique en tant que membre
   cover_alt: Couverture Gaart &amp; Heem n°

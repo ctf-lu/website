@@ -1,12 +1,12 @@
 ---
 # Homepage text (English). ENTWURF (von Claude übersetzt): bitte prüfen.
 title: Liga Gaart an Heem
-description: Since 1926 we have been bringing together people in Luxembourg who love gardening. 90 local sections, courses, events and the magazine Gaart & Heem.
+description: Since 1926 we have been bringing together people in Luxembourg who love gardening. 90 local clubs, courses, events and the magazine Gaart & Heem.
 
 hero:
   titel: 'Welcome to Gaart <span class="amp">&amp;</span>&nbsp;Heem.'
   text: "A patch of green, friendly people and the best tomatoes of your life. All that’s missing: you."
-  link: Find a section or garden
+  link: Find a club or garden
 
 einstieg:
   - titel: New here?
@@ -21,7 +21,7 @@ einstieg:
 
 wer:
   titel: The club that makes Luxembourg greener
-  text: For 100 years we have been bringing together people who love gardening – on an allotment, behind the house or on the balcony. As the umbrella federation of allotment gardeners, we campaign for more green spaces, support our 90 local sections and offer courses and events for everyone who wants to learn.
+  text: For 100 years we have been bringing together people who love gardening – on an allotment, behind the house or on the balcony. As the umbrella federation of allotment gardeners, we campaign for more green spaces, support our 90 local clubs and offer courses and events for everyone who wants to learn.
   badges: [Recognised nature conservation organisation, Registered charity, Complicated relationship with slugs]
   mehr: More about us
   foto_alt: Drawing of a seedling
@@ -37,7 +37,7 @@ beitreten:
   sticker: [from, "€20", a year]
   foto_alt: Drawing of two gardeners at work
   schritte:
-    - titel: Choose your section
+    - titel: Choose your club
       text: Enter your municipality or postcode and we’ll show you your options.
     - titel: Sign up in 5 minutes
       text: Fill in the form online or request a paper form.
@@ -46,13 +46,13 @@ beitreten:
   knopf: Become a member now
 
 finden:
-  titel: Your section around the corner
-  text: Our 90 local sections look after garden sites and organise events all over the country. Find out who’s active near you.
-  karte: All sections on the map
+  titel: Your club around the corner
+  text: Our 90 local clubs look after garden sites and organise events all over the country. Find out who’s active near you.
+  karte: All clubs on the map
   foto_alt: Vegetable garden with raised beds in front of a wooden shed
 
 magazin:
-  text: Four times a year, local gardening know-how, tried-and-tested tips for house and garden, recipes and news from the sections. Included for our members, since 1921.
+  text: Four times a year, local gardening know-how, tried-and-tested tips for house and garden, recipes and news from the clubs. Included for our members, since 1921.
   leseprobe: Read a sample
   digital: Read it digitally as a member
   cover_alt: Cover of Gaart &amp; Heem no.

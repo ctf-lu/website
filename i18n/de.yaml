@@ -10,16 +10,16 @@ menu: Menü
 home: Startseite
 become_member: Mitglied werden
 quick_entry: Schnelleinstieg
-photos_label: Fotos aus unseren Sektionen
+photos_label: Fotos aus unseren Vereinen
 prev_photo: Vorheriges Foto
 next_photo: Nächstes Foto
-photo_placeholder: "[Gruppenfoto Sektion …]"
+photo_placeholder: "[Gruppenfoto Verein …]"
 rather_phone: Lieber am Telefon?
 finder_label: Gemeinde oder Postleitzahl
 finder_placeholder: z. B. Bettembourg oder 3225
 search: Suchen
-finder_results: "Sektionen in der Nähe von „{{ .q }}“"
-finder_none: "Zu „{{ .q }}“ haben wir keine Sektion gefunden. Ruf uns an oder schreib uns, wir helfen dir weiter:"
+finder_results: "Vereine in der Nähe von „{{ .q }}“"
+finder_none: "Zu „{{ .q }}“ haben wir keinen Verein gefunden. Ruf uns an oder schreib uns, wir helfen dir weiter:"
 finder_empty: Bitte gib eine Gemeinde oder Postleitzahl ein.
 all_events: Alle Termine
 all_stories: Alle Berichte
@@ -54,33 +54,33 @@ deadline: Frist
 f_locate: Meinen Standort verwenden
 f_locating: Standort wird ermittelt …
 f_locate_fail: Dein Standort konnte nicht ermittelt werden. Gib bitte einen Ort oder eine Postleitzahl ein.
-f_only_gardens: Nur Sektionen mit Gärten
-f_near: "Die nächsten Sektionen bei {q}"
+f_only_gardens: Nur Vereine mit Gärten
+f_near: "Die nächsten Vereine bei {q}"
 f_my_location: deinem Standort
 f_unknown: "„{q}“ kennen wir leider nicht. Prüf bitte die Schreibweise oder versuch es mit der Postleitzahl."
 f_km: "ca. {km} km"
-f_more: Weitere Sektionen anzeigen
+f_more: Weitere Vereine anzeigen
 f_list: Liste
 f_map: Karte
 f_view: Ansicht
-f_sample: "Beispieldaten: Die echte Liste der Sektionen folgt."
-f_map_label: Karte mit allen Sektionen
+f_sample: "Beispieldaten: Die echte Liste der Vereine folgt."
+f_map_label: Karte mit allen Vereinen
 tag_kleingaerten: Kleingärten
 tag_gemeinschaftsgarten: Gemeinschaftsgarten
 contact: Kontakt
-contact_section: Sektion kontaktieren
-about_section: Über die Sektion
+contact_section: Verein kontaktieren
+about_section: Über den Verein
 central_title: Lieber zentral dabei sein?
-central_text: In der Sektion Melusina bist du Mitglied, ohne einem lokalen Verein anzugehören.
-join_section: "Mitglied werden in der {{ .name }}"
-join_section_text: Ein paar Angaben genügen, die Sektion ist schon ausgewählt.
+central_text: Melusina ist unser zentraler Verein. Hier bist du Mitglied, ohne einem Verein vor Ort anzugehören.
+join_section: "Mitglied werden beim Verein {{ .name }}"
+join_section_text: Ein paar Angaben genügen, der Verein ist schon ausgewählt.
 join_now: Zum Anmeldeformular
-all_sections: Alle Sektionen
+all_sections: Alle Vereine
 municipality: Gemeinde
-section_events: Termine der Sektion
-section_stories: Berichte der Sektion
-no_text_yet: Diese Sektion hat sich noch nicht vorgestellt.
-back_sections: Alle Sektionen
+section_events: Termine des Vereins
+section_stories: Berichte des Vereins
+no_text_yet: Dieser Verein hat sich noch nicht vorgestellt.
+back_sections: Alle Vereine
 tag_none: Ohne eigene Gärten
 
 # ---------- Hauptmenü (Mega-Menü) ----------
@@ -110,7 +110,7 @@ m_partner: Partnerangebote
 m_reise: Mitgliederreise
 m_service: Service
 m_adresse: Adresse ändern
-m_sektion_wechseln: Sektion wechseln
+m_sektion_wechseln: Verein wechseln
 m_shop: Shop
 m_faq: Häufige Fragen
 m_neu: Neu
@@ -173,7 +173,7 @@ m_kongress: Kongress
 m_modellstatuten: Modellstatuten
 m_versicherung: Versicherung
 m_logos: Logos & Vorlagen
-m_gruenden: Sektion gründen
+m_gruenden: Verein gründen
 m_ueber: Über uns
 m_ueber_alle: Über die Liga Gaart an Heem
 m_die_liga: Die Liga

@@ -11,16 +11,16 @@ menu: Menu
 home: Accueil
 become_member: Devenir membre
 quick_entry: Accès rapide
-photos_label: Photos de nos sections
+photos_label: Photos de nos associations
 prev_photo: Photo précédente
 next_photo: Photo suivante
-photo_placeholder: "[Photo de groupe section …]"
+photo_placeholder: "[Photo de groupe association …]"
 rather_phone: Tu préfères le téléphone ?
 finder_label: Commune ou code postal
 finder_placeholder: p. ex. Bettembourg ou 3225
 search: Chercher
-finder_results: "Sections près de « {{ .q }} »"
-finder_none: "Nous n’avons pas trouvé de section pour « {{ .q }} ». Appelle-nous ou écris-nous, nous t’aiderons :"
+finder_results: "Associations près de « {{ .q }} »"
+finder_none: "Nous n’avons pas trouvé d’association pour « {{ .q }} ». Appelle-nous ou écris-nous, nous t’aiderons :"
 finder_empty: Merci d’indiquer une commune ou un code postal.
 all_events: Tout l’agenda
 all_stories: Tous les reportages
@@ -46,7 +46,7 @@ f_board: Comité & équipe
 f_neit_heem: Neit Heem
 f_press: Presse
 f_join: Participer
-f_find_club: Trouver une section
+f_find_club: Trouver une association
 f_find_garden: Trouver un jardin
 f_follow: Suis-nous
 coming_soon: Cette page est en construction.
@@ -55,40 +55,40 @@ deadline: Échéance
 f_locate: Utiliser ma position
 f_locating: Recherche de ta position …
 f_locate_fail: Impossible de trouver ta position. Indique une localité ou un code postal.
-f_only_gardens: Seulement les sections avec jardins
-f_near: "Les sections les plus proches de {q}"
+f_only_gardens: Seulement les associations avec jardins
+f_near: "Les associations les plus proches de {q}"
 f_my_location: ta position
 f_unknown: "Nous ne connaissons pas « {q} ». Vérifie l’orthographe ou essaie avec le code postal."
 f_km: "env. {km} km"
-f_more: Afficher plus de sections
+f_more: Afficher plus d’associations
 f_list: Liste
 f_map: Carte
 f_view: Affichage
-f_sample: "Données d’exemple : la vraie liste des sections suit."
-f_map_label: Carte de toutes les sections
+f_sample: "Données d’exemple : la vraie liste des associations suit."
+f_map_label: Carte de toutes les associations
 tag_kleingaerten: Jardins ouvriers
 tag_gemeinschaftsgarten: Jardin communautaire
 contact: Contact
-contact_section: Contacter la section
-about_section: À propos de la section
+contact_section: Contacter l’association
+about_section: À propos de l’association
 central_title: Tu préfères nous rejoindre au niveau national ?
-central_text: Dans la section Melusina, tu es membre sans appartenir à une section locale.
-join_section: "Devenir membre de la {{ .name }}"
-join_section_text: Quelques informations suffisent, la section est déjà sélectionnée.
+central_text: Melusina est notre association centrale. Tu y es membre sans appartenir à une association locale.
+join_section: "Devenir membre de l’association {{ .name }}"
+join_section_text: Quelques informations suffisent, l’association est déjà sélectionnée.
 join_now: Vers le formulaire d’inscription
-all_sections: Toutes les sections
+all_sections: Toutes les associations
 municipality: Commune
-section_events: Événements de la section
-section_stories: Reportages de la section
-no_text_yet: Cette section ne s’est pas encore présentée.
-back_sections: Toutes les sections
+section_events: Événements de l’association
+section_stories: Reportages de l’association
+no_text_yet: Cette association ne s’est pas encore présentée.
+back_sections: Toutes les associations
 tag_none: Sans jardins propres
 
 # ---------- Menu principal (méga-menu) ----------
 m_mitmachen: Participer
 m_mitmachen_alle: Tout pour participer
 m_garten_finden: Trouver un jardin
-m_garten_finden_t: Nos sections attribuent des jardins dans tout le pays.
+m_garten_finden_t: Nos associations attribuent des jardins dans tout le pays.
 m_mitglied_t: Magazine, cours et conseils, même sans jardin.
 m_mithelfen: Donner un coup de main
 m_mithelfen_t: Aux événements, comme animateur de cours ou dans une commission.
@@ -111,7 +111,7 @@ m_partner: Offres partenaires
 m_reise: Voyage des membres
 m_service: Services
 m_adresse: Changer d’adresse
-m_sektion_wechseln: Changer de section
+m_sektion_wechseln: Changer d’association
 m_shop: Boutique
 m_faq: Questions fréquentes
 m_neu: Nouveau
@@ -123,7 +123,7 @@ m_wann: Que se passe-t-il ?
 m_wann_t: Tous les événements, cours et ateliers en un coup d’œil.
 m_news: Actualités
 m_news_t: Nouvelles et reportages de la vie associative.
-m_vereine: Nos sections
+m_vereine: Nos associations
 m_vereine_t: Qui jardine où, et que pousse-t-il derrière la haie ?
 m_wort: Le mot de la présidente
 m_wort_t: Ce qui nous occupe en ce moment, et pourquoi nous avons besoin de toi.
@@ -174,7 +174,7 @@ m_kongress: Congrès
 m_modellstatuten: Statuts types
 m_versicherung: Assurance
 m_logos: Logos & modèles
-m_gruenden: Fonder une section
+m_gruenden: Fonder une association
 m_ueber: À propos
 m_ueber_alle: À propos de la Ligue
 m_die_liga: La Ligue

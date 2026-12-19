@@ -14,9 +14,9 @@ sektionen:
     kontakt: true
     foto: ""
     text:
-      de: Die Sektion für alle, die ohne lokalen Verein dabei sein möchten. Du bekommst alle Vorteile der Mitgliedschaft und das Magazin, ganz egal, wo du wohnst.
-      fr: La section pour toutes celles et ceux qui veulent nous rejoindre sans section locale. Tu profites de tous les avantages et du magazine, où que tu habites.
-      en: The section for everyone who wants to join without a local club. You get all membership benefits and the magazine, wherever you live.
+      de: Unser zentraler Verein für alle, die ohne Verein vor Ort dabei sein möchten. Du bekommst alle Vorteile der Mitgliedschaft und das Magazin, ganz egal, wo du wohnst.
+      fr: Notre association centrale pour toutes celles et ceux qui veulent nous rejoindre sans association locale. Tu profites de tous les avantages et du magazine, où que tu habites.
+      en: Our central club for everyone who wants to join without a local club. You get all membership benefits and the magazine, wherever you live.
   - name: Sektion Bettembourg
     ort: "Bettembourg"
     gemeinde: "Bettembourg"
