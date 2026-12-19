@@ -43,7 +43,6 @@ beitreten:
       text: Fill in the form online or request a paper form.
     - titel: Welcome to the club
       text: You can join all events straight away and the next <i>Gaart &amp; Heem</i> arrives at your door.
-  papier: Request a paper form
   knopf: Become a member now
 
 finden:
@@ -75,7 +74,7 @@ mitglieder:
     - frage: I’d like to swap plants or tools
       tag: Gardeners’ exchange
       ziel: kleingaertnerboerse
-    - frage: I’d like to help out in my section
+    - frage: I’d like to lend a hand
       tag: Get involved
       ziel: mitglieder
     - frage: All about the CTF members’ trip

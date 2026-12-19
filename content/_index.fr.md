@@ -43,7 +43,6 @@ beitreten:
       text: Remplir en ligne ou demander le formulaire papier.
     - titel: Bienvenue dans la bande
       text: Tu participes tout de suite à tous les événements et tu reçois le prochain <i>Gaart &amp; Heem</i> à la maison.
-  papier: Demander le formulaire papier
   knopf: Devenir membre maintenant
 
 finden:
@@ -75,7 +74,7 @@ mitglieder:
     - frage: Je voudrais échanger des plantes ou des outils
       tag: Bourse des jardiniers
       ziel: kleingaertnerboerse
-    - frage: Je voudrais donner un coup de main dans ma section
+    - frage: Je voudrais donner un coup de main
       tag: S’engager
       ziel: mitglieder
     - frage: Tout sur le voyage des membres de la CTF

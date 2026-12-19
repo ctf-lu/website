@@ -90,8 +90,6 @@
 <ol class="steps">
 {{- range $i, $s := $p.beitreten.schritte }}
 <li><span class="s-num" aria-hidden="true">{{ add $i 1 }}</span><h3>{{ $s.titel }}</h3><p>{{ $s.text | safeHTML }}</p>
-{{- if eq $i 0 }}<a href="#finden" class="more"><span>{{ T "finder_label" }}</span></a>{{ end }}
-{{- if eq $i 1 }}<a href="{{ partial "ziel.html" "anmeldeformular_papier" }}" class="more"><span>{{ $p.beitreten.papier }}</span></a>{{ end }}
 </li>
 {{- end }}
 </ol>

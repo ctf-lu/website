@@ -43,7 +43,6 @@ beitreten:
       text: Online ausfüllen oder Anmeldeformular auf Papier anfordern.
     - titel: Willkommen in der Runde
       text: Du bist sofort bei allen Terminen dabei und bekommst die nächste <i>Gaart &amp; Heem</i> Ausgabe nach Hause.
-  papier: Anmeldeformular auf Papier anfordern
   knopf: Jetzt Mitglied werden
 
 finden:
