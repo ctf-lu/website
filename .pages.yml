@@ -23,8 +23,19 @@ content:
       - { name: uhrzeit, label: "Uhrzeit (z. B. 14:00)", type: string }
       - { name: ort, label: Ort, type: string, required: true }
       - { name: sektion, label: "Sektion (Name wie in der Sektionsliste, optional)", type: string }
-      - { name: anmeldung, label: "Link zur Anmeldung (optional, z. B. Jotform)", type: string }
+      - name: anmeldung_noetig
+        label: "Muss man sich anmelden?"
+        type: select
+        options:
+          values:
+            - { value: "", label: "(nicht angeben)" }
+            - { value: nein, label: "Nein, einfach vorbeikommen" }
+            - { value: ja, label: "Ja, bitte vorher anmelden" }
+      - { name: anmeldung, label: "Link zur Anmeldung (optional, zeigt den Knopf „Jetzt anmelden“)", type: string }
+      - { name: kontakt_email, label: "E-Mail für Besucher (optional, wird gezeigt)", type: string }
+      - { name: kontakt_telefon, label: "Telefon für Besucher (optional, wird gezeigt)", type: string }
       - { name: bild, label: "Foto (optional)", type: image }
+      - { name: foto_credit, label: "Foto von (Bildnachweis)", type: string }
       - name: de
         label: Deutsch
         type: object

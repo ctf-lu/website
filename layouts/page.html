@@ -13,13 +13,27 @@
 </p>
 <h1 class="h2-lead">{{ .Title }}</h1>
 {{ with $tx.kurz }}<p class="lede">{{ . }}</p>{{ end }}
-{{ with .Params.termin }}{{ with .anmeldung }}<a href="{{ . }}" class="btn btn-primary" style="align-self:flex-start">{{ T "register" }}</a>{{ end }}{{ end }}
+{{ with .Params.termin }}
+{{- $anm := lower (printf "%v" (or .anmeldung_noetig "")) }}
+{{- $ja := in (slice "ja" "true") $anm }}
+{{- if or $anm .kontakt_email .kontakt_telefon }}
+<div class="termin-info">
+{{ if $ja }}<p class="anm anm-ja">{{ T "t_anmeldung_ja" }}</p>{{ else if eq $anm "nein" }}<p class="anm">{{ T "t_anmeldung_nein" }}</p>{{ end }}
+{{ if or .kontakt_email .kontakt_telefon }}<h2 class="ti-kopf">{{ if $ja }}{{ T "t_kontakt_anmeldung" }}{{ else }}{{ T "t_kontakt_fragen" }}{{ end }}</h2>
+<ul>
+{{ with .kontakt_email }}<li><span>{{ T "t_email" }}</span> <a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+{{ with .kontakt_telefon }}<li><span>{{ T "t_telefon" }}</span> <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a></li>{{ end }}
+</ul>{{ end }}
+</div>
+{{- end }}
+{{ with .anmeldung }}<a href="{{ . }}" class="btn btn-primary" style="align-self:flex-start">{{ T "register" }}</a>{{ end }}
+{{ end }}
 </div>
 </section>
 <div class="wrap page-body">
 <div class="split" style="align-items:flex-start">
 {{ with $tx.text }}<div class="prose" style="flex:1 1 420px;min-width:0">{{ . | markdownify }}</div>{{ end }}
-{{ with $daten.bild }}{{ $b := partial "bild.html" (dict "src" . "w" 1200) }}<img class="detail-photo" src="{{ $b.url }}" alt="" width="{{ $b.w }}" height="{{ $b.h }}">{{ end }}
+{{ with $daten.bild }}{{ $b := partial "bild.html" (dict "src" . "w" 1200) }}<figure class="detail-photo"><img src="{{ $b.url }}" alt="" width="{{ $b.w }}" height="{{ $b.h }}">{{ with $daten.foto_credit }}<figcaption>{{ T "t_foto_von" }} {{ . }}</figcaption>{{ end }}</figure>{{ end }}
 </div>
 </div>
 </article>

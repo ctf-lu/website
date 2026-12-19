@@ -194,3 +194,10 @@ m_werben_t: Environ 12 000 foyers dans tout le Luxembourg.
 m_mediadaten: Données médias
 m_presse_t: Communiqués, logos et photos à télécharger.
 m_zur_presse: Vers l’espace presse
+t_email: "E-mail :"
+t_telefon: "Téléphone :"
+t_foto_von: "Photo :"
+t_anmeldung_ja: Merci de t’inscrire à l’avance.
+t_anmeldung_nein: Pas besoin de t’inscrire, passe simplement.
+t_kontakt_anmeldung: Inscription et questions
+t_kontakt_fragen: Pour toute question
