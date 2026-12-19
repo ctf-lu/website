@@ -134,7 +134,7 @@
 .finder .check input{flex:none;width:1.3rem;height:1.3rem;min-height:0;padding:0;border-radius:4px;border:0}
 
 /* ---------- Seite für Mitglieder (Farbe laut Stilvorlage: Lavendel) ---------- */
-.page-head.lav{background:var(--lavender)}
+.page-head.lav{background:var(--lavender);padding-block:clamp(3rem,7vw,5.5rem)}
 .mg-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem}
 .mg-kopf > .stack{max-width:44rem}
 .mg-kopf-bild{flex:none;width:clamp(6rem,12vw,9rem);height:auto}
@@ -154,7 +154,9 @@
 .beratung{background:var(--mint)}
 .ber-bild{flex:1 1 260px;max-width:340px;margin-inline:auto}
 .ber-bild img{width:100%;height:auto;display:block}
-.ber-text{flex:1 1 440px;min-width:0;gap:1rem}
+.ber-text{flex:1 1 440px;min-width:0;gap:1.25rem}
+.beratung .join-cta{margin-top:0.75rem}
+.beratung{padding-block:clamp(4rem,9vw,6.5rem)}
 .beratung .lede{max-width:36rem}
 .btn-gross{font-size:1.2rem;padding:1rem 2.3rem;min-height:58px}
 

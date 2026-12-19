@@ -2,7 +2,9 @@
 title: "Pour les membres"
 url: /fr/membres/
 # Brouillon de Claude, à relire. [?] = encore à clarifier.
-intro: "Depuis 1926, nos membres font en sorte que des jardins naissent et soient entretenus partout au Luxembourg. Avec ton adhésion, tu en fais partie."
+# Große Überschrift auf der Seite (der Titel oben bleibt für Menü und Browser-Tab)
+ueberschrift: "Tout sur ton adhésion"
+intro: "Depuis un siècle, nos membres font en sorte que des jardins naissent et soient entretenus partout au Luxembourg. Avec ton adhésion, tu en fais partie."
 schnell_titel: Que veux-tu faire aujourd’hui ?
 
 schnell:
@@ -22,7 +24,7 @@ fragen_link: Réponses aux questions fréquentes
 
 beratung:
   kicker: Conseils jardinage
-  titel: Mais qu’ont donc mes tomates ?
+  titel: Mais qu’a donc mon brocoli ?
   text: "Des pucerons, un pommier fatigué ou une plante que tu ne connais pas ? Envoie-nous ta question, si possible avec une photo, et nous t’aidons, forts de plusieurs décennies d’expérience au jardin. Gratuit pour les membres."
   knopf: Poser une question
 
@@ -69,7 +71,7 @@ fragen:
       frage: Quelle est mon association, et comment la joindre ?
       antwort: "La page [Toutes les associations](/fr/section/) présente chaque association avec ses coordonnées. Tu ne sais plus où tu es inscrit·e ? Demande-nous, nous vérifions."
     - id: mitmachen
-      frage: Comment m’impliquer davantage ?
+      frage: J’ai envie de donner un coup de main. Comment faire ?
       antwort: "Chaque association est contente de trouver des bras : pour une fête, l’entretien du site ou au comité. Le mieux est d’en parler [directement à ton association](/fr/section/), ou de voir [où tu peux donner un coup de main](/fr/participer/)."
     - id: spenden
       frage: Comment soutenir la Ligue autrement ?

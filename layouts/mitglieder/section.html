@@ -7,16 +7,16 @@
 {{- $tel := printf `<a href="%s" class="num">%s</a>` site.Params.telefonLink site.Params.telefon | safeHTML }}
 
 <section class="page-head lav">
-<div class="wrap stack" style="gap:2rem">
+<div class="wrap stack" style="gap:clamp(2.25rem,4vw,3rem)">
 <div class="mg-kopf">
-<div class="stack" style="gap:1rem">
-<h1 class="h2-lead">{{ .Title }}</h1>
+<div class="stack" style="gap:1.25rem">
+<h1 class="h2-lead">{{ or $p.ueberschrift .Title }}</h1>
 <p class="lede">{{ $p.intro }}</p>
 </div>
 {{- $b := partial "bild.html" (dict "src" "images/topfpflanze.png" "w" 420) }}
 <img class="mg-kopf-bild" src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="">
 </div>
-<div id="schnell" class="stack" style="gap:0.9rem">
+<div id="schnell" class="stack" style="gap:1.4rem">
 <h2 class="kicker">{{ $p.schnell_titel }}</h2>
 <ul class="schnell">
 {{- range $p.schnell }}

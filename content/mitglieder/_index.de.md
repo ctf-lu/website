@@ -3,7 +3,9 @@ title: "Für Mitglieder"
 url: /mitglieder/
 # Texte der Seite für Mitglieder. Aufbau: layouts/mitglieder/section.html, Börse-Anzeigen: data/boerse.yaml.
 # [?] = noch zu klären, bitte vor dem Livegang ersetzen.
-intro: "Seit 1926 sorgen unsere Mitglieder dafür, dass überall in Luxemburg Gärten entstehen und gepflegt werden. Mit deiner Mitgliedschaft bist du ein Teil davon."
+# Große Überschrift auf der Seite (der Titel oben bleibt für Menü und Browser-Tab)
+ueberschrift: "Alles rund um deine Mitgliedschaft"
+intro: "Seit einem Jahrhundert sorgen unsere Mitglieder dafür, dass überall in Luxemburg Gärten entstehen und gepflegt werden. Mit deiner Mitgliedschaft bist du ein Teil davon."
 schnell_titel: Was möchtest du heute erledigen?
 
 # Kacheln oben im Kopf. ziel: "#abschnitt" auf dieser Seite, oder form: ein Formular aus data/links.yaml.
@@ -24,7 +26,7 @@ fragen_link: Antworten auf häufige Fragen
 
 beratung:
   kicker: Gartenberatung
-  titel: Was ist mit meinen Tomaten los?
+  titel: Was ist mit meinem Brokkoli los?
   text: "Blattläuse, ein müder Apfelbaum oder ein Kraut, das du nicht kennst? Schick uns deine Frage, gern mit einem Foto, und wir helfen dir weiter, mit Rat aus vielen Jahrzehnten Gartenerfahrung. Für Mitglieder kostenlos."
   knopf: Frage stellen
 
@@ -71,7 +73,7 @@ fragen:
       frage: Wer ist mein Verein, und wie erreiche ich ihn?
       antwort: "Auf der Seite [Alle Vereine](/sektion/) findest du jeden Verein mit seinen Kontaktdaten. Weißt du nicht mehr, wo du angemeldet bist? Dann frag uns, wir sehen nach."
     - id: mitmachen
-      frage: Wie kann ich mich mehr einbringen?
+      frage: Ich hätte Lust mitzuhelfen. Wie geht das?
       antwort: "Jeder Verein freut sich über Hände, die mit anpacken: beim Fest, bei der Pflege der Anlage oder im Vorstand. Sprich am besten [direkt mit deinem Verein](/sektion/), oder schau, [wo du mithelfen kannst](/mitmachen/)."
     - id: spenden
       frage: Wie kann ich die Liga darüber hinaus unterstützen?

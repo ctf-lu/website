@@ -2,7 +2,9 @@
 title: "For members"
 url: /en/members/
 # Draft by Claude, to be checked. [?] = still to clarify.
-intro: "Since 1926, our members have helped gardens grow and be cared for all over Luxembourg. With your membership, you’re part of that."
+# Große Überschrift auf der Seite (der Titel oben bleibt für Menü und Browser-Tab)
+ueberschrift: "All about your membership"
+intro: "For a century, our members have helped gardens grow and be cared for all over Luxembourg. With your membership, you’re part of that."
 schnell_titel: What would you like to do today?
 
 schnell:
@@ -22,7 +24,7 @@ fragen_link: Answers to common questions
 
 beratung:
   kicker: Garden advice
-  titel: What’s wrong with my tomatoes?
+  titel: What’s wrong with my broccoli?
   text: "Greenfly, a tired apple tree or a plant you don’t recognise? Send us your question, ideally with a photo, and we’ll help you out with advice from decades of gardening experience. Free for members."
   knopf: Ask a question
 
