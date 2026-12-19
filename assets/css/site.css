@@ -115,7 +115,6 @@ a:hover{color:var(--rust-dark)}
 .teasers .t-title{font-family:var(--display);font-weight:700;font-size:1.3rem}
 @media (min-width:860px){
   .teasers{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .teasers a:first-of-type{padding-left:0}
   .teasers a + a{border-left:2px dotted var(--rule)}
 }
 @media (max-width:859px){
@@ -179,7 +178,7 @@ a:hover{color:var(--rust-dark)}
 .finder-result[hidden]{display:none}
 .finder-result h3{font-size:1.1rem;margin-bottom:0.4rem}
 .finder-result ul{margin:0;padding:0;list-style:none}
-.finder-result li{display:flex;justify-content:space-between;gap:1rem;padding:0.6rem 0;border-top:1px dotted var(--rule)}
+.finder-result li:not(.sk-tag){display:flex;justify-content:space-between;gap:1rem;padding:0.6rem 0;border-top:1px dotted var(--rule)}
 .garden-photo{flex:1 1 440px;min-width:0;height:clamp(18rem,40vw,27rem);object-fit:cover;border-radius:var(--r-photo)}
 
 /* Magazin */

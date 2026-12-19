@@ -250,7 +250,10 @@ if (finderBox) {
     if (d != null) kopf.append(el('span', 'sk-km', kmText(d)));
     li.append(kopf);
     if (s.zentral) li.append(el('p', 'sk-text', text('zentral-text')));
-    else if (s.ort) li.append(el('p', 'sk-ort', norm(s.ort) === norm(s.gemeinde) || !s.gemeinde ? s.ort : `${s.ort} · ${text('gemeinde')} ${s.gemeinde}`));
+    else if (s.ort) {
+      const ortText = norm(s.ort) === norm(s.gemeinde) || !s.gemeinde ? s.ort : `${s.ort} · ${text('gemeinde')} ${s.gemeinde}`;
+      if (norm(ortText) !== norm(s.name)) li.append(el('p', 'sk-ort', ortText)); // nicht doppelt, wenn der Verein wie sein Ort heißt
+    }
     if (s.kg || s.gg) {
       const tags = el('ul', 'sk-tags');
       [['kg', s.kg], ['gg', s.gg]].forEach(([k, on]) => { if (!on) return; const t = el('li', 'sk-tag ' + k); t.innerHTML = ICON[k]; t.append(text(k)); tags.append(t); });

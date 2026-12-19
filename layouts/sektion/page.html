@@ -8,7 +8,8 @@
 <a href="{{ .Parent.RelPermalink }}" class="more back"><span>{{ T "back_sections" }}</span></a>
 <h1 class="h2-lead">{{ .Title }}</h1>
 {{- if $s.zentral }}<p class="lede">{{ T "central_text" }}</p>
-{{- else }}<p class="when">{{ $s.ort }}{{ if and $s.gemeinde (ne $s.ort $s.gemeinde) }} · {{ T "municipality" }} {{ $s.gemeinde }}{{ end }}</p>{{ end }}
+{{- else }}{{ $ortText := $s.ort }}{{ if and $s.gemeinde (ne $s.ort $s.gemeinde) }}{{ $ortText = printf "%s · %s %s" $s.ort (T "municipality") $s.gemeinde }}{{ end }}
+{{- if ne $ortText $s.name }}<p class="when">{{ $ortText }}</p>{{ end }}{{ end }}
 {{- if or $s.kg $s.gg }}{{ partial "garten-tags.html" $s }}{{ end }}
 <div class="hero-ctas" style="justify-content:flex-start;margin-top:0.4rem">
 <a href="#beitreten-sektion" class="btn btn-primary">{{ T "become_member" }}</a>
