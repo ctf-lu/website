@@ -1,0 +1,266 @@
+{{/* Hauptmenü mit Mega-Panels (Vorlage: mockups/mega-menue/entwurf). Texte: i18n (m_…), Formularlinks: data/links.yaml.
+     Am Computer klappt jeder Menüpunkt ein Panel auf, am Handy und Tablet steht alles untereinander im Menü. */}}
+{{- $p := .seite }}
+{{- $pfeil := `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>` | safeHTML }}
+{{- $mitmachen := "/mitmachen" }}{{ $mitglieder := "/mitglieder" }}{{ $leben := "/vereinsleben" }}{{ $wissen := "/gartenwissen" }}{{ $sektionen := "/sektionen" }}{{ $ueber := "/ueber-uns" }}
+{{- $url := dict
+  "mitmachen" (partial "menue-ziel.html" (dict "seite" $mitmachen))
+  "garten" (partial "menue-ziel.html" (dict "seite" "/garten-finden"))
+  "beitreten" (partial "formular.html" (dict "key" "mitglied_werden"))
+  "mitglieder" (partial "menue-ziel.html" (dict "seite" $mitglieder))
+  "leben" (partial "menue-ziel.html" (dict "seite" $leben))
+  "termine" (partial "menue-ziel.html" (dict "seite" "/termine"))
+  "berichte" (partial "menue-ziel.html" (dict "seite" "/berichte"))
+  "vereine" (partial "menue-ziel.html" (dict "seite" "/sektion"))
+  "wissen" (partial "menue-ziel.html" (dict "seite" $wissen))
+  "sektionen" (partial "menue-ziel.html" (dict "seite" $sektionen))
+  "ueber" (partial "menue-ziel.html" (dict "seite" $ueber))
+}}
+{{- $aktiv := dict }}
+{{- range slice "mitmachen" "mitglieder" "leben" "wissen" "sektionen" "ueber" }}
+{{- $s := site.GetPage (printf "/%s" (index (dict "mitmachen" "mitmachen" "mitglieder" "mitglieder" "leben" "vereinsleben" "wissen" "gartenwissen" "sektionen" "sektionen" "ueber" "ueber-uns") .)) }}
+{{- $aktiv = merge $aktiv (dict . (and $s (or (eq $p $s) ($p.IsDescendant $s)))) }}
+{{- end }}
+{{- $aktiv = merge $aktiv (dict "leben" (or $aktiv.leben (in (slice "termine" "berichte" "sektion") $p.Section))) }}
+{{- with site.GetPage "/garten-finden" }}{{ $aktiv = merge $aktiv (dict "mitmachen" (or $aktiv.mitmachen (eq $p .))) }}{{ end }}
+<nav class="main-nav" id="hauptnav" aria-label="{{ T "main_nav" }}">
+<ul class="top-list">
+
+{{/* 1 Mitmachen */}}
+<li{{ if $aktiv.mitmachen }} class="aktiv"{{ end }}>
+<button class="top-btn" type="button" aria-expanded="false" aria-controls="m-mitmachen">{{ T "m_mitmachen" }} {{ $pfeil }}</button>
+<div class="mega" id="m-mitmachen">
+<div class="mega-inner mit-rand">
+<div class="mega-top"><a href="{{ $url.mitmachen }}" class="alles">{{ T "m_mitmachen_alle" }}</a></div>
+<div class="nur-desktop"><div class="wege">
+<a href="{{ $url.garten }}" class="duo weg"><span class="weg-bild">{{ partial "menue-bild.html" (dict "src" "images/schubkarre.png" "w" 360) }}</span><h4>{{ T "m_garten_finden" }}</h4><p>{{ T "m_garten_finden_t" }}</p></a>
+<a href="{{ $url.beitreten }}" class="duo weg"><span class="weg-bild">{{ partial "menue-bild.html" (dict "src" "images/topfpflanze.png" "w" 180) }}</span><h4>{{ T "become_member" }}</h4><p>{{ T "m_mitglied_t" }}</p></a>
+<a href="{{ $url.mitmachen }}" class="duo weg"><span class="weg-bild">{{ partial "menue-bild.html" (dict "src" "images/gaertner-zu-zweit.png" "w" 240) }}</span><h4>{{ T "m_mithelfen" }}</h4><p>{{ T "m_mithelfen_t" }}</p></a>
+<a href="{{ $url.mitmachen }}" class="duo weg"><span class="weg-bild">{{ partial "menue-bild.html" (dict "src" "images/giesskanne.png" "w" 270) }}</span><h4>{{ T "m_unterstuetzen" }}</h4><p>{{ T "m_unterstuetzen_t" }}</p></a>
+</div></div>
+<div class="gruppe"><ul class="nur-mobil">
+<li><a href="{{ $url.garten }}">{{ T "m_garten_finden" }}</a></li>
+<li><a href="{{ $url.garten }}">{{ T "m_so_garten" }}</a></li>
+<li><a href="{{ $url.beitreten }}">{{ T "become_member" }}</a></li>
+<li><a href="{{ $url.mitmachen }}">{{ T "m_og" }}</a></li>
+<li><a href="{{ $url.mitmachen }}">{{ T "m_mithelfen" }}</a></li>
+<li><a href="{{ $url.mitmachen }}">{{ T "m_spenden" }}</a></li>
+<li><a href="{{ $url.mitmachen }}">{{ T "m_verschenken" }}</a></li>
+</ul></div>
+</div>
+<a href="{{ $url.mitmachen }}" class="og nur-desktop"><span class="zaun zl"></span><span class="tor tl"></span><span class="og-text"><b lang="lb">{{ T "m_og" }} <span class="num">{{ T "m_og_jahr" }}</span></b><span>{{ T "m_og_t" }}</span></span><span class="tor tr"></span><span class="zaun zr"></span></a>
+</div>
+</li>
+
+{{/* 2 Für Mitglieder */}}
+<li{{ if $aktiv.mitglieder }} class="aktiv"{{ end }}>
+<button class="top-btn" type="button" aria-expanded="false" aria-controls="m-mitglieder">{{ T "m_mitglieder" }} {{ $pfeil }}</button>
+<div class="mega" id="m-mitglieder">
+<div class="mega-inner">
+<div class="mega-top"><a href="{{ $url.mitglieder }}" class="alles">{{ T "m_mitglieder_alle" }}</a></div>
+<div class="mega-grid mg-mitglieder">
+<div class="gruppe">
+<h3>{{ T "m_vorteile" }}</h3>
+<ul class="nur-mobil">
+<li><a href="{{ $url.mitglieder }}">{{ T "m_vorteile" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "digitale_ausgabe" "seite" $mitglieder) }}"><span>{{ T "m_digital_abo" | safeHTML }}</span></a></li>
+</ul>
+<ul class="nur-desktop-liste">
+<li><a href="{{ $url.mitglieder }}"><span>{{ T "m_magazin" | safeHTML }}</span></a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "gartenberatung" "seite" $mitglieder) }}">{{ T "m_beratung" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "kleingaertnerboerse" "seite" $mitglieder) }}">{{ T "m_boerse" }}</a></li>
+<li><a href="{{ $url.mitglieder }}">{{ T "m_partner" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "mitgliederreise" "seite" $mitglieder) }}">{{ T "m_reise" }}</a></li>
+</ul>
+</div>
+<div class="gruppe">
+<h3>{{ T "m_service" }}</h3>
+<ul>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "adresse_aendern" "seite" $mitglieder) }}">{{ T "m_adresse" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "mitglied_uebertragen" "seite" $mitglieder) }}">{{ T "m_sektion_wechseln" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "shop" "seite" $mitglieder) }}">{{ T "m_shop" }}</a></li>
+<li><a href="{{ $url.mitglieder }}">{{ T "m_faq" }}</a></li>
+</ul>
+</div>
+<a href="{{ partial "menue-ziel.html" (dict "form" "digitale_ausgabe" "seite" $mitglieder) }}" class="duo duo-lav nur-desktop">
+<span class="duo-tag">{{ T "m_neu" }}</span>
+<span class="faecher" aria-hidden="true">{{ range slice "01" "06" "07" }}{{ partial "menue-bild.html" (dict "src" (printf "images/magazin-%s.jpg" .) "w" 240) }}{{ end }}</span>
+<h4>{{ T "m_digital_titel" }}</h4>
+<p>{{ T "m_digital_t" }}</p>
+<span class="go">{{ T "register" }}</span>
+</a>
+</div>
+</div>
+</div>
+</li>
+
+{{/* 3 Vereinsleben. Fotos von Menschen erst mit Einverständnis: bis dahin gezeichnete Platzhalter. */}}
+<li{{ if $aktiv.leben }} class="aktiv"{{ end }}>
+<button class="top-btn" type="button" aria-expanded="false" aria-controls="m-leben">{{ T "m_leben" }} {{ $pfeil }}</button>
+<div class="mega" id="m-leben">
+<div class="mega-inner">
+<div class="mega-top"><a href="{{ $url.leben }}" class="alles">{{ T "m_leben_alle" }}</a></div>
+<div class="nur-desktop"><div class="wege vk">
+{{- $monate := split (T "m_monate") "," }}
+<a href="{{ $url.termine }}" class="duo weg"><span class="vk-bild"><span class="blatt" aria-hidden="true" data-monate="{{ T "m_monate" }}"><small>{{ index $monate (sub (int now.Month) 1) }}</small><b class="num">{{ now.Day }}</b>{{ partial "menue-bild.html" (dict "src" "images/marienkaefer-seite.png" "w" 100) }}</span></span><h4>{{ T "m_wann" }}</h4><p>{{ T "m_wann_t" }}</p></a>
+<a href="{{ $url.berichte }}" class="duo weg"><span class="vk-bild foto-oben">{{ partial "menue-bild.html" (dict "src" "images/platzhalter-gaertner.jpg" "w" 640 "style" "object-position:50% 55%") }}</span><h4>{{ T "m_news" }}</h4><p>{{ T "m_news_t" }}</p></a>
+<a href="{{ $url.vereine }}" class="duo weg"><span class="vk-bild foto-oben">{{ partial "menue-bild.html" (dict "src" "images/platzhalter-spross.jpg" "w" 480 "style" "object-position:50% 43%") }}</span><h4>{{ T "m_vereine" }}</h4><p>{{ T "m_vereine_t" }}</p></a>
+<div class="sitz"><a href="{{ $url.leben }}" class="duo weg wort"><span class="vk-bild"><span class="portr">{{ partial "menue-bild.html" (dict "src" "images/praesidentin.png" "w" 320) }}</span></span><h4>{{ T "m_wort" }}</h4><p>{{ T "m_wort_t" }}</p></a>{{ partial "menue-bild.html" (dict "src" "images/schmetterling.png" "w" 180 "class" "falter") }}</div>
+</div></div>
+<div class="gruppe"><ul class="nur-mobil">
+<li><a href="{{ $url.termine }}">{{ T "m_events" }}</a></li>
+<li><a href="{{ $url.termine }}">{{ T "m_kurse" }}</a></li>
+<li><a href="{{ $url.berichte }}">{{ T "m_news_berichte" }}</a></li>
+<li><a href="{{ $url.vereine }}">{{ T "m_vereine" }}</a></li>
+<li><a href="{{ $url.leben }}">{{ T "m_das_wort" }}</a></li>
+</ul></div>
+</div>
+</div>
+</li>
+
+{{/* 4 Gartenwissen: kommt bald. Zum Freischalten "bald-tag" löschen und bei "mega-inner" die Klasse "bald" und "inert" entfernen. */}}
+<li{{ if $aktiv.wissen }} class="aktiv"{{ end }}>
+<button class="top-btn" type="button" aria-expanded="false" aria-controls="m-wissen">{{ T "m_wissen" }} {{ $pfeil }}</button>
+<div class="mega" id="m-wissen">
+<div class="bald-tag">{{ partial "menue-bild.html" (dict "src" "images/sproesslinge.png" "w" 320) }}<p>{{ T "m_bald" }}</p></div>
+<div class="mega-inner bald" inert>
+<div class="mega-top"><a href="{{ $url.wissen }}" class="alles">{{ T "m_wissen_alle" }}</a></div>
+<div class="mega-grid" style="--cols:3">
+<div class="monat">
+{{ partial "menue-bild.html" (dict "src" "images/marienkaefer-seite.png" "w" 150 "class" "kaefer") }}
+<h3>{{ T "m_im_garten" }}</h3>
+<p class="sub">{{ T "m_im_garten_t" }}</p>
+<div class="monat-cols">
+<div class="ernte"><h4>{{ T "m_ernten" }}</h4><ul>{{ range split (T "m_ernte_liste") "|" }}<li>{{ . }}</li>{{ end }}</ul></div>
+<div class="todo"><h4>{{ T "m_todos" }}</h4><ul>{{ range split (T "m_todo_liste") "|" }}<li>{{ . }}</li>{{ end }}</ul></div>
+</div>
+<div class="monate">
+<span class="lbl">{{ T "m_nach_monat" }}</span>
+{{ range $i, $m := $monate }}<a href="{{ $url.wissen }}"{{ if eq $i 11 }} aria-current="true"{{ end }}>{{ $m }}</a>{{ end }}
+</div>
+</div>
+<div>
+<div class="gruppe"><h3>{{ T "m_kalender" }}</h3><ul>
+<li><a href="{{ $url.wissen }}">{{ T "m_aussaat" }}</a></li>
+<li><a href="{{ $url.wissen }}">{{ T "m_nach_monat" }}</a></li>
+<li><a href="{{ $url.wissen }}">{{ T "m_mond" }}</a></li>
+</ul></div>
+<div class="gruppe"><h3>{{ T "m_themen" }}</h3><ul>
+{{ range split (T "m_themen_liste") "|" }}<li><a href="{{ $url.wissen }}">{{ . }}</a></li>{{ end }}
+</ul></div>
+</div>
+<div class="kacheln">
+<a href="{{ $url.wissen }}" class="kachel">
+{{ partial "menue-bild.html" (dict "src" "images/wildblumenwiese.jpg" "w" 680) }}
+<div class="k-text"><span class="k-tag">{{ T "m_frag_uns" }}</span><h4>{{ T "m_tomaten" }}</h4><p>{{ T "m_beratung_t" }}</p><span class="go">{{ T "m_zur_beratung" }}</span></div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</li>
+
+{{/* 5 Für Sektionen */}}
+<li{{ if $aktiv.sektionen }} class="aktiv"{{ end }}>
+<button class="top-btn" type="button" aria-expanded="false" aria-controls="m-sektionen">{{ T "m_sektionen" }} {{ $pfeil }}</button>
+<div class="mega" id="m-sektionen">
+<div class="mega-inner">
+<div class="mega-top"><a href="{{ $url.sektionen }}" class="alles">{{ T "m_sektionen_alle" }}</a></div>
+<div class="mega-grid mg-sektionen">
+<div class="gruppe">
+<h3>{{ T "m_unser_service" }}</h3>
+<ul>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "mitgliederliste" "seite" $sektionen) }}">{{ T "m_mliste" }}</a></li>
+<li><a href="{{ $url.sektionen }}">{{ T "m_vortraege" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "subvention" "seite" $sektionen) }}">{{ T "m_subvention" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "medaillen" "seite" $sektionen) }}">{{ T "m_medaillen" }}</a></li>
+<li class="nur-desktop"><a href="{{ $url.sektionen }}">{{ T "m_material" }}</a></li>
+<li><a href="{{ $url.sektionen }}">{{ T "m_rcs" }}</a></li>
+</ul>
+</div>
+<div class="gruppe">
+<h3>{{ T "m_melden" }}</h3>
+<ul>
+<li class="nur-desktop"><a href="{{ $url.sektionen }}">{{ T "m_aenderungen" }}</a></li>
+<li class="nur-mobil"><a href="{{ $url.sektionen }}">{{ T "m_aenderungen_m" }}</a></li>
+{{- $vorstand := partial "menue-ziel.html" (dict "form" "neuer_vorstand" "seite" $sektionen) }}
+<li class="nur-desktop"><a href="{{ $vorstand }}">{{ T "m_vorstand" }}</a></li>
+<li class="nur-mobil"><a href="{{ $vorstand }}">{{ T "m_vorstand_m" }}</a></li>
+<li><a href="{{ partial "menue-ziel.html" (dict "form" "termin_melden" "seite" $sektionen) }}">{{ T "m_termin" }}</a></li>
+<li class="nur-desktop"><a href="{{ partial "menue-ziel.html" (dict "form" "artikel_einreichen" "seite" $sektionen) }}">{{ T "m_artikel" }}</a></li>
+</ul>
+</div>
+<div class="gruppe nur-mobil"><ul><li><a href="{{ $url.sektionen }}">{{ T "m_vers_mehr" }}</a></li></ul></div>
+<div class="frist-karte">
+{{ partial "menue-bild.html" (dict "src" "images/rotkehlchen.png" "w" 110 "class" "vogel") }}
+<h3>{{ T "next_deadlines" }}</h3>
+{{- $heute := now.Format "2006-01-02" }}{{ $l := site.Language.Lang }}
+<ul data-max="3">
+{{- range sort hugo.Data.fristen.fristen "datum" }}
+{{- $d := time.AsTime .datum }}
+{{- if ge ($d.Format "2006-01-02") $heute }}
+<li data-ende="{{ $d.Format "2006-01-02" }}"><a href="{{ $url.sektionen }}"><b class="num">{{ $d.Format (cond (eq $l "en") "2 Jan" "02.01.") }}</b><span{{ if not (index . $l) }} lang="de"{{ end }}>{{ or (index . $l) .de }}</span></a></li>
+{{- end }}
+{{- end }}
+</ul>
+<a href="{{ $url.sektionen }}" class="alles-klein">{{ T "m_alle_fristen" }}</a>
+</div>
+</div>
+<div class="leiste nur-desktop">
+<h3>{{ T "m_info" }}</h3>
+{{ range slice "m_kongress" "m_modellstatuten" "m_versicherung" "m_logos" "m_gruenden" }}<a href="{{ $url.sektionen }}">{{ T . }}</a>{{ end }}
+</div>
+</div>
+</div>
+</li>
+
+{{/* 6 Über uns */}}
+<li{{ if $aktiv.ueber }} class="aktiv"{{ end }}>
+<button class="top-btn" type="button" aria-expanded="false" aria-controls="m-ueber">{{ T "m_ueber" }} {{ $pfeil }}</button>
+<div class="mega" id="m-ueber">
+<div class="mega-inner">
+<div class="mega-top"><a href="{{ $url.ueber }}" class="alles">{{ T "m_ueber_alle" }}</a></div>
+<div class="mega-grid mg-ueber">
+<div class="gruppe">
+<h3 class="nur-desktop">{{ T "m_die_liga" }}</h3>
+<ul class="nur-desktop">
+{{ range slice "m_geschichte" "m_vorstand_team" "m_statuten" "m_beggen" "m_sponsoring" "m_netzwerk" "m_schirm" }}<li><a href="{{ $url.ueber }}">{{ T . }}</a></li>{{ end }}
+</ul>
+<ul class="nur-mobil">
+{{ range slice "m_geschichte" "m_vorstand_team" "m_statuten" "m_beggen" "m_sponsoring" "m_werben_kurz" "m_presse" "m_schirm" }}<li><a href="{{ $url.ueber }}">{{ T . }}</a></li>{{ end }}
+</ul>
+</div>
+<div class="kontakt">
+<div class="gruppe"><h3>{{ T "contact" }}</h3></div>
+<div class="zeile"><b>Liga Gaart an Heem</b>{{ range split site.Params.adresse " · " }}<br>{{ . }}{{ end }}</div>
+<div class="zeile"><a href="{{ site.Params.telefonLink | safeURL }}" class="num">{{ site.Params.telefon }}</a><br>{{ T "hours" }}</div>
+<div class="zeile">{{ partial "email.html" (dict) }}</div>
+{{- $sp := split (T "m_sprachen") "|" }}
+<div class="sprachen"><ul aria-label="{{ T "m_wir_sprechen" }}">
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 0 }}"><title>{{ index $sp 0 }}</title><path fill="#EF3340" d="M0 0h36v12H0z"/><path fill="#fff" d="M0 12h36v12H0z"/><path fill="#00A3E0" d="M0 24h36v12H0z"/></svg></li>
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 1 }}"><title>{{ index $sp 1 }}</title><path fill="#000" d="M0 0h36v12H0z"/><path fill="#D00" d="M0 12h36v12H0z"/><path fill="#FFCE00" d="M0 24h36v12H0z"/></svg></li>
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 2 }}"><title>{{ index $sp 2 }}</title><path fill="#002654" d="M0 0h12v36H0z"/><path fill="#fff" d="M12 0h12v36H12z"/><path fill="#CE1126" d="M24 0h12v36H24z"/></svg></li>
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 3 }}"><title>{{ index $sp 3 }}</title><path fill="#012169" d="M0 0h36v36H0z"/><path stroke="#fff" stroke-width="7" d="M0 0l36 36M36 0L0 36"/><path stroke="#C8102E" stroke-width="2.6" d="M0 0l36 36M36 0L0 36"/><path stroke="#fff" stroke-width="11" d="M18 0v36M0 18h36"/><path stroke="#C8102E" stroke-width="6.5" d="M18 0v36M0 18h36"/></svg></li>
+</ul></div>
+</div>
+<div class="kacheln nur-desktop">
+<a href="{{ $url.ueber }}" class="kachel cover mint">
+{{ partial "menue-bild.html" (dict "src" "images/magazin-06.jpg" "w" 240) }}
+<div class="k-text"><h4>{{ T "m_werben" | safeHTML }}</h4><p>{{ T "m_werben_t" }}</p><span class="go">{{ T "m_mediadaten" }}</span></div>
+</a>
+<a href="{{ $url.ueber }}" class="kachel mint">
+<div class="k-text"><h4>{{ T "m_presse" }}</h4><p>{{ T "m_presse_t" }}</p><span class="go">{{ T "m_zur_presse" }}</span></div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</li>
+</ul>
+
+<ul class="menu-extra wrap">
+<li><a href="{{ $url.beitreten }}" class="btn btn-primary">{{ T "become_member" }}</a></li>
+<li><a href="{{ site.Params.telefonLink | safeURL }}">{{ T "call_us" }}&nbsp;<span class="num">{{ site.Params.telefon }}</span></a></li>
+<li>{{ partial "email.html" (dict) }}</li>
+</ul>
+</nav>

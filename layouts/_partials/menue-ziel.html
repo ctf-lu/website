@@ -1,0 +1,7 @@
+{{/* Wohin führt ein Menülink? Ein Formular aus data/links.yaml ("form"), sonst die Seite ("seite", z. B. "/mitglieder").
+     Solange ein Formular noch "#" ist, führt der Link zur Seite. Aufruf: partial "menue-ziel.html" (dict "form" "shop" "seite" "/mitglieder") */}}
+{{ $url := "" }}
+{{ with .form }}{{ $f := index hugo.Data.links . }}{{ if and $f (ne $f "#") }}{{ $url = $f }}{{ end }}{{ end }}
+{{ if not $url }}{{ with site.GetPage $.seite }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+{{ if not $url }}{{ $url = "#" }}{{ end }}
+{{ return $url }}

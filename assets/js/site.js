@@ -10,12 +10,95 @@ lesen.addEventListener('click', () => {
   syncLesen();
 });
 
-// Menü auf kleinen Bildschirmen
+// Hauptmenü (Mega-Menü). Am Computer klappt jeder Menüpunkt ein Panel auf; auf Tablet und Handy öffnet "Menü" eine Liste,
+// in der die Menüpunkte aufklappen. Ob das kompakte Menü gilt, entscheidet das CSS (Breite und Textgröße).
 const menuBtn = document.querySelector('.menu-btn'), nav = document.getElementById('hauptnav');
-const setMenu = open => { menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); };
+const kopf = document.querySelector('.site-head'), dimmer = document.querySelector('.dimmer');
+const topBtns = [...nav.querySelectorAll('.top-btn')];
+const mobil = () => getComputedStyle(menuBtn).display !== 'none';
+const panelVon = b => document.getElementById(b.getAttribute('aria-controls'));
+
+// Platz unter dem Kopf, damit Menüs nie unter den Bildschirmrand reichen
+const platz = () => kopf.style.setProperty('--platz', Math.max(160, innerHeight - kopf.getBoundingClientRect().bottom) + 'px');
+
+function schliessen(ausser) {
+  topBtns.forEach(b => {
+    if (b === ausser) return;
+    b.setAttribute('aria-expanded', 'false');
+    panelVon(b).classList.remove('open');
+  });
+  if (!ausser && !nav.classList.contains('open')) document.body.classList.remove('menu-offen');
+}
+const setMenu = open => {
+  menuBtn.setAttribute('aria-expanded', open);
+  platz();
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-offen', open);
+  if (!open) schliessen();
+};
+
+topBtns.forEach(b => b.addEventListener('click', () => {
+  const offen = b.getAttribute('aria-expanded') === 'true';
+  const panel = panelVon(b);
+  const vorher = b.getBoundingClientRect().top;
+  platz();
+  schliessen(b);
+  b.setAttribute('aria-expanded', String(!offen));
+  panel.classList.toggle('open', !offen);
+  if (!mobil()) { document.body.classList.toggle('menu-offen', !offen); return; }
+  // Handy: Die angetippte Zeile bleibt unter dem Finger, dann rückt der Inhalt ins Bild
+  nav.scrollTop += b.getBoundingClientRect().top - vorher;
+  if (offen) return;
+  const n = nav.getBoundingClientRect();
+  let oben = b.getBoundingClientRect().top - n.top;
+  if (oben < 0) { nav.scrollTop += oben; oben = 0; }
+  const fehlt = b.parentElement.getBoundingClientRect().bottom - n.bottom;
+  if (fehlt > 0) nav.scrollBy({ top: Math.min(fehlt, oben), behavior: reduce ? 'auto' : 'smooth' });
+}));
+
+// Tastatur: Wer mit Tab weitergeht, lässt kein Menü offen zurück
+topBtns.forEach(b => b.parentElement.addEventListener('focusout', e => {
+  if (!mobil() && e.relatedTarget && !b.parentElement.contains(e.relatedTarget)) schliessen();
+}));
+kopf.addEventListener('focusout', e => {
+  if (nav.classList.contains('open') && e.relatedTarget && !kopf.contains(e.relatedTarget)) setMenu(false);
+});
+
+// Gedrehtes Tablet, neue Fenstergröße oder größere Schrift: sauber zurücksetzen
+let warMobil = mobil();
+const pruefen = () => {
+  platz();
+  if (mobil() === warMobil) return;
+  warMobil = !warMobil;
+  setMenu(false);
+};
+addEventListener('resize', pruefen);
+addEventListener('scroll', platz, { passive: true });
+new ResizeObserver(pruefen).observe(kopf);
+
 menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const auf = topBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+  if (auf && !mobil()) { schliessen(); auf.focus(); }
+  else if (nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+});
+dimmer.addEventListener('click', () => { schliessen(); if (nav.classList.contains('open')) setMenu(false); });
+// Klick auf einen Link: Menü zu (wichtig bei Sprungzielen auf derselben Seite)
+nav.addEventListener('click', e => { if (e.target.closest('a')) { schliessen(); setMenu(false); } });
+
+// Kalenderblatt unter "Vereinsleben" zeigt immer das heutige Datum
+const blatt = nav.querySelector('.blatt');
+if (blatt) {
+  const d = new Date();
+  blatt.querySelector('small').textContent = blatt.dataset.monate.split(',')[d.getMonth()];
+  blatt.querySelector('b').textContent = d.getDate();
+}
+
+// Am Computer die Menübilder kurz nach dem Laden im Hintergrund holen, damit nichts nachlädt; am Handy erst beim Öffnen
+addEventListener('load', () => setTimeout(() => {
+  if (!mobil()) nav.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+}, 300));
 
 // Foto-Streifen: rastet auf jedem Foto ein, Zähler, Pfeile (auch Pfeiltasten), mit der Maus ziehen, per Touch wischen
 document.querySelectorAll('.strip').forEach(strip => {

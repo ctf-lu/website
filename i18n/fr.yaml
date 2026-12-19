@@ -83,3 +83,114 @@ section_stories: Reportages de la section
 no_text_yet: Cette section ne s’est pas encore présentée.
 back_sections: Toutes les sections
 tag_none: Sans jardins propres
+
+# ---------- Menu principal (méga-menu) ----------
+m_mitmachen: Participer
+m_mitmachen_alle: Tout pour participer
+m_garten_finden: Trouver un jardin
+m_garten_finden_t: Nos sections attribuent des jardins dans tout le pays.
+m_mitglied_t: Magazine, cours et conseils, même sans jardin.
+m_mithelfen: Donner un coup de main
+m_mithelfen_t: Aux événements, comme animateur de cours ou dans une commission.
+m_unterstuetzen: Soutenir
+m_unterstuetzen_t: Faire un don ou offrir une adhésion.
+m_so_garten: Comment obtenir ton jardin
+m_og: Oppene Gaardepäertchen
+m_og_jahr: "2027"
+m_og_t: Des jardins privés ouvrent leurs portes. Viens les visiter ou participe.
+m_spenden: Faire un don
+m_verschenken: Offrir une adhésion
+m_mitglieder: Pour les membres
+m_mitglieder_alle: Vers la page des membres
+m_vorteile: Tes avantages
+m_digital_abo: "<i>Gaart & Heem</i> en version numérique"
+m_magazin: "Magazine <i>Gaart & Heem</i>"
+m_beratung: Conseils jardinage
+m_boerse: Bourse aux jardins
+m_partner: Offres partenaires
+m_reise: Voyage des membres
+m_service: Services
+m_adresse: Changer d’adresse
+m_sektion_wechseln: Changer de section
+m_shop: Boutique
+m_faq: Questions fréquentes
+m_neu: Nouveau
+m_digital_titel: Lire le magazine en numérique ?
+m_digital_t: Reçois chaque numéro sous forme de lien par e-mail.
+m_leben: Vie associative
+m_leben_alle: Vers la vie associative
+m_wann: Que se passe-t-il ?
+m_wann_t: Tous les événements, cours et ateliers en un coup d’œil.
+m_news: Actualités
+m_news_t: Nouvelles et reportages de la vie associative.
+m_vereine: Nos sections
+m_vereine_t: Qui jardine où, et que pousse-t-il derrière la haie ?
+m_wort: Le mot de la présidente
+m_wort_t: Ce qui nous occupe en ce moment, et pourquoi nous avons besoin de toi.
+m_events: Tout l’agenda
+m_kurse: Cours & ateliers
+m_news_berichte: Actualités & reportages
+m_das_wort: Le mot de la présidente
+m_monate: "janv.,févr.,mars,avril,mai,juin,juil.,août,sept.,oct.,nov.,déc."
+m_wissen: Savoir-jardiner
+m_bald: Bientôt disponible
+m_wissen_alle: Vers le savoir-jardiner
+m_im_garten: Au jardin en décembre
+m_im_garten_t: "Période calme : récolter, ranger, planifier."
+m_ernten: À récolter
+m_ernte_liste: "Chou kale & choux de Bruxelles|Poireaux|Mâche|Panais"
+m_todos: À faire
+m_todo_liste: "Badigeonner les troncs|Nettoyer & huiler les outils|Trier les semences, planifier|Nourrir les oiseaux"
+m_nach_monat: Récoltes & tâches par mois
+m_kalender: Calendriers
+m_aussaat: Calendrier des semis
+m_mond: Calendrier lunaire
+m_themen: Thèmes
+m_themen_liste: "Potager|Verger|Jardin d’agrément|Jardiner sans pesticides|Balcon & petits espaces"
+m_frag_uns: Demande-nous
+m_tomaten: Qu’ont donc mes tomates ?
+m_beratung_t: Notre service conseil aide personnellement les membres.
+m_zur_beratung: Vers les conseils
+m_sektionen: Pour les sections
+m_sektionen_alle: Tout pour la vie des sections
+m_unser_service: Nos services
+m_mliste: Demander la liste des membres
+m_vortraege: Organiser conférences & ateliers
+m_subvention: Demander un subside
+m_medaillen: Demander des médailles
+m_material: Commander du matériel
+m_rcs: Aide pour RCS & RBE
+m_melden: Signaler
+m_aenderungen: Changements de membres
+m_aenderungen_m: Signaler des changements de membres
+m_vorstand: Nouveau comité
+m_vorstand_m: Signaler un nouveau comité
+m_termin: Annoncer un événement
+m_artikel: Article pour le magazine
+m_vers_mehr: Assurance, modèles & plus
+m_alle_fristen: Toutes les échéances
+m_info: Infos
+m_kongress: Congrès
+m_modellstatuten: Statuts types
+m_versicherung: Assurance
+m_logos: Logos & modèles
+m_gruenden: Fonder une section
+m_ueber: À propos
+m_ueber_alle: À propos de la Ligue
+m_die_liga: La Ligue
+m_geschichte: Histoire & mission
+m_vorstand_team: Comité & équipe
+m_statuten: Statuts & règlements
+m_beggen: Projet de construction à Beggen
+m_sponsoring: Sponsoring
+m_netzwerk: Réseau international
+m_schirm: Haut patronage
+m_werben_kurz: Publicité dans le magazine
+m_presse: Espace presse
+m_wir_sprechen: Nous parlons
+m_sprachen: "luxembourgeois|allemand|français|anglais"
+m_werben: "Publicité dans <i>Gaart & Heem</i>"
+m_werben_t: Environ 12 000 foyers dans tout le Luxembourg.
+m_mediadaten: Données médias
+m_presse_t: Communiqués, logos et photos à télécharger.
+m_zur_presse: Vers l’espace presse

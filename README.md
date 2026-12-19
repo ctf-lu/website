@@ -16,6 +16,7 @@ The website of the Liga Gaart an Heem, built with [Hugo](https://gohugo.io). Hug
 | Homepage texts | `content/_index.de.md`, `_index.fr.md`, `_index.en.md` |
 | Landing page texts | `content/<page>/_index.<language>.md` |
 | Buttons, menu and footer texts | `i18n/de.yaml`, `fr.yaml`, `en.yaml` |
+| Main menu (what is in it, where links go) | `layouts/_partials/menue.html`; its texts are the `m_…` lines in `i18n/`, its look is `assets/css/menue.css` |
 | Phone, address, e-mail | `hugo.toml` |
 | Design (colours, spacing, layout) | `assets/css/site.css`, `assets/css/seiten.css` |
 | Page structure | `layouts/` |

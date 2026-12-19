@@ -13,7 +13,7 @@
 // "Leichter lesen" vor dem ersten Zeichnen anwenden, damit nichts springt
 try { if (localStorage.getItem('leicht') === '1') document.documentElement.classList.add('leicht'); } catch (e) {}
 </script>
-{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/site.css") (resources.Get "css/seiten.css") | resources.Concat "css/style.css" | minify | fingerprint }}
+{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/site.css") (resources.Get "css/seiten.css") (resources.Get "css/menue.css") | resources.Concat "css/style.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- $logo := partial "bild.html" (dict "src" "images/logo.png" "w" 240) }}
 <link rel="icon" href="{{ $logo.url }}">
@@ -44,27 +44,18 @@ try { if (localStorage.getItem('leicht') === '1') document.documentElement.class
 </div>
 </div>
 
-{{/* Kopf. Mega-Menüs am Desktop kommen später; jeder Menüpunkt führt zu seiner Landingpage. */}}
+{{/* Kopf mit Hauptmenü (Mega-Menü), siehe _partials/menue.html */}}
 <header class="site-head">
 <div class="wrap">
 <a href="{{ site.Home.RelPermalink }}" class="brand">
 <img src="{{ $logo.url }}" alt="Liga Gaart an Heem – {{ T "home" }}" width="{{ $logo.w }}" height="{{ $logo.h }}">
 </a>
-<nav class="main-nav" id="hauptnav" aria-label="{{ T "main_nav" }}">
-<ul>
-{{- range slice "/garten-finden" "/mitglieder" "/sektionen" "/vereinsleben" "/gartenwissen" "/ueber-uns" }}
-{{- with site.GetPage . }}
-<li><a href="{{ .RelPermalink }}"{{ if or (eq $p .) ($p.IsDescendant .) }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
-{{- end }}
-{{- end }}
-<li class="only-menu"><a href="{{ site.Params.telefonLink | safeURL }}">{{ T "call_us" }}&nbsp;<span class="num">{{ site.Params.telefon }}</span></a></li>
-<li class="only-menu">{{ partial "email.html" (dict) }}</li>
-</ul>
-</nav>
-<a href="{{ site.Home.RelPermalink }}#beitreten" class="btn btn-primary head-cta">{{ T "become_member" }}</a>
+{{ partial "menue.html" (dict "seite" .) }}
+<a href="{{ partial "formular.html" (dict "key" "mitglied_werden") }}" class="btn btn-primary head-cta">{{ T "become_member" }}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptnav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>{{ T "menu" }}</button>
 </div>
 </header>
+<div class="dimmer" aria-hidden="true"></div>
 
 <main id="inhalt">
 {{ block "main" . }}{{ end }}

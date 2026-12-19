@@ -82,3 +82,114 @@ section_stories: Berichte der Sektion
 no_text_yet: Diese Sektion hat sich noch nicht vorgestellt.
 back_sections: Alle Sektionen
 tag_none: Ohne eigene Gärten
+
+# ---------- Hauptmenü (Mega-Menü) ----------
+m_mitmachen: Mitmachen
+m_mitmachen_alle: Alles zum Mitmachen
+m_garten_finden: Garten finden
+m_garten_finden_t: Unsere Vereine vergeben Gärten im ganzen Land.
+m_mitglied_t: Magazin, Kurse und Beratung, auch ohne eigenen Garten.
+m_mithelfen: Mithelfen
+m_mithelfen_t: Bei Events, als Kursleitung oder in einer Kommission.
+m_unterstuetzen: Unterstützen
+m_unterstuetzen_t: Spenden oder eine Mitgliedschaft verschenken.
+m_so_garten: So kommst du zu deinem Garten
+m_og: Oppene Gaardepäertchen
+m_og_jahr: "2027"
+m_og_t: Private Gärten öffnen ihre Türen. Komm vorbei oder mach mit.
+m_spenden: Spenden
+m_verschenken: Mitgliedschaft verschenken
+m_mitglieder: Für Mitglieder
+m_mitglieder_alle: Zur Seite für Mitglieder
+m_vorteile: Deine Vorteile
+m_digital_abo: "<i>Gaart & Heem</i> digital abonnieren"
+m_magazin: "Magazin <i>Gaart & Heem</i>"
+m_beratung: Gartenberatung
+m_boerse: Kleingärtnerbörse
+m_partner: Partnerangebote
+m_reise: Mitgliederreise
+m_service: Service
+m_adresse: Adresse ändern
+m_sektion_wechseln: Sektion wechseln
+m_shop: Shop
+m_faq: Häufige Fragen
+m_neu: Neu
+m_digital_titel: Magazin lieber digital lesen?
+m_digital_t: Jede Ausgabe als Link per E-Mail bekommen.
+m_leben: Vereinsleben
+m_leben_alle: Zum Vereinsleben
+m_wann: Was ist wann los?
+m_wann_t: Alle Events, Kurse und Workshops auf einen Blick.
+m_news: Neuigkeiten
+m_news_t: News und Berichte aus dem Vereinsleben.
+m_vereine: Unsere Vereine
+m_vereine_t: Wer gärtnert wo, und was wächst hinter der Hecke?
+m_wort: Wort der Präsidentin
+m_wort_t: Was uns gerade bewegt, und warum es dich braucht.
+m_events: Alle Events
+m_kurse: Kurse & Workshops
+m_news_berichte: News & Berichte
+m_das_wort: Das Wort der Präsidentin
+m_monate: "Jan,Feb,März,Apr,Mai,Juni,Juli,Aug,Sept,Okt,Nov,Dez"
+m_wissen: Gartenwissen
+m_bald: Kommt bald
+m_wissen_alle: Zum Gartenwissen
+m_im_garten: Im Garten im Dezember
+m_im_garten_t: "Ruhige Zeit: ernten, aufräumen, planen."
+m_ernten: Jetzt ernten
+m_ernte_liste: "Grünkohl & Rosenkohl|Lauch|Feldsalat|Pastinaken"
+m_todos: To-dos
+m_todo_liste: "Obststämme weißeln|Werkzeug säubern & ölen|Saatgut sichten, Beete planen|Vögel füttern"
+m_nach_monat: Ernte & To-dos nach Monat
+m_kalender: Kalender
+m_aussaat: Aussaatkalender
+m_mond: Mondkalender
+m_themen: Themen
+m_themen_liste: "Gemüsegarten|Obstgarten|Ziergarten|Gärtnern ohne Pestizide|Balkon & kleine Flächen"
+m_frag_uns: Frag uns
+m_tomaten: Was ist mit meinen Tomaten los?
+m_beratung_t: Unsere Gartenberatung hilft Mitgliedern persönlich weiter.
+m_zur_beratung: Zur Gartenberatung
+m_sektionen: Für Sektionen
+m_sektionen_alle: Alles für die Vereinsarbeit
+m_unser_service: Unser Service
+m_mliste: Mitgliederliste anfordern
+m_vortraege: Vorträge & Workshops planen
+m_subvention: Subvention beantragen
+m_medaillen: Medaillen beantragen
+m_material: Material bestellen
+m_rcs: Hilfe bei RCS & RBE
+m_melden: Melden
+m_aenderungen: Mitgliederänderungen
+m_aenderungen_m: Mitgliederänderungen melden
+m_vorstand: Neuer Vorstand
+m_vorstand_m: Neuen Vorstand melden
+m_termin: Termin melden
+m_artikel: Artikel fürs Magazin
+m_vers_mehr: Versicherung, Vorlagen & mehr
+m_alle_fristen: Alle Fristen
+m_info: Info
+m_kongress: Kongress
+m_modellstatuten: Modellstatuten
+m_versicherung: Versicherung
+m_logos: Logos & Vorlagen
+m_gruenden: Sektion gründen
+m_ueber: Über uns
+m_ueber_alle: Über die Liga Gaart an Heem
+m_die_liga: Die Liga
+m_geschichte: Geschichte & Mission
+m_vorstand_team: Vorstand & Team
+m_statuten: Statuten & Reglemente
+m_beggen: Bauprojekt in Beggen
+m_sponsoring: Sponsoring
+m_netzwerk: Internationales Netzwerk
+m_schirm: Schirmherrschaft
+m_werben_kurz: Werben im Magazin
+m_presse: Pressebereich
+m_wir_sprechen: Wir sprechen
+m_sprachen: "Luxemburgisch|Deutsch|Französisch|Englisch"
+m_werben: "Werben in <i>Gaart & Heem</i>"
+m_werben_t: Rund 12.000 Haushalte in ganz Luxemburg.
+m_mediadaten: Mediadaten
+m_presse_t: Mitteilungen, Logos und Fotos zum Herunterladen.
+m_zur_presse: Zum Pressebereich

@@ -83,3 +83,114 @@ section_stories: Stories from the section
 no_text_yet: This section hasn’t introduced itself yet.
 back_sections: All sections
 tag_none: No gardens of its own
+
+# ---------- Main menu (mega menu) ----------
+m_mitmachen: Get involved
+m_mitmachen_alle: All ways to get involved
+m_garten_finden: Find a garden
+m_garten_finden_t: Our sections give out gardens all over the country.
+m_mitglied_t: Magazine, courses and advice, even without a garden.
+m_mithelfen: Lend a hand
+m_mithelfen_t: At events, as a course leader or on a committee.
+m_unterstuetzen: Support us
+m_unterstuetzen_t: Donate or give a membership as a gift.
+m_so_garten: How to get your garden
+m_og: Oppene Gaardepäertchen
+m_og_jahr: "2027"
+m_og_t: Private gardens open their gates. Come and visit, or take part.
+m_spenden: Donate
+m_verschenken: Give a membership
+m_mitglieder: For members
+m_mitglieder_alle: Go to the members’ page
+m_vorteile: Your benefits
+m_digital_abo: "Read <i>Gaart & Heem</i> digitally"
+m_magazin: "<i>Gaart & Heem</i> magazine"
+m_beratung: Garden advice
+m_boerse: Garden exchange
+m_partner: Partner offers
+m_reise: Members’ trip
+m_service: Service
+m_adresse: Change your address
+m_sektion_wechseln: Change section
+m_shop: Shop
+m_faq: Questions & answers
+m_neu: New
+m_digital_titel: Rather read the magazine online?
+m_digital_t: Get every issue as a link by email.
+m_leben: Club life
+m_leben_alle: Go to club life
+m_wann: What’s on?
+m_wann_t: All events, courses and workshops at a glance.
+m_news: News
+m_news_t: News and stories from club life.
+m_vereine: Our sections
+m_vereine_t: Who gardens where, and what grows behind the hedge?
+m_wort: A word from the president
+m_wort_t: What’s on our minds right now, and why we need you.
+m_events: All events
+m_kurse: Courses & workshops
+m_news_berichte: News & stories
+m_das_wort: A word from the president
+m_monate: "Jan,Feb,Mar,Apr,May,June,July,Aug,Sept,Oct,Nov,Dec"
+m_wissen: Garden know-how
+m_bald: Coming soon
+m_wissen_alle: Go to garden know-how
+m_im_garten: In the garden in December
+m_im_garten_t: "A quiet time: harvest, tidy up, plan."
+m_ernten: Harvest now
+m_ernte_liste: "Kale & sprouts|Leeks|Lamb’s lettuce|Parsnips"
+m_todos: To-dos
+m_todo_liste: "Whitewash fruit trees|Clean & oil your tools|Sort seeds, plan beds|Feed the birds"
+m_nach_monat: Harvest & to-dos by month
+m_kalender: Calendars
+m_aussaat: Sowing calendar
+m_mond: Moon calendar
+m_themen: Topics
+m_themen_liste: "Vegetable garden|Fruit garden|Flower garden|Gardening without pesticides|Balconies & small spaces"
+m_frag_uns: Ask us
+m_tomaten: What’s wrong with my tomatoes?
+m_beratung_t: Our garden advice service helps members in person.
+m_zur_beratung: Go to garden advice
+m_sektionen: For sections
+m_sektionen_alle: Everything for running a section
+m_unser_service: Our service
+m_mliste: Request the member list
+m_vortraege: Plan talks & workshops
+m_subvention: Apply for a grant
+m_medaillen: Apply for medals
+m_material: Order materials
+m_rcs: Help with RCS & RBE
+m_melden: Report
+m_aenderungen: Member changes
+m_aenderungen_m: Report member changes
+m_vorstand: New committee
+m_vorstand_m: Report a new committee
+m_termin: Submit an event
+m_artikel: Article for the magazine
+m_vers_mehr: Insurance, templates & more
+m_alle_fristen: All deadlines
+m_info: Info
+m_kongress: Congress
+m_modellstatuten: Model statutes
+m_versicherung: Insurance
+m_logos: Logos & templates
+m_gruenden: Start a section
+m_ueber: About us
+m_ueber_alle: About the Liga Gaart an Heem
+m_die_liga: The Liga
+m_geschichte: History & mission
+m_vorstand_team: Board & team
+m_statuten: Statutes & rules
+m_beggen: Building project in Beggen
+m_sponsoring: Sponsorship
+m_netzwerk: International network
+m_schirm: Patronage
+m_werben_kurz: Advertise in the magazine
+m_presse: Press area
+m_wir_sprechen: We speak
+m_sprachen: "Luxembourgish|German|French|English"
+m_werben: "Advertise in <i>Gaart & Heem</i>"
+m_werben_t: Around 12,000 households across Luxembourg.
+m_mediadaten: Media kit
+m_presse_t: Press releases, logos and photos to download.
+m_zur_presse: Go to the press area

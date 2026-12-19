@@ -1,0 +1,3 @@
+{{/* Bild im Menü: verkleinert, lädt erst beim Aufklappen. Aufruf: partial "menue-bild.html" (dict "src" "images/x.png" "w" 360 "class" "…" "style" "…") */}}
+{{- $b := partial "bild.html" (dict "src" .src "w" .w) -}}
+<img src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="" loading="lazy" decoding="async"{{ with .class }} class="{{ . }}"{{ end }}{{ with .style }} style="{{ . | safeCSS }}"{{ end }}>
