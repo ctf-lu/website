@@ -1,0 +1,30 @@
+{{/* Alle Sektionen mit Kartenpunkt, Seite und Formular-Links, für die aktuelle Sprache.
+     Der Kartenpunkt ist die Ortsmitte aus der offiziellen Ortsliste (assets/daten/orte.json),
+     außer "breite"/"laenge" sind in data/sektionen.yaml eingetragen. */}}
+{{ $orte := dict }}
+{{ with resources.Get "daten/orte.json" }}
+  {{ range . | transform.Unmarshal }}
+    {{ $orte = merge $orte (dict (printf "%s|%s" .o .g) .) }}
+    {{ if not (index $orte .o) }}{{ $orte = merge $orte (dict .o .) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $l := site.Language.Lang }}
+{{ $liste := slice }}
+{{ range hugo.Data.sektionen.sektionen }}
+  {{ $slug := urlize (strings.TrimPrefix "Sektion " .name) }}
+  {{ $ort := or (index $orte (printf "%s|%s" .ort .gemeinde)) (index $orte .ort) }}
+  {{ $la := 0.0 }}{{ $lo := 0.0 }}
+  {{ with $ort }}{{ $la = .la }}{{ $lo = .lo }}{{ end }}
+  {{ with .breite }}{{ $la = . }}{{ end }}{{ with .laenge }}{{ $lo = . }}{{ end }}
+  {{ $seite := site.GetPage (printf "/sektion/%s" $slug) }}
+  {{ $liste = $liste | append (dict
+      "name" .name "slug" $slug "ort" (.ort | default "") "gemeinde" (.gemeinde | default "")
+      "la" $la "lo" $lo "zentral" (.zentral | default false)
+      "kg" (.kleingaerten | default false) "gg" (.gemeinschaftsgarten | default false)
+      "url" (cond (ne $seite nil) $seite.RelPermalink "#")
+      "kontakt" (cond (.kontakt | default false) (partial "formular.html" (dict "key" "kontakt_sektion" "sektion" .name)) "")
+      "beitreten" (partial "formular.html" (dict "key" "mitglied_werden" "sektion" .name))
+      "foto" (.foto | default "") "text" (or (index (.text | default dict) $l) (index (.text | default dict) "de") "")
+  ) }}
+{{ end }}
+{{ return $liste }}

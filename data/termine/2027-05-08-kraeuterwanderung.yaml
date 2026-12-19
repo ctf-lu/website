@@ -1,0 +1,19 @@
+# BEISPIEL: Datum und Ort bitte anpassen
+datum: 2027-05-08
+datum_bis: ""
+uhrzeit: "14:00"
+ort: "[ORT]"
+anmeldung: ""
+bild: ""
+de:
+  titel: Kräuterwanderung
+  kurz: Wildkräuter erkennen und sammeln, mit unserer Gartenfachberaterin.
+  text: ""
+fr:
+  titel: Balade des herbes sauvages
+  kurz: Reconnaître et cueillir les herbes sauvages, avec notre conseillère en jardinage.
+  text: ""
+en:
+  titel: Wild herb walk
+  kurz: Learn to spot and gather wild herbs, with our gardening advisor.
+  text: ""

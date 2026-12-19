@@ -1,0 +1,12 @@
+{{/* Wohin führt ein Link? "#abschnitt", ein Formular aus data/links.yaml oder eine Seite (z. B. "termine").
+     Ist ein Formular noch nicht eingetragen, führt der Link zur Seite für Mitglieder. */}}
+{{ $z := . }}
+{{ $url := "#" }}
+{{ $form := index hugo.Data.links $z }}
+{{ $seite := site.GetPage (printf "/%s" $z) }}
+{{ if hasPrefix $z "#" }}{{ $url = $z }}
+{{ else if and $form (ne $form "#") }}{{ $url = $form }}
+{{ else if $seite }}{{ $url = $seite.RelPermalink }}
+{{ else }}{{ with site.GetPage "/mitglieder" }}{{ $url = .RelPermalink }}{{ end }}
+{{ end }}
+{{ return $url }}

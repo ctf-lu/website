@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $l := site.Language.Lang }}
+{{- $daten := or .Params.termin .Params.bericht }}
+{{- $tx := index $daten $l }}
+{{- if .Params.fallback }}{{ $tx = $daten.de }}{{ end }}
+<article{{ if .Params.fallback }} lang="de"{{ end }}>
+<section class="page-head">
+<div class="wrap stack" style="gap:1rem;max-width:52rem">
+<a href="{{ .Parent.RelPermalink }}" class="more back"><span>{{ if .Params.termin }}{{ T "back_events" }}{{ else }}{{ T "back_stories" }}{{ end }}</span></a>
+<p class="when">
+{{- with .Params.termin }}{{ partial "datum.html" (dict "von" .datum "bis" .datum_bis) }}{{ with .uhrzeit }}, {{ . }}{{ end }}{{ with .ort }} · {{ . }}{{ end }}{{ end }}
+{{- with .Params.bericht }}{{ time.Format ":date_long" .datum }}{{ with .sektion }} · {{ . }}{{ end }}{{ end }}
+</p>
+<h1 class="h2-lead">{{ .Title }}</h1>
+{{ with $tx.kurz }}<p class="lede">{{ . }}</p>{{ end }}
+{{ with .Params.termin }}{{ with .anmeldung }}<a href="{{ . }}" class="btn btn-primary" style="align-self:flex-start">{{ T "register" }}</a>{{ end }}{{ end }}
+</div>
+</section>
+<div class="wrap page-body">
+<div class="split" style="align-items:flex-start">
+{{ with $tx.text }}<div class="prose" style="flex:1 1 420px;min-width:0">{{ . | markdownify }}</div>{{ end }}
+{{ with $daten.bild }}{{ $b := partial "bild.html" (dict "src" . "w" 1200) }}<img class="detail-photo" src="{{ $b.url }}" alt="" width="{{ $b.w }}" height="{{ $b.h }}">{{ end }}
+</div>
+</div>
+</article>
+{{ end }}

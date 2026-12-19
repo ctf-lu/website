@@ -1,0 +1,9 @@
+{{/* Eine Seite pro Sektion und Sprache, aus data/sektionen.yaml */}}
+{{ .EnableAllLanguages }}
+{{ range hugo.Data.sektionen.sektionen }}
+  {{ $.AddPage (dict
+      "path" (urlize (strings.TrimPrefix "Sektion " .name))
+      "title" .name
+      "params" (dict "sektion" .)
+  ) }}
+{{ end }}

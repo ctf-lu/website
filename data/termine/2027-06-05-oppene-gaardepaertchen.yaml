@@ -1,0 +1,19 @@
+# BEISPIEL: Datum und Ort bitte anpassen
+datum: 2027-06-05
+datum_bis: 2027-06-06
+uhrzeit: ""
+ort: ganz Luxemburg
+anmeldung: ""
+bild: ""
+de:
+  titel: Oppene Gaardepäertchen
+  kurz: Private Gärten öffnen ihre Türen, im Rahmen der Rendez-vous aux Jardins.
+  text: ""
+fr:
+  titel: Oppene Gaardepäertchen
+  kurz: Des jardins privés ouvrent leurs portes, dans le cadre des Rendez-vous aux Jardins.
+  text: ""
+en:
+  titel: Oppene Gaardepäertchen
+  kurz: Private gardens open their gates, as part of the Rendez-vous aux Jardins.
+  text: ""

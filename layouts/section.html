@@ -1,0 +1,48 @@
+{{ define "main" }}
+<section class="page-head">
+<div class="wrap stack" style="gap:1rem;max-width:52rem">
+<h1 class="h2-lead">{{ .Title }}</h1>
+{{ with .Params.intro }}<p class="lede">{{ . }}</p>{{ end }}
+</div>
+</section>
+
+<div class="wrap page-body stack">
+{{- if eq .Section "termine" }}
+  {{- $liste := partial "termine-kommend.html" . }}
+  <div class="events">
+  {{- range $i, $t := $liste }}{{ partial "termin-karte.html" (dict "seite" $t "i" $i) }}{{ end }}
+  </div>
+  <p class="leer"{{ if $liste }} hidden{{ end }}>{{ T "no_events" }}</p>
+  {{ partial "fristen.html" (dict "max" 99) }}
+
+{{- else if eq .Section "berichte" }}
+  <div class="stories">
+  {{- range $i, $b := .Pages.ByDate.Reverse }}{{ partial "bericht-karte.html" (dict "seite" $b "i" $i) }}{{ end }}
+  </div>
+
+{{- else }}
+  {{- $zeige := .Params.zeige | default slice }}
+  {{- if in $zeige "finder" }}{{ partial "finder.html" (dict "karte" true "alle" true) }}<p><a href="{{ (site.GetPage "/sektion").RelPermalink }}" class="more"><span>{{ T "all_sections" }}</span></a></p>{{ end }}
+  {{- if in $zeige "fristen" }}<div style="max-width:28rem">{{ partial "fristen.html" (dict "max" 99) }}</div>{{ end }}
+  {{- if in $zeige "termine" }}
+    {{- with site.GetPage "/termine" }}
+    <div class="section-head"><h2 class="h2">{{ .Title }}</h2><a href="{{ .RelPermalink }}" class="more"><span>{{ T "all_events" }}</span></a></div>
+    {{- end }}
+    <div class="events" data-max="3">
+    {{- range $i, $t := first 6 (partial "termine-kommend.html" .) }}{{ partial "termin-karte.html" (dict "seite" $t "i" $i) }}{{ end }}
+    </div>
+    <p class="leer" hidden>{{ T "no_events" }}</p>
+  {{- end }}
+  {{- if in $zeige "berichte" }}
+    {{- with site.GetPage "/berichte" }}
+    <div class="section-head"><h2 class="h2">{{ .Title }}</h2><a href="{{ .RelPermalink }}" class="more"><span>{{ T "all_stories" }}</span></a></div>
+    <div class="stories">
+    {{- range $i, $b := first 3 .Pages.ByDate.Reverse }}{{ partial "bericht-karte.html" (dict "seite" $b "i" $i) }}{{ end }}
+    </div>
+    {{- end }}
+  {{- end }}
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- if and (not .Content) (not $zeige) }}<p class="stub">{{ T "coming_soon" }}</p>{{ end }}
+{{- end }}
+</div>
+{{ end }}

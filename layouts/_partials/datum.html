@@ -1,0 +1,12 @@
+{{/* Datum (oder Zeitraum) in der Sprache der Seite. Aufruf: partial "datum.html" (dict "von" ... "bis" ...) */}}
+{{ $von := time.AsTime .von }}
+{{ $txt := time.Format ":date_long" $von }}
+{{ with .bis }}
+  {{ $bis := time.AsTime . }}
+  {{ if and (eq $von.Month $bis.Month) (eq $von.Year $bis.Year) }}
+    {{ $txt = printf "%d%s%s" $von.Day (cond (eq site.Language.Lang "de") ".–" "–") (time.Format ":date_long" $bis) }}
+  {{ else }}
+    {{ $txt = printf "%s – %s" $txt (time.Format ":date_long" $bis) }}
+  {{ end }}
+{{ end }}
+{{ return $txt }}

@@ -1,0 +1,7 @@
+{{/* E-Mail mit Spamschutz: Im HTML steht die Adresse nur rückwärts und ohne @.
+     Das Skript baut daraus einen normalen Link. Ohne Skript sieht man "info [at] ctf.lu". */}}
+{{ $mail := .mail | default site.Params.email }}
+{{ $parts := split $mail "@" }}
+{{ $r := "" }}{{ range split (delimit $parts "|") "" }}{{ $r = printf "%s%s" . $r }}{{ end }}
+<a class="js-mail{{ with .class }} {{ . }}{{ end }}" data-m="{{ $r }}" href="#kontakt">{{ index $parts 0 }} [at] {{ index $parts 1 }}</a>
+{{- /**/ -}}

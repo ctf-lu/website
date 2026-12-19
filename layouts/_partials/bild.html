@@ -1,0 +1,10 @@
+{{/* Verkleinert ein Bild auf die nötige Breite. Gibt url, w und h zurück. Aufruf: partial "bild.html" (dict "src" "images/x.jpg" "w" 1200) */}}
+{{ $src := strings.TrimPrefix "/" (.src | default "") }}
+{{ $r := resources.Get $src }}
+{{ $out := dict "url" (printf "/%s" $src) "w" 0 "h" 0 }}
+{{ with $r }}
+  {{ $img := . }}
+  {{ if gt $img.Width $.w }}{{ $img = $img.Resize (printf "%dx q78" $.w) }}{{ end }}
+  {{ $out = dict "url" $img.RelPermalink "w" $img.Width "h" $img.Height }}
+{{ end }}
+{{ return $out }}

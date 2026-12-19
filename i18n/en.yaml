@@ -1,0 +1,85 @@
+# Recurring texts – English
+# ENTWURF (von Claude übersetzt): bitte prüfen.
+skip: Skip to content
+call_us: "Call us:"
+hours: Mon–Fri 8am–4pm
+write_us: "Write to us:"
+easier_reading: Easier reading
+language: Language
+main_nav: Main navigation
+menu: Menu
+home: Home
+become_member: Become a member
+quick_entry: Quick links
+photos_label: Photos from our sections
+prev_photo: Previous photo
+next_photo: Next photo
+photo_placeholder: "[Group photo section …]"
+rather_phone: Prefer the phone?
+finder_label: Municipality or postcode
+finder_placeholder: e.g. Bettembourg or 3225
+search: Search
+finder_results: "Sections near “{{ .q }}”"
+finder_none: "We couldn’t find a section for “{{ .q }}”. Call or write to us and we’ll help you:"
+finder_empty: Please enter a municipality or postcode.
+all_events: All events
+all_stories: All stories
+back_events: Back to all events
+back_stories: Back to all stories
+next_deadlines: Upcoming deadlines
+subscribe_calendar: Subscribe to calendar
+as_pdf: As PDF
+no_events: No events coming up right now. Check back soon!
+wissen_title: "What to do in the garden in {{ .month }}?"
+legal: Legal
+imprint: Legal notice
+privacy: Privacy
+accessibility: Accessibility
+contact_title_a: In person
+contact_title_b: on the phone?
+contact_text: Our office is happy to help, in German, English, French and Luxembourgish.
+org_line1: Ligue CTF
+org_line2: Registered charity
+f_about: About us
+f_history: History
+f_board: Board & team
+f_neit_heem: Neit Heem
+f_press: Press
+f_join: Get involved
+f_find_club: Find a section
+f_find_garden: Find a garden
+f_follow: Follow us
+coming_soon: This page is being built.
+register: Sign up
+deadline: Deadline
+f_locate: Use my location
+f_locating: Finding your location …
+f_locate_fail: We couldn’t find your location. Please enter a place or postcode.
+f_only_gardens: Only sections with gardens
+f_near: "Sections nearest to {q}"
+f_my_location: your location
+f_unknown: "We don’t know “{q}”. Please check the spelling or try the postcode."
+f_km: "approx. {km} km"
+f_more: Show more sections
+f_list: List
+f_map: Map
+f_view: View
+f_sample: "Sample data: the real list of sections is coming."
+f_map_label: Map of all sections
+tag_kleingaerten: Allotments
+tag_gemeinschaftsgarten: Community garden
+contact: Contact
+contact_section: Contact the section
+about_section: About the section
+central_title: Prefer to join centrally?
+central_text: In the Melusina section you’re a member without belonging to a local club.
+join_section: "Become a member of {{ .name }}"
+join_section_text: Just a few details, the section is already selected.
+join_now: Go to the sign-up form
+all_sections: All sections
+municipality: Municipality
+section_events: Section events
+section_stories: Stories from the section
+no_text_yet: This section hasn’t introduced itself yet.
+back_sections: All sections
+tag_none: No gardens of its own

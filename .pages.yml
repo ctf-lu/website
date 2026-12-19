@@ -1,0 +1,190 @@
+# Einstellungen für das Bearbeitungsfenster (Pages CMS, https://pagescms.org).
+# Hier steht, welche Inhalte die Kollegin bearbeiten kann und welche Felder es gibt.
+media:
+  input: assets/uploads
+  output: /uploads
+  categories: [image, document]
+
+content:
+  - name: termine
+    label: Termine
+    type: collection
+    path: data/termine
+    format: yaml
+    filename: "{year}-{month}-{day}-{primary}.yaml"
+    view:
+      fields: [de.titel, datum, ort]
+      primary: de.titel
+      sort: [datum]
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: datum, label: "Datum (Beginn)", type: date, required: true }
+      - { name: datum_bis, label: "Bis (nur bei mehrtägigen Terminen)", type: date }
+      - { name: uhrzeit, label: "Uhrzeit (z. B. 14:00)", type: string }
+      - { name: ort, label: Ort, type: string, required: true }
+      - { name: sektion, label: "Sektion (Name wie in der Sektionsliste, optional)", type: string }
+      - { name: anmeldung, label: "Link zur Anmeldung (optional, z. B. Jotform)", type: string }
+      - { name: bild, label: "Foto (optional)", type: image }
+      - name: de
+        label: Deutsch
+        type: object
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: kurz, label: "Kurztext (1–2 Sätze, für die Übersicht)", type: text }
+          - { name: text, label: "Ausführlicher Text (optional)", type: rich-text }
+      - name: fr
+        label: Français
+        type: object
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: kurz, label: "Kurztext (1–2 Sätze, für die Übersicht)", type: text }
+          - { name: text, label: "Ausführlicher Text (optional)", type: rich-text }
+      - name: en
+        label: English
+        type: object
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: kurz, label: "Kurztext (1–2 Sätze, für die Übersicht)", type: text }
+          - { name: text, label: "Ausführlicher Text (optional)", type: rich-text }
+
+  - name: berichte
+    label: Berichte aus den Sektionen
+    type: collection
+    path: data/berichte
+    format: yaml
+    filename: "{year}-{month}-{day}-{primary}.yaml"
+    view:
+      fields: [de.titel, sektion, datum]
+      primary: de.titel
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: datum, label: Datum, type: date, required: true }
+      - { name: sektion, label: Sektion, type: string, required: true }
+      - { name: bild, label: Foto, type: image }
+      - name: de
+        label: Deutsch
+        type: object
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: text, label: Text, type: rich-text }
+      - name: fr
+        label: Français
+        type: object
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: text, label: Text, type: rich-text }
+      - name: en
+        label: English
+        type: object
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: text, label: Text, type: rich-text }
+
+  - name: fristen
+    label: Fristen für Sektionen
+    type: file
+    path: data/fristen.yaml
+    format: yaml
+    fields:
+      - name: fristen
+        label: Fristen
+        type: object
+        list: true
+        fields:
+          - { name: datum, label: Datum, type: date, required: true }
+          - { name: de, label: Deutsch, type: string, required: true }
+          - { name: fr, label: Français, type: string }
+          - { name: en, label: English, type: string }
+
+  - name: magazin
+    label: Magazin Gaart & Heem
+    type: file
+    path: data/magazin.yaml
+    format: yaml
+    fields:
+      - name: ausgaben
+        label: "Ausgaben (neueste zuerst)"
+        type: object
+        list: true
+        fields:
+          - { name: nummer, label: Nummer, type: number, required: true }
+          - { name: ausgabe, label: "Ausgabe (z. B. 3/2026)", type: string }
+          - { name: titelbild, label: Titelbild, type: image, required: true }
+          - { name: leseprobe, label: "Leseprobe (PDF, nur für die neueste Ausgabe)", type: file }
+
+  - name: fotos
+    label: Fotos im Streifen (Startseite)
+    type: file
+    path: data/fotos.yaml
+    format: yaml
+    fields:
+      - name: fotos
+        label: Fotos
+        type: object
+        list: true
+        fields:
+          - { name: bild, label: Foto, type: image }
+          - { name: ausschnitt, label: "Bildausschnitt (z. B. center 30%), meist leer lassen", type: string }
+          - name: alt
+            label: "Bildbeschreibung für blinde Menschen"
+            type: object
+            fields:
+              - { name: de, label: Deutsch, type: string }
+              - { name: fr, label: Français, type: string }
+              - { name: en, label: English, type: string }
+
+  - name: sektionen
+    label: Sektionen (Vereinssuche, Karte, Sektionsseiten)
+    type: file
+    path: data/sektionen.yaml
+    format: yaml
+    fields:
+      - { name: beispieldaten, label: "Beispieldaten (Hinweis auf der Seite zeigen)", type: boolean }
+      - name: sektionen
+        label: Sektionen
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Name (z. B. Sektion Bettembourg)", type: string, required: true }
+          - { name: zentral, label: "Zentrale Sektion (Melusina): ohne Ort, immer am Ende der Suchergebnisse", type: boolean }
+          - { name: ort, label: "Ort (wie in der offiziellen Ortsliste geschrieben)", type: string }
+          - { name: gemeinde, label: Gemeinde, type: string }
+          - { name: breite, label: "Breitengrad (nur wenn nicht die Ortsmitte, z. B. Stadtviertel)", type: number }
+          - { name: laenge, label: "Längengrad (nur wenn nicht die Ortsmitte)", type: number }
+          - { name: kleingaerten, label: "Hat Kleingärten", type: boolean }
+          - { name: gemeinschaftsgarten, label: "Hat einen Gemeinschaftsgarten", type: boolean }
+          - { name: kontakt, label: "Kontakt-Knopf zeigen (Nachrichten gehen an info@ctf.lu)", type: boolean }
+          - { name: foto, label: "Foto (optional)", type: image }
+          - name: text
+            label: "Vorstellung (optional)"
+            type: object
+            fields:
+              - { name: de, label: Deutsch, type: rich-text }
+              - { name: fr, label: Français, type: rich-text }
+              - { name: en, label: English, type: rich-text }
+
+  - name: links
+    label: Formular-Links (Jotform usw.)
+    type: file
+    path: data/links.yaml
+    format: yaml
+    fields:
+      - { name: mitglied_werden, label: "mitglied_werden", type: string }
+      - { name: anmeldeformular_papier, label: "anmeldeformular_papier", type: string }
+      - { name: gartenberatung, label: "gartenberatung", type: string }
+      - { name: adresse_aendern, label: "adresse_aendern", type: string }
+      - { name: digitale_ausgabe, label: "digitale_ausgabe", type: string }
+      - { name: termin_melden, label: "termin_melden", type: string }
+      - { name: artikel_einreichen, label: "artikel_einreichen", type: string }
+      - { name: mitgliederliste, label: "mitgliederliste", type: string }
+      - { name: medaillen, label: "medaillen", type: string }
+      - { name: neuer_vorstand, label: "neuer_vorstand", type: string }
+      - { name: etiketten, label: "etiketten", type: string }
+      - { name: subvention, label: "subvention", type: string }
+      - { name: mitglied_uebertragen, label: "mitglied_uebertragen", type: string }
+      - { name: shop, label: "shop", type: string }
+      - { name: mitgliederreise, label: "mitgliederreise", type: string }
+      - { name: kleingaertnerboerse, label: "kleingaertnerboerse", type: string }
+      - { name: facebook, label: "facebook", type: string }
+      - { name: instagram, label: "instagram", type: string }
+      - { name: kontakt_sektion, label: "kontakt_sektion (Kontaktformular für Sektionen)", type: string }

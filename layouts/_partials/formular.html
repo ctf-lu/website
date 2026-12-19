@@ -1,0 +1,11 @@
+{{/* Link zu einem Formular aus data/links.yaml, optional mit vorausgewählter Sektion (?sektion=…).
+     Solange das Formular nicht eingetragen ist ("#"): Anmeldung führt zu "Mitglied werden", Kontakt zum Sekretariat. */}}
+{{ $basis := index hugo.Data.links .key }}
+{{ $url := "" }}
+{{ if and $basis (ne $basis "#") }}
+  {{ $url = $basis }}
+  {{ with .sektion }}{{ $url = printf "%s%ssektion=%s" $basis (cond (in $basis "?") "&" "?") (urlquery .) }}{{ end }}
+{{ else if eq .key "mitglied_werden" }}{{ $url = printf "%s#beitreten" site.Home.RelPermalink }}
+{{ else }}{{ $url = "#kontakt" }}
+{{ end }}
+{{ return $url }}

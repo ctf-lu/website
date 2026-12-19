@@ -1,0 +1,224 @@
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $links := hugo.Data.links }}
+{{ $pfeil := `<span class="arrow" aria-hidden="true"></span>` | safeHTML }}
+
+<!-- Begrüßung -->
+<section class="hero" aria-labelledby="hero-title">
+<div class="wrap hero-text">
+<h1 class="h1" id="hero-title">{{ $p.hero.titel | safeHTML }}</h1>
+<p class="lede">{{ $p.hero.text }}</p>
+<div class="hero-ctas"><a href="#beitreten" class="btn btn-primary btn-lg">{{ T "become_member" }}</a><a href="#finden" class="more"><span>{{ $p.hero.link }}</span></a></div>
+</div>
+
+<!-- Foto-Streifen: Fotos in data/fotos.yaml -->
+<div class="strip" role="region" aria-roledescription="carousel" aria-label="{{ T "photos_label" }}">
+<div class="carousel" tabindex="0">
+<ul class="track">
+{{- $tilts := slice "a" "b" "c" "d" }}
+{{- $ph := slice "var(--mint-soft)" "var(--peach-soft)" "var(--lavender-soft)" }}
+{{- range $i, $f := hugo.Data.fotos.fotos }}
+{{- $size := cond (eq (mod $i 2) 0) "l" "s" }}
+{{- $tilt := index $tilts (mod $i 4) }}
+{{- if $f.bild }}
+{{- $b := partial "bild.html" (dict "src" $f.bild "w" 1100) }}
+<li class="tile tile-{{ $size }} tilt-{{ $tilt }}"><img draggable="false" src="{{ $b.url }}" alt="{{ or (index $f.alt site.Language.Lang) $f.alt.de }}"{{ with $b.w }} width="{{ . }}" height="{{ $b.h }}"{{ end }}{{ if gt $i 0 }} loading="lazy"{{ end }}{{ with $f.ausschnitt }} style="object-position:{{ . | safeCSS }}"{{ end }}></li>
+{{- else }}
+<li class="tile tile-{{ $size }} tilt-{{ $tilt }} tile-ph" style="background:{{ index $ph (mod $i 3) | safeCSS }}">{{ T "photo_placeholder" }}</li>
+{{- end }}
+{{- end }}
+</ul>
+</div>
+<div class="strip-controls">
+<button type="button" class="strip-btn" data-dir="-1" aria-label="{{ T "prev_photo" }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span class="strip-count num" aria-live="polite"><span class="cur">1</span> / <span class="tot">{{ len hugo.Data.fotos.fotos }}</span></span>
+<button type="button" class="strip-btn" data-dir="1" aria-label="{{ T "next_photo" }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
+
+<!-- Einstieg nach Zielgruppe, auf der gepunkteten Linie läuft der Marienkäfer -->
+<div class="wrap">
+<nav class="teasers" aria-label="{{ T "quick_entry" }}">
+<div class="bug ladybug" aria-hidden="true"><img src="{{ (partial "bild.html" (dict "src" "images/marienkaefer-seite.png" "w" 160)).url }}" alt=""></div>
+{{- range $p.einstieg }}
+<a href="{{ .ziel }}"><span class="t-title">{{ .titel }}</span><span>{{ .text }} {{ $pfeil }}</span></a>
+{{- end }}
+</nav>
+</div>
+</section>
+
+<!-- Wer wir sind -->
+<section id="wer" class="band" aria-labelledby="wer-title">
+<div class="wrap split">
+<div class="stack" style="flex:1 1 480px;min-width:0">
+<h2 class="h2-lead" id="wer-title">{{ $p.wer.titel }}</h2>
+<p class="lede">{{ $p.wer.text }}</p>
+<div class="badges">
+{{- $icons := slice
+  `<path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19l8-8"/>`
+  `<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>`
+  `<path d="M2 19h13a5 5 0 0 0 5-5V9"/><circle cx="11" cy="13" r="5"/><path d="M11 13a1.8 1.8 0 1 0-1.8-1.8"/><path d="M20 9l-1.5-4M20 9l2-3.5"/>` }}
+{{- range $i, $b := $p.wer.badges }}
+<span class="badge b{{ add $i 1 }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ index $icons $i | safeHTML }}</svg>{{ $b }}</span>
+{{- end }}
+</div>
+<a href="{{ (site.GetPage "/ueber-uns").RelPermalink }}" class="more"><span>{{ $p.wer.mehr }}</span></a>
+</div>
+{{- $b := partial "bild.html" (dict "src" "images/platzhalter-spross.jpg" "w" 900) }}
+<img class="arch" src="{{ $b.url }}" alt="{{ $p.wer.foto_alt }}" width="{{ $b.w }}" height="{{ $b.h }}" loading="lazy">
+</div>
+</section>
+
+<!-- Mitglied werden -->
+<section id="beitreten" class="band" aria-labelledby="beitreten-title">
+<div class="wrap stack" style="gap:3rem">
+<div class="split" style="gap:3rem">
+<div class="join-photo">
+{{- $b := partial "bild.html" (dict "src" "images/platzhalter-gaertner.jpg" "w" 1100) }}
+<img src="{{ $b.url }}" alt="{{ $p.beitreten.foto_alt }}" width="{{ $b.w }}" height="{{ $b.h }}" loading="lazy">
+<div class="sticker"><span class="s-small">{{ index $p.beitreten.sticker 0 }}</span><span class="s-big num">{{ index $p.beitreten.sticker 1 | safeHTML }}</span><span class="s-small">{{ index $p.beitreten.sticker 2 }}</span></div>
+</div>
+<div class="stack" style="flex:1 1 460px;min-width:0">
+<h2 class="h2-lead" id="beitreten-title">{{ $p.beitreten.titel }}</h2>
+<p class="lede">{{ $p.beitreten.text }}</p>
+<ul class="rule-list">
+{{- range $p.beitreten.vorteile }}<li>{{ . | safeHTML }}</li>{{ end }}
+</ul>
+<a href="{{ (site.GetPage "/mitglieder").RelPermalink }}" class="more"><span>{{ $p.beitreten.mehr }}</span></a>
+</div>
+</div>
+<ol class="steps">
+{{- range $i, $s := $p.beitreten.schritte }}
+<li><span class="s-num" aria-hidden="true">{{ add $i 1 }}</span><h3>{{ $s.titel }}</h3><p>{{ $s.text | safeHTML }}</p>
+{{- if eq $i 0 }}<a href="#finden" class="more"><span>{{ T "finder_label" }}</span></a>{{ end }}
+{{- if eq $i 1 }}<a href="{{ partial "ziel.html" "anmeldeformular_papier" }}" class="more"><span>{{ $p.beitreten.papier }}</span></a>{{ end }}
+</li>
+{{- end }}
+</ol>
+<div class="join-cta"><a href="{{ partial "ziel.html" "mitglied_werden" }}" class="btn btn-primary btn-lg">{{ $p.beitreten.knopf }}</a><span class="tel">{{ T "rather_phone" }}&nbsp;<a href="{{ site.Params.telefonLink | safeURL }}" class="num">{{ site.Params.telefon }}</a></span></div>
+</div>
+</section>
+
+<!-- Verein finden -->
+<section id="finden" class="band wrap" aria-labelledby="finden-title">
+<div class="split">
+<div class="stack" style="flex:1 1 440px;min-width:0;gap:1.1rem">
+<h2 class="h2-lead" id="finden-title">{{ $p.finden.titel }}</h2>
+<p class="lede">{{ $p.finden.text }}</p>
+{{ partial "finder.html" (dict) }}
+<a href="{{ (site.GetPage "/garten-finden").RelPermalink }}" class="more finder-karte-link"><span>{{ $p.finden.karte }}</span></a>
+</div>
+{{- $b := partial "bild.html" (dict "src" "images/gemuesegarten.jpg" "w" 1100) }}
+<img class="garden-photo" src="{{ $b.url }}" alt="{{ $p.finden.foto_alt }}" width="{{ $b.w }}" height="{{ $b.h }}" loading="lazy">
+</div>
+</section>
+
+<!-- Magazin: Ausgaben in data/magazin.yaml -->
+{{- $ausgaben := hugo.Data.magazin.ausgaben }}
+{{- $aktuell := index $ausgaben 0 }}
+{{- $leseprobe := or $aktuell.leseprobe "#" }}
+<section id="magazin" class="band" aria-labelledby="magazin-title">
+<div class="wrap split" style="gap:3rem">
+<div class="stack" style="flex:1 1 340px;min-width:0">
+<h2 class="h2-lead mag-title" id="magazin-title">Gaart <span class="amp">&amp;</span> Heem</h2>
+<p class="lede">{{ $p.magazin.text | safeHTML }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:0 1.5rem">
+<a href="{{ $leseprobe }}" class="more"><span>{{ $p.magazin.leseprobe }}</span></a>
+<a href="{{ partial "ziel.html" "digitale_ausgabe" }}" class="more"><span>{{ $p.magazin.digital }}</span></a>
+</div>
+</div>
+<div class="covers-wrap">
+<div class="bug bee" aria-hidden="true"><img src="{{ (partial "bild.html" (dict "src" "images/biene-schraeg.png" "w" 200)).url }}" alt=""></div>
+<ul class="covers">
+{{- range $i, $a := first 4 $ausgaben }}
+{{- $b := partial "bild.html" (dict "src" $a.titelbild "w" (cond (eq $i 0) 600 400)) }}
+{{- $alt := printf "%s %v%s" $p.magazin.cover_alt $a.nummer (cond (eq $a.ausgabe "") "" (printf ", %s" $a.ausgabe)) }}
+{{- if eq $i 0 }}
+<li><a href="{{ $leseprobe }}"><img src="{{ $b.url }}" alt="{{ $p.magazin.leseprobe }}: {{ $alt | safeHTML }}" width="{{ $b.w }}" height="{{ $b.h }}" loading="lazy"></a></li>
+{{- else }}
+<li><img src="{{ $b.url }}" alt="{{ $alt | safeHTML }}" width="{{ $b.w }}" height="{{ $b.h }}" loading="lazy"></li>
+{{- end }}
+{{- end }}
+</ul>
+</div>
+</div>
+</section>
+
+<!-- Termine: Einträge in data/termine -->
+<section id="termine" class="band wrap stack" style="gap:2rem" aria-labelledby="termine-title">
+<div class="section-head">
+<h2 class="h2" id="termine-title">{{ $p.termine.titel }}</h2>
+<a href="{{ (site.GetPage "/termine").RelPermalink }}" class="more"><span>{{ T "all_events" }}</span></a>
+</div>
+<div class="events" data-max="3">
+{{- range $i, $t := first 6 (partial "termine-kommend.html" .) }}
+{{ partial "termin-karte.html" (dict "seite" $t "i" $i) }}
+{{- end }}
+</div>
+<p class="leer" hidden>{{ T "no_events" }}</p>
+</section>
+
+<!-- Für Mitglieder -->
+<section id="mitglieder" class="band" aria-labelledby="mitglieder-title">
+<div class="wrap members">
+<div class="members-intro">
+<h2 class="h2-lead" id="mitglieder-title">{{ $p.mitglieder.titel }}</h2>
+<p class="lede">{{ $p.mitglieder.text }}</p>
+<a href="{{ (site.GetPage "/mitglieder").RelPermalink }}" class="btn btn-green" style="align-self:flex-start">{{ $p.mitglieder.knopf }} {{ $pfeil }}</a>
+</div>
+<div class="tasks">
+{{- range $p.mitglieder.aufgaben }}
+<a href="{{ partial "ziel.html" .ziel }}" class="task"><span class="task-q">{{ .frage }}</span><span class="task-tag">{{ .tag | safeHTML }}{{ $pfeil }}</span></a>
+{{- end }}
+</div>
+</div>
+</section>
+
+<!-- Für Sektionen -->
+{{- $s := $p.sektionen }}
+<section id="sektionen" class="band wrap" aria-labelledby="sektionen-title">
+<div class="stack" style="gap:1rem;max-width:40rem">
+<h2 class="h2-lead" id="sektionen-title">{{ $s.titel }}</h2>
+<p class="lede">{{ $s.text | safeHTML }}</p>
+</div>
+<div class="sek-row">
+<a href="{{ partial "ziel.html" "termin_melden" }}" class="sek-card c-event">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+<span class="c-title">{{ $s.termin.titel }}</span>
+<span>{{ $s.termin.text }}</span>
+<span class="c-go">{{ $s.termin.go }} {{ $pfeil }}</span>
+</a>
+<a href="{{ partial "ziel.html" "artikel_einreichen" }}" class="sek-card c-mag">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/><path d="M14 20h6"/></svg>
+<span class="c-title">{{ $s.artikel.titel }}</span>
+<span>{{ $s.artikel.text }}</span>
+<span class="c-go">{{ $s.artikel.go }} {{ $pfeil }}</span>
+</a>
+{{ partial "fristen.html" (dict "max" 3) }}
+</div>
+<!-- Auf dem Handy ausgeblendet: dort reicht der Knopf zur Sektionsseite -->
+<ul class="sek-links">
+{{- range $s.links }}
+<li><a href="{{ partial "ziel.html" .ziel }}">{{ .text | safeHTML }}{{ $pfeil }}</a></li>
+{{- end }}
+</ul>
+<a href="{{ (site.GetPage "/sektionen").RelPermalink }}" class="btn btn-green" style="align-self:flex-start">{{ $s.knopf }} {{ $pfeil }}</a>
+</section>
+
+<!-- Gartenwissen -->
+<section id="wissen" class="wrap" style="padding-bottom:var(--section)" aria-labelledby="wissen-title">
+<div class="wissen">
+{{- $b := partial "bild.html" (dict "src" "images/wildblumenwiese.jpg" "w" 1300) }}
+<img src="{{ $b.url }}" alt="{{ $p.wissen.foto_alt }}" width="{{ $b.w }}" height="{{ $b.h }}" loading="lazy">
+<div class="wissen-card">
+{{- /* Der Monat wird im Browser auf den aktuellen gesetzt */}}
+{{- $titel := slice }}{{ range seq 12 }}{{ $titel = $titel | append (T "wissen_title" (dict "month" (time.Format "January" (time.AsTime (printf "2027-%02d-15" .))))) }}{{ end }}
+<h2 class="h2" id="wissen-title" data-titel="{{ $titel | jsonify }}">{{ T "wissen_title" (dict "month" (time.Format "January" now)) }}</h2>
+<div class="chips">
+{{- $wissen := (site.GetPage "/gartenwissen").RelPermalink }}
+{{- range $p.wissen.chips }}<a href="{{ $wissen }}">{{ . }}</a>{{ end }}
+</div>
+</div>
+</div>
+</section>
+{{ end }}

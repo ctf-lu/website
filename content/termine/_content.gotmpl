@@ -1,0 +1,14 @@
+{{/* Erzeugt aus jeder Datei in data/termine eine Seite pro Sprache. */}}
+{{ .EnableAllLanguages }}
+{{ $l := .Site.Language.Lang }}
+{{ range $key, $t := hugo.Data.termine }}
+  {{ $tx := or (index $t $l) dict }}
+  {{ $de := or $t.de dict }}
+  {{ $titel := or $tx.titel $de.titel }}
+  {{ $.AddPage (dict
+      "path" $key
+      "title" $titel
+      "date" (time.AsTime $t.datum)
+      "params" (dict "termin" $t "fallback" (not $tx.titel))
+  ) }}
+{{ end }}

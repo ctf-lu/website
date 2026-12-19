@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $slug := path.Base .Path }}
+{{- $s := dict }}
+{{- range partialCached "sektionen-daten.html" . site.Language.Lang }}{{ if eq .slug $slug }}{{ $s = . }}{{ end }}{{ end }}
+{{- $pfeil := `<span class="arrow" aria-hidden="true"></span>` | safeHTML }}
+<section class="page-head">
+<div class="wrap stack" style="gap:1rem;max-width:52rem">
+<a href="{{ .Parent.RelPermalink }}" class="more back"><span>{{ T "back_sections" }}</span></a>
+<h1 class="h2-lead">{{ .Title }}</h1>
+{{- if $s.zentral }}<p class="lede">{{ T "central_text" }}</p>
+{{- else }}<p class="when">{{ $s.ort }}{{ if and $s.gemeinde (ne $s.ort $s.gemeinde) }} · {{ T "municipality" }} {{ $s.gemeinde }}{{ end }}</p>{{ end }}
+{{- if or $s.kg $s.gg }}{{ partial "garten-tags.html" $s }}{{ end }}
+<div class="hero-ctas" style="justify-content:flex-start;margin-top:0.4rem">
+<a href="#beitreten-sektion" class="btn btn-primary">{{ T "become_member" }}</a>
+{{- with $s.kontakt }}<a href="{{ . }}" class="btn btn-outline">{{ T "contact_section" }}</a>{{ end }}
+</div>
+</div>
+</section>
+
+<div class="wrap page-body stack">
+<div class="split sektion-split">
+<div class="prose" style="flex:1 1 420px;min-width:0">
+{{- with $s.text }}{{ . | markdownify }}{{ else }}<p class="stub">{{ T "no_text_yet" }}</p>{{ end }}
+</div>
+{{- with $s.foto }}{{ $b := partial "bild.html" (dict "src" . "w" 1100) }}
+<img class="detail-photo" src="{{ $b.url }}" alt="" width="{{ $b.w }}" height="{{ $b.h }}">
+{{- else }}
+<div class="detail-photo tile-ph foto-platzhalter">{{ T "photo_placeholder" }}</div>
+{{- end }}
+</div>
+
+{{- $name := .Title }}
+{{- $termine := slice }}{{ range partial "termine-kommend.html" . }}{{ if eq .Params.termin.sektion $name }}{{ $termine = $termine | append . }}{{ end }}{{ end }}
+{{- with $termine }}
+<h2 class="h2">{{ T "section_events" }}</h2>
+<div class="events">{{ range $i, $t := . }}{{ partial "termin-karte.html" (dict "seite" $t "i" $i) }}{{ end }}</div>
+{{- end }}
+{{- $berichte := slice }}{{ with site.GetPage "/berichte" }}{{ range .Pages.ByDate.Reverse }}{{ if eq .Params.bericht.sektion $name }}{{ $berichte = $berichte | append . }}{{ end }}{{ end }}{{ end }}
+{{- with $berichte }}
+<h2 class="h2">{{ T "section_stories" }}</h2>
+<div class="stories">{{ range $i, $b := first 6 . }}{{ partial "bericht-karte.html" (dict "seite" $b "i" $i) }}{{ end }}</div>
+{{- end }}
+</div>
+
+<section id="beitreten-sektion" class="join-band" aria-labelledby="join-title">
+<div class="wrap stack" style="gap:1rem;max-width:44rem;text-align:center;align-items:center">
+<h2 class="h2-lead" id="join-title">{{ T "join_section" (dict "name" .Title) }}</h2>
+<p class="lede">{{ T "join_section_text" }}</p>
+<a href="{{ $s.beitreten }}" class="btn btn-primary btn-lg">{{ T "join_now" }} {{ $pfeil }}</a>
+<span class="tel">{{ T "rather_phone" }}&nbsp;<a href="{{ site.Params.telefonLink | safeURL }}" class="num">{{ site.Params.telefon }}</a></span>
+</div>
+</section>
+{{ end }}

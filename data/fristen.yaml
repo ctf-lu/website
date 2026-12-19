@@ -1,0 +1,14 @@
+# Fristen für die Sektionen. Auf der Startseite erscheinen die nächsten drei.
+fristen:
+  - datum: 2027-01-10
+    de: Medaillenanträge
+    fr: Demandes de médailles
+    en: Medal applications
+  - datum: 2027-01-11
+    de: Redaktionsschluss Ausgabe 1/2027
+    fr: Clôture de rédaction, numéro 1/2027
+    en: Copy deadline, issue 1/2027
+  - datum: 2027-02-28
+    de: "Kongress: Vollmachten einreichen"
+    fr: "Congrès : remettre les procurations"
+    en: "Congress: submit proxies"

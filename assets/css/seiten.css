@@ -1,0 +1,125 @@
+/* ---------- Unterseiten (Landingpages, Termine, Berichte) ---------- */
+.page-head{background:var(--mint);padding-block:clamp(2.5rem,6vw,4.5rem)}
+.page-head .when{margin:0;font-family:var(--display);font-weight:600;font-size:1.1rem}
+.page-head .back{align-self:flex-start}
+.page-body{padding-block:clamp(2.5rem,6vw,4.5rem) var(--section);gap:2.5rem}
+.stub{font-family:var(--display);font-size:1.2rem;color:var(--muted)}
+.panel{background:var(--mint-soft);border-radius:var(--r-ui);padding:clamp(1.25rem,3vw,2rem)}
+.prose{max-width:42rem}
+.prose p{margin:0 0 1em}
+.detail-photo{flex:0 1 460px;width:100%;max-width:460px;height:auto;border-radius:var(--r-photo)}
+
+/* Berichte aus den Sektionen */
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1.5rem}
+.story{display:flex;flex-direction:column;gap:0.6rem;border-radius:var(--r-photo);padding:1rem 1rem 1.6rem;text-decoration:none;transition:transform .2s ease-out}
+.story:hover{transform:translateY(-3px);color:var(--ink)}
+.story img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--r-photo) - 12px)}
+.story .when,.story h3{padding-inline:0.6rem}
+.story .when{font-family:var(--display);font-weight:600;font-size:1rem}
+.story h3{font-size:1.35rem;line-height:1.15}
+
+/* Vereinssuche: Ergebnisse */
+.f-info{display:flex;flex-direction:column}
+.finder-result li .more{flex:none}
+.finder-result p{margin:0}
+
+/* E-Mail im Fuß */
+.site-foot .foot-mail{color:var(--white);font-family:var(--display);font-weight:600;font-size:1.15rem}
+.leer{font-family:var(--display);font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.story{transition:none}.story:hover{transform:none}}
+/* Zurück-Link: Pfeil links und nach links */
+.more.back{flex-direction:row-reverse}
+.more.back::after{transform:scaleX(-1)}
+.more.back:hover::after{transform:scaleX(-1) translateX(3px)}
+
+/* ---------- Vereinssuche, Karte, Sektionsseiten ---------- */
+.btn-outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--paper)}
+.btn-small{min-height:44px;padding:0.5rem 1.1rem;font-size:1rem}
+.btn svg{flex:none}
+
+.finder-tools{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem 1.5rem;font-family:var(--display);font-weight:500}
+.locate{display:inline-flex;align-items:center;gap:0.45rem;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:0.2em;cursor:pointer}
+.check{display:inline-flex;align-items:center;gap:0.55rem;min-height:44px;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;accent-color:var(--green);margin:0}
+.sample-note{margin:0;padding:0.5rem 0.9rem;border:2px dashed var(--rule);border-radius:12px;font-family:var(--display);font-size:0.95rem;align-self:flex-start}
+
+/* Ergebnisliste */
+.finder-result{padding:1.2rem 1.25rem 1.4rem}
+.finder-result h3{font-size:1.2rem;margin-bottom:0.2rem}
+.finder-result > p{margin:0}
+.finder-result .sek-liste{list-style:none;margin:0;padding:0}
+.finder-result .sek-liste li.sek-karte{display:flex;flex-direction:column;gap:0.35rem;padding:1rem 0;border-top:1px dotted var(--rule)}
+.sek-karte.aktiv{background:var(--mint-soft);margin-inline:-1.25rem;padding-inline:1.25rem!important}
+.sk-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.sk-kopf h4{margin:0;font-family:var(--display);font-size:1.2rem;line-height:1.2}
+.sk-kopf h4 a{text-decoration:none}
+.sk-kopf h4 a:hover{text-decoration:underline}
+.sk-km{flex:none;font-family:var(--display);font-weight:600;white-space:nowrap}
+.sk-ort,.sk-text{margin:0;color:var(--muted)}
+.sk-tags{list-style:none;margin:0.15rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0.4rem}
+.sk-tag{display:inline-flex;align-items:center;gap:0.35rem;padding:0.25rem 0.75rem 0.25rem 0.55rem;border-radius:999px;font-family:var(--display);font-weight:600;font-size:0.92rem}
+.sk-tag.kg{background:var(--mint-soft);color:var(--green-dark)}
+.sk-tag.gg{background:var(--cream);color:#5A4A00}
+.sk-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem 1.4rem;margin-top:0.3rem}
+.finder-result .mehr{margin-top:0.9rem}
+.finder-result .mehr[hidden]{display:none}
+.sek-karte.zentral{margin-top:1rem;border-top:2px dotted var(--rule)!important;background:var(--lavender-soft);border-radius:var(--r-ui);padding:1.1rem 1.25rem!important}
+.sk-zentral{margin:0;font-family:var(--display);font-weight:600;font-size:0.95rem;color:var(--muted)}
+
+/* Mit Karte: Liste links, Karte rechts; auf dem Handy umschaltbar */
+.has-map .finder{max-width:44rem}
+.has-map .finder-body{display:grid;gap:1.5rem;margin-top:1.5rem}
+.has-map .finder-result{max-height:none}
+.karte-box{display:flex;flex-direction:column;gap:0.6rem}
+.karte{height:min(72vh,640px);min-height:380px;border-radius:var(--r-photo);overflow:hidden;background:var(--mint-soft)}
+.legende{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0.3rem 1.2rem;font-family:var(--display);font-size:0.95rem}
+.legende li{display:inline-flex;align-items:center;gap:0.4rem}
+.pin-dot{width:0.95rem;height:0.95rem;border-radius:50%;background:#8A8279;box-shadow:inset 0 0 0 2px var(--white)}
+.pin-dot.kg{background:var(--green)}
+.pin-dot.gg{background:#B9BC00}
+.view-toggle{display:none}
+@media (min-width:900px){
+  .has-map .finder-body{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+  .has-map .finder-result{max-height:min(72vh,640px);overflow:auto;order:0}
+  .has-map .karte-box{position:sticky;top:6.5rem}
+}
+@media (max-width:899px){
+  .has-map .view-toggle{display:inline-flex;margin-top:1.2rem;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
+  .view-toggle button{min-height:44px;padding:0.4rem 1.4rem;border:0;background:transparent;font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);cursor:pointer}
+  .view-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .has-map[data-view="liste"] .karte-box{display:none}
+  .has-map[data-view="karte"] .finder-result{display:none}
+}
+
+/* Stecknadeln */
+.pin{width:30px;height:38px;padding:0;border:0;background:none;cursor:pointer;color:#8A8279;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.25))}
+.pin svg{width:100%;height:100%;display:block}
+.pin path{fill:currentColor;stroke:var(--white);stroke-width:2}
+.pin circle{fill:var(--white)}
+.pin.kg{color:var(--green)}
+.pin.gg{color:#B9BC00}
+.pin.kg.gg circle{fill:#D4D800}
+.pin:hover,.pin:focus-visible{transform:scale(1.15)}
+.pin-du{width:20px;height:20px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 4px rgba(255,255,255,0.9),0 0 0 9px rgba(181,83,31,0.25)}
+.maplibregl-popup-content{font-family:var(--display);font-size:1rem;padding:0.8rem 2rem 0.8rem 1rem;border-radius:14px}
+.maplibregl-popup-content a{display:inline-flex;min-height:36px;align-items:center;font-weight:600}
+.maplibregl-popup-close-button{width:36px;height:36px;font-size:1.3rem}
+
+/* Liste aller Sektionen */
+.gemeinden{columns:3 16rem;column-gap:2.5rem}
+.gemeinde{break-inside:avoid;margin-bottom:1.6rem}
+.gemeinde h2{font-size:1.25rem;margin-bottom:0.3rem;padding-bottom:0.2rem;border-bottom:2px dotted var(--rule)}
+.gemeinde ul{list-style:none;margin:0;padding:0}
+.gemeinde li{padding:0.4rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem 0.6rem}
+.gemeinde li > a{font-family:var(--display);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.muted{color:var(--muted)}
+.central-band{background:var(--lavender-soft);border-radius:var(--r-ui);padding:1.5rem 1.75rem;max-width:44rem}
+.central-band p{margin:0.4rem 0 0.2rem}
+
+/* Sektionsseite */
+.sektion-split{align-items:flex-start}
+.foto-platzhalter{aspect-ratio:4/3;background:var(--mint-soft);border-radius:var(--r-photo)}
+.join-band{background:var(--peach-soft);padding-block:clamp(3rem,7vw,5rem);margin-bottom:0}
+.join-band .tel{font-family:var(--display);font-weight:500}
+.finder .check input{flex:none;width:1.3rem;height:1.3rem;min-height:0;padding:0;border-radius:4px;border:0}

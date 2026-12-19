@@ -1,0 +1,59 @@
+# Grundeinstellungen der Website der Liga Gaart an Heem
+baseURL = "https://www.ctf.lu/"
+title = "Liga Gaart an Heem"
+defaultContentLanguage = "de"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+removePathAccents = true
+
+[params]
+  telefon = "+352 48 01 99"
+  telefonLink = "tel:+352480199"
+  adresse = "97, rue de Bonnevoie · L-1260 Luxembourg"
+  # E-Mail wird im HTML verschlüsselt ausgegeben (Spamschutz), siehe _partials/email.html
+  email = "info@ctf.lu"
+
+[outputs]
+  home = ["html", "calendar"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[languages.de]
+  weight = 1
+  label = "Deutsch"
+  locale = "de-LU"
+  [languages.de.permalinks.page]
+    termine = "/termine/:slug/"
+    berichte = "/berichte/:slug/"
+    sektion = "/sektion/:contentbasename/"
+  [languages.de.permalinks.section]
+    termine = "/termine/"
+    berichte = "/berichte/"
+    sektion = "/sektion/"
+
+[languages.fr]
+  weight = 2
+  label = "Français"
+  locale = "fr-LU"
+  [languages.fr.permalinks.page]
+    termine = "/agenda/:slug/"
+    berichte = "/reportages/:slug/"
+    sektion = "/section/:contentbasename/"
+  [languages.fr.permalinks.section]
+    termine = "/agenda/"
+    berichte = "/reportages/"
+    sektion = "/section/"
+
+[languages.en]
+  weight = 3
+  label = "English"
+  locale = "en"
+  [languages.en.permalinks.page]
+    termine = "/events/:slug/"
+    berichte = "/stories/:slug/"
+    sektion = "/section/:contentbasename/"
+  [languages.en.permalinks.section]
+    termine = "/events/"
+    berichte = "/stories/"
+    sektion = "/section/"

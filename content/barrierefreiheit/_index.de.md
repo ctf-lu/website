@@ -1,0 +1,4 @@
+---
+title: "Barrierefreiheit"
+url: /barrierefreiheit/
+---

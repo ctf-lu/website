@@ -1,0 +1,12 @@
+{{ $p := .seite }}
+{{ $t := $p.Params.termin }}
+{{ $tx := index $t site.Language.Lang }}
+{{ $fb := $p.Params.fallback }}
+{{ if $fb }}{{ $tx = $t.de }}{{ end }}
+{{ $ende := (time.AsTime (or $t.datum_bis $t.datum)).Format "2006-01-02" }}
+{{ $farben := slice "peach" "mint" "lav" }}
+<a href="{{ $p.RelPermalink }}" class="event ev-{{ index $farben (mod .i 3) }}" data-ende="{{ $ende }}"{{ if $fb }} lang="de"{{ end }}>
+<span class="when">{{ partial "datum.html" (dict "von" $t.datum "bis" $t.datum_bis) }}{{ with $t.uhrzeit }}, {{ . }}{{ end }}{{ with $t.ort }} · {{ . }}{{ end }}</span>
+<h3>{{ $p.Title }}</h3>
+{{ with $tx.kurz }}<p>{{ . }}</p>{{ end }}
+</a>

@@ -1,0 +1,16 @@
+# BEISPIEL-BERICHT: zeigt, wie ein eingesandter Artikel aussieht. Löschen, sobald echte Berichte da sind.
+datum: 2026-09-20
+sektion: "[SEKTION]"
+bild: ""
+de:
+  titel: "[BEISPIEL] Erntedankfest in der Sektion"
+  text: |
+    Hier steht der Bericht, den eine Sektion eingeschickt hat. Absätze, **fett** und Links funktionieren.
+
+    Ein zweiter Absatz, damit man sieht, wie längere Texte aussehen.
+fr:
+  titel: ""
+  text: ""
+en:
+  titel: ""
+  text: ""

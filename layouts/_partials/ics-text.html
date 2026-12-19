@@ -1,0 +1,6 @@
+{{- /* Text für Kalenderdateien: Sonderzeichen maskieren */ -}}
+{{- $s := . | plainify | htmlUnescape -}}
+{{- $s = replace $s `\` `\\` -}}
+{{- $s = replace $s ";" `\;` -}}
+{{- $s = replace $s "," `\,` -}}
+{{- return $s -}}

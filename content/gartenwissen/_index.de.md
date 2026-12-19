@@ -1,0 +1,4 @@
+---
+title: "Gartenwissen"
+url: /gartenwissen/
+---

@@ -1,0 +1,11 @@
+{{/* Kommende Termine (nach Datum sortiert). Vergangene blendet das Skript zusätzlich im Browser aus. */}}
+{{ $heute := now.Format "2006-01-02" }}
+{{ $liste := slice }}
+{{ with site.GetPage "/termine" }}
+  {{ range .Pages.ByDate }}
+    {{ $t := .Params.termin }}
+    {{ $ende := (time.AsTime (or $t.datum_bis $t.datum)).Format "2006-01-02" }}
+    {{ if ge $ende $heute }}{{ $liste = $liste | append . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $liste }}

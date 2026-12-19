@@ -1,0 +1,14 @@
+{{/* Erzeugt aus jeder Datei in data/berichte eine Seite pro Sprache. */}}
+{{ .EnableAllLanguages }}
+{{ $l := .Site.Language.Lang }}
+{{ range $key, $t := hugo.Data.berichte }}
+  {{ $tx := or (index $t $l) dict }}
+  {{ $de := or $t.de dict }}
+  {{ $titel := or $tx.titel $de.titel }}
+  {{ $.AddPage (dict
+      "path" $key
+      "title" $titel
+      "date" (time.AsTime $t.datum)
+      "params" (dict "bericht" $t "fallback" (not $tx.titel))
+  ) }}
+{{ end }}

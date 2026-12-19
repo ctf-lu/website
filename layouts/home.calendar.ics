@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Liga Gaart an Heem//Termine//{{ upper site.Language.Lang }}
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gaart & Heem
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+{{- $stamp := now.UTC.Format "20060102T150405Z" }}
+{{- with site.GetPage "/termine" }}{{ range .Pages.ByDate }}
+{{- $t := .Params.termin }}
+{{- $von := time.AsTime $t.datum }}{{ $bis := time.AsTime (or $t.datum_bis $t.datum) }}
+BEGIN:VEVENT
+UID:{{ path.Base .Path }}@ctf.lu
+DTSTAMP:{{ $stamp }}
+DTSTART;VALUE=DATE:{{ $von.Format "20060102" }}
+DTEND;VALUE=DATE:{{ ($bis.AddDate 0 0 1).Format "20060102" }}
+SUMMARY:{{ partial "ics-text.html" .Title }}
+{{- with $t.ort }}
+LOCATION:{{ partial "ics-text.html" . }}
+{{- end }}
+DESCRIPTION:{{ with $t.uhrzeit }}{{ . }} – {{ end }}{{ partial "ics-text.html" (or (index $t site.Language.Lang).kurz $t.de.kurz "") }}
+URL:{{ .Permalink }}
+END:VEVENT
+{{- end }}{{ end }}
+{{- range hugo.Data.fristen.fristen }}
+{{- $d := time.AsTime .datum }}
+BEGIN:VEVENT
+UID:frist-{{ $d.Format "20060102" }}-{{ urlize (replace .de "/" "-") }}@ctf.lu
+DTSTAMP:{{ $stamp }}
+DTSTART;VALUE=DATE:{{ $d.Format "20060102" }}
+DTEND;VALUE=DATE:{{ ($d.AddDate 0 0 1).Format "20060102" }}
+SUMMARY:{{ T "deadline" }}: {{ partial "ics-text.html" (or (index . site.Language.Lang) .de) }}
+END:VEVENT
+{{- end }}
+END:VCALENDAR

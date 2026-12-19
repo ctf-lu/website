@@ -1,0 +1,17 @@
+# Fotos im Streifen unter der Begrüßung. Ohne Bild erscheint ein Platzhalter.
+fotos:
+  - bild: ""
+    ausschnitt: ""
+    alt: {de: "", fr: "", en: ""}
+  - bild: ""
+    ausschnitt: ""
+    alt: {de: "", fr: "", en: ""}
+  - bild: ""
+    ausschnitt: ""
+    alt: {de: "", fr: "", en: ""}
+  - bild: ""
+    ausschnitt: ""
+    alt: {de: "", fr: "", en: ""}
+  - bild: ""
+    ausschnitt: ""
+    alt: {de: "", fr: "", en: ""}

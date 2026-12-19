@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{- $alle := partialCached "sektionen-daten.html" . site.Language.Lang }}
+<section class="page-head">
+<div class="wrap stack" style="gap:1rem;max-width:52rem">
+<h1 class="h2-lead">{{ .Title }}</h1>
+{{ with .Params.intro }}<p class="lede">{{ . }}</p>{{ end }}
+<a href="{{ (site.GetPage "/garten-finden").RelPermalink }}" class="more" style="align-self:flex-start"><span>{{ T "f_map_label" }}</span></a>
+</div>
+</section>
+<div class="wrap page-body stack">
+{{- if hugo.Data.sektionen.beispieldaten }}<p class="sample-note">{{ T "f_sample" }}</p>{{ end }}
+<div class="gemeinden">
+{{- $vorher := "" }}
+{{- range sort (where $alle "zentral" false) "gemeinde" }}
+{{- if ne .gemeinde $vorher }}{{ if $vorher }}</ul></div>{{ end }}<div class="gemeinde"><h2>{{ .gemeinde }}</h2><ul>{{ $vorher = .gemeinde }}{{ end }}
+<li><a href="{{ .url }}">{{ .name }}</a>{{ if ne .ort .gemeinde }} <span class="muted">· {{ .ort }}</span>{{ end }}{{ if or .kg .gg }} {{ partial "garten-tags.html" . }}{{ end }}</li>
+{{- end }}
+{{- if $vorher }}</ul></div>{{ end }}
+</div>
+{{- range where $alle "zentral" true }}
+<div class="central-band">
+<h2 class="h2">{{ T "central_title" }}</h2>
+<p>{{ T "central_text" }}</p>
+<a href="{{ .url }}" class="more"><span>{{ .name }}</span></a>
+</div>
+{{- end }}
+</div>
+{{ end }}

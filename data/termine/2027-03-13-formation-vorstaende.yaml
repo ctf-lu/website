@@ -1,0 +1,19 @@
+# BEISPIEL: Datum und Ort bitte anpassen
+datum: 2027-03-13
+datum_bis: ""
+uhrzeit: "09:30"
+ort: "[ORT]"
+anmeldung: ""
+bild: ""
+de:
+  titel: Formation für Vorstände
+  kurz: Mitgliederprogramm, Verwaltung und Fördermöglichkeiten.
+  text: ""
+fr:
+  titel: Formation pour les comités
+  kurz: Programme des membres, gestion et possibilités de subventions.
+  text: ""
+en:
+  titel: Training for section committees
+  kurz: Member programme, administration and funding options.
+  text: ""

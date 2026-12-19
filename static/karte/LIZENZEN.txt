@@ -1,0 +1,9 @@
+Karte der Sektionen – verwendete Bausteine
+
+Kartendaten: © OpenStreetMap-Mitwirkende, ODbL (https://www.openstreetmap.org/copyright)
+Kartenausschnitt Luxemburg: aus dem Protomaps-Basemap-Build 20261214 (https://protomaps.com)
+Kartenstil, Symbole: Protomaps basemaps 5.7.2, BSD-3-Clause
+Schriften auf der Karte: Noto Sans, SIL Open Font License (fonts/OFL.txt)
+Kartenprogramm: MapLibre GL JS 6.22.0, BSD-3-Clause (lib/LICENSE-maplibre-gl.txt)
+Kartendatei-Leser: PMTiles 4.5.0, BSD-3-Clause
+Ortsliste (assets/daten/orte.json): BD-Adresses, Administration du cadastre et de la topographie, CC0, Stand 14.12.2026

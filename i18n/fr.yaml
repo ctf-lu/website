@@ -1,0 +1,85 @@
+# Textes récurrents – français
+# ENTWURF (von Claude übersetzt): bitte prüfen. Anrede hier mit "tu", wie im Deutschen das "du".
+skip: Aller au contenu
+call_us: "Appelle-nous :"
+hours: lun–ven 8h–16h
+write_us: "Écris-nous :"
+easier_reading: Lecture facile
+language: Langue
+main_nav: Navigation principale
+menu: Menu
+home: Accueil
+become_member: Devenir membre
+quick_entry: Accès rapide
+photos_label: Photos de nos sections
+prev_photo: Photo précédente
+next_photo: Photo suivante
+photo_placeholder: "[Photo de groupe section …]"
+rather_phone: Tu préfères le téléphone ?
+finder_label: Commune ou code postal
+finder_placeholder: p. ex. Bettembourg ou 3225
+search: Chercher
+finder_results: "Sections près de « {{ .q }} »"
+finder_none: "Nous n’avons pas trouvé de section pour « {{ .q }} ». Appelle-nous ou écris-nous, nous t’aiderons :"
+finder_empty: Merci d’indiquer une commune ou un code postal.
+all_events: Tout l’agenda
+all_stories: Tous les reportages
+back_events: Retour à l’agenda
+back_stories: Retour aux reportages
+next_deadlines: Prochaines échéances
+subscribe_calendar: S’abonner au calendrier
+as_pdf: En PDF
+no_events: Aucun événement prévu pour le moment. Repasse bientôt !
+wissen_title: "Que faire au jardin en {{ .month }} ?"
+legal: Mentions légales
+imprint: Mentions légales
+privacy: Protection des données
+accessibility: Accessibilité
+contact_title_a: En personne
+contact_title_b: au téléphone ?
+contact_text: Notre secrétariat t’aide volontiers, en allemand, anglais, français et luxembourgeois.
+org_line1: Ligue CTF
+org_line2: Reconnue d’utilité publique
+f_about: À propos
+f_history: Histoire
+f_board: Comité & équipe
+f_neit_heem: Neit Heem
+f_press: Presse
+f_join: Participer
+f_find_club: Trouver une section
+f_find_garden: Trouver un jardin
+f_follow: Suis-nous
+coming_soon: Cette page est en construction.
+register: S’inscrire
+deadline: Échéance
+f_locate: Utiliser ma position
+f_locating: Recherche de ta position …
+f_locate_fail: Impossible de trouver ta position. Indique une localité ou un code postal.
+f_only_gardens: Seulement les sections avec jardins
+f_near: "Les sections les plus proches de {q}"
+f_my_location: ta position
+f_unknown: "Nous ne connaissons pas « {q} ». Vérifie l’orthographe ou essaie avec le code postal."
+f_km: "env. {km} km"
+f_more: Afficher plus de sections
+f_list: Liste
+f_map: Carte
+f_view: Affichage
+f_sample: "Données d’exemple : la vraie liste des sections suit."
+f_map_label: Carte de toutes les sections
+tag_kleingaerten: Jardins ouvriers
+tag_gemeinschaftsgarten: Jardin communautaire
+contact: Contact
+contact_section: Contacter la section
+about_section: À propos de la section
+central_title: Tu préfères nous rejoindre au niveau national ?
+central_text: Dans la section Melusina, tu es membre sans appartenir à une section locale.
+join_section: "Devenir membre de la {{ .name }}"
+join_section_text: Quelques informations suffisent, la section est déjà sélectionnée.
+join_now: Vers le formulaire d’inscription
+all_sections: Toutes les sections
+municipality: Commune
+section_events: Événements de la section
+section_stories: Reportages de la section
+no_text_yet: Cette section ne s’est pas encore présentée.
+back_sections: Toutes les sections
+tag_none: Sans jardins propres

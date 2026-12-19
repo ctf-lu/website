@@ -1,0 +1,18 @@
+# Die erste Ausgabe ist die aktuelle (groß angezeigt, mit Leseprobe). Neue Ausgaben oben einfügen.
+ausgaben:
+  - nummer: 7
+    ausgabe: 3/2026
+    titelbild: images/magazin-07.jpg
+    leseprobe: ""
+  - nummer: 6
+    ausgabe: 2/2026
+    titelbild: images/magazin-06.jpg
+    leseprobe: ""
+  - nummer: 2
+    ausgabe: 05/2025
+    titelbild: images/magazin-02.jpg
+    leseprobe: ""
+  - nummer: 1
+    ausgabe: ""
+    titelbild: images/magazin-01.jpg
+    leseprobe: ""

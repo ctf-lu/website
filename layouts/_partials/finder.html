@@ -1,0 +1,67 @@
+{{/* Vereinssuche. Aufruf: partial "finder.html" (dict "karte" true "alle" true)
+     karte: Karte neben der Liste zeigen · alle: vor der Suche alle Sektionen auflisten.
+     Gesucht wird im Browser: Ortsliste (assets/daten/orte.json) + Sektionen (data/sektionen.yaml). */}}
+{{- $karte := .karte | default false }}
+{{- $orte := resources.Get "daten/orte.json" | minify | fingerprint }}
+<div class="finder-wrap{{ if $karte }} has-map{{ end }}" id="finder-box" data-view="liste" data-orte="{{ $orte.RelPermalink }}"{{ if .alle }} data-alle{{ end }}>
+<form class="finder stack" role="search" id="finder" data-telefon="{{ site.Params.telefon }}">
+<label for="ort">{{ T "finder_label" }}</label>
+<div class="finder-row">
+<input id="ort" name="ort" type="text" list="ort-vorschlaege" placeholder="{{ T "finder_placeholder" }}" autocomplete="off" spellcheck="false">
+<datalist id="ort-vorschlaege"></datalist>
+<button type="submit" class="btn btn-green">{{ T "search" }}</button>
+</div>
+<div class="finder-tools">
+<button type="button" class="locate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>{{ T "f_locate" }}</span></button>
+<label class="check"><input type="checkbox" name="gaerten"><span>{{ T "f_only_gardens" }}</span></label>
+</div>
+{{- if hugo.Data.sektionen.beispieldaten }}<p class="sample-note">{{ T "f_sample" }}</p>{{ end }}
+</form>
+
+{{- if $karte }}
+<div class="view-toggle" role="group" aria-label="{{ T "f_view" }}">
+<button type="button" data-show="liste" aria-pressed="true">{{ T "f_list" }}</button>
+<button type="button" data-show="karte" aria-pressed="false">{{ T "f_map" }}</button>
+</div>
+{{- end }}
+
+<div class="finder-body">
+<div class="finder-result" id="finder-result" aria-live="polite" hidden></div>
+{{- if $karte }}
+<div class="karte-box">
+<div class="karte" role="region" aria-label="{{ T "f_map_label" }}"></div>
+<ul class="legende">
+<li><span class="pin-dot kg" aria-hidden="true"></span>{{ T "tag_kleingaerten" }}</li>
+<li><span class="pin-dot gg" aria-hidden="true"></span>{{ T "tag_gemeinschaftsgarten" }}</li>
+<li><span class="pin-dot" aria-hidden="true"></span>{{ T "tag_none" }}</li>
+</ul>
+</div>
+{{- end }}
+</div>
+
+<template id="finder-texte">
+<span data-k="treffer">{{ T "f_near" }}</span>
+<span data-k="unbekannt">{{ T "f_unknown" }}</span>
+<span data-k="leer">{{ T "finder_empty" }}</span>
+<span data-k="standort">{{ T "f_my_location" }}</span>
+<span data-k="suche-standort">{{ T "f_locating" }}</span>
+<span data-k="standort-fehler">{{ T "f_locate_fail" }}</span>
+<span data-k="km">{{ T "f_km" }}</span>
+<span data-k="mehr">{{ T "f_more" }}</span>
+<span data-k="kg">{{ T "tag_kleingaerten" }}</span>
+<span data-k="gg">{{ T "tag_gemeinschaftsgarten" }}</span>
+<span data-k="kontakt">{{ T "contact" }}</span>
+<span data-k="ueber">{{ T "about_section" }}</span>
+<span data-k="zentral-titel">{{ T "central_title" }}</span>
+<span data-k="zentral-text">{{ T "central_text" }}</span>
+<span data-k="alle">{{ T "all_sections" }}</span>
+<span data-k="gemeinde">{{ T "municipality" }}</span>
+</template>
+<script type="application/json" id="sektionen-daten">{{ partialCached "sektionen-daten.html" . site.Language.Lang | jsonify | safeJS }}</script>
+</div>
+{{- if $karte }}
+{{- $kjs := resources.Get "js/karte.mjs" | minify | fingerprint }}
+<link rel="stylesheet" href="/karte/lib/maplibre-gl.css">
+<script src="/karte/lib/pmtiles.js" defer></script>
+<script type="module" src="{{ $kjs.RelPermalink }}" data-lang="{{ site.Language.Lang }}"></script>
+{{- end }}
