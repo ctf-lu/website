@@ -16,8 +16,7 @@ html{container:seite / inline-size}
 .top-btn{display:inline-flex;align-items:center;gap:0.3rem;min-height:44px;padding:0;background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-weight:500;font-size:1.05rem;color:var(--ink);cursor:pointer;white-space:nowrap}
 .top-btn svg{width:0.85rem;height:0.85rem;transition:transform .2s ease-out}
 .top-btn svg{display:none} /* Desktop: keine Pfeile, ruhiger. Im Handy-Menü wieder sichtbar. */
-.top-btn:hover{border-bottom-color:var(--rust)}
-.top-btn[aria-expanded="true"],.aktiv > .top-btn{border-bottom-color:var(--rust);font-weight:600}
+.top-btn[aria-expanded="true"]{border-bottom-color:var(--rust)} /* Ein einziges Zeichen: der orange Strich unter dem offenen Menü. Kein Hover-Strich, keine "du bist hier"-Markierung, kein Fettdruck (sonst springen die Wörter). */
 .top-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .head-cta{margin-left:auto;white-space:nowrap}
 .menu-btn{display:none}
@@ -306,3 +305,5 @@ html{container:seite / inline-size}
 .dimmer{position:fixed;inset:0;background:rgba(43,38,34,0.38);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 body.menu-offen .dimmer{opacity:1;pointer-events:auto}
 .kontakt .besuch{display:block;margin-top:0.4rem;font-size:0.82rem;line-height:1.35;color:#8C857C}
+.gruppe li.m-bald{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;min-height:44px;padding-block:0.35rem;font-weight:500;font-size:1.02rem;line-height:1.3;color:#9A938A}
+.pill-bald{font-size:0.76rem;font-weight:600;color:var(--ink);background:var(--mint-soft);border-radius:999px;padding:0.15rem 0.6rem;white-space:nowrap}

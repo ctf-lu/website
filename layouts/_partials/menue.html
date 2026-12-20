@@ -78,8 +78,9 @@
 <ul>
 <li><a href="{{ partial "menue-ziel.html" (dict "form" "adresse_aendern" "seite" $mitglieder "anker" "schnell") }}">{{ T "m_adresse" }}</a></li>
 <li><a href="{{ partial "menue-ziel.html" (dict "form" "mitglied_uebertragen" "seite" $mitglieder "anker" "schnell") }}">{{ T "m_sektion_wechseln" }}</a></li>
-<li><a href="{{ partial "menue-ziel.html" (dict "form" "shop" "seite" $mitglieder "anker" "shop") }}">{{ T "m_shop" }}</a></li>
 <li><a href="{{ (partial "menue-ziel.html" (dict "seite" $mitglieder "anker" "fragen")) }}">{{ T "m_faq" }}</a></li>
+{{/* Shop: kommt bald. Zum Freischalten diese Zeile durch den Link ersetzen: <li><a href="{{ partial "menue-ziel.html" (dict "form" "shop" "seite" $mitglieder "anker" "shop") }}">{{ T "m_shop" }}</a></li> */}}
+<li class="m-bald"><span>{{ T "m_shop" }}</span><span class="pill-bald">{{ T "m_bald" }}</span></li>
 </ul>
 </div>
 <a href="{{ partial "menue-ziel.html" (dict "form" "digitale_ausgabe" "seite" $mitglieder "anker" "heft") }}" class="duo duo-lav nur-desktop">
