@@ -40,8 +40,8 @@ vorteile:
     - id: heft
       titel: "<i>Gaart & Heem</i>"
       text: "The magazine four times a year and the pocket book once a year, delivered to your door."
-      link: Rather read it online?
-      form: digitale_ausgabe
+      link: More about the magazine
+      seite: magazin
     - id: kurse
       bild: images/giesskanne.png
       titel: Courses and parties

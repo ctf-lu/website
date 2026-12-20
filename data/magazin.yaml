@@ -1,4 +1,6 @@
 # Die erste Ausgabe ist die aktuelle (groß angezeigt, mit Leseprobe). Neue Ausgaben oben einfügen.
+# leseprobe_aeltere: PDF einer älteren Ausgabe für Nichtmitglieder (Seite "Magazin"). Leer = Knopf und Link bleiben ausgeblendet.
+leseprobe_aeltere: ""
 ausgaben:
   - nummer: 8
     ausgabe: 4/2026

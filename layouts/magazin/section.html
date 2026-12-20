@@ -1,0 +1,116 @@
+{{/* Seite "Magazin Gaart & Heem". Texte: content/magazin/_index.<sprache>.md. Titelbilder und Leseprobe: data/magazin.yaml.
+     Reihenfolge: Kopf mit Titelseiten (Papier), Was drin steht (Butter), So kommt das Magazin zu dir (Papier, ohne Kästen),
+     Mach mit (Lavendel, weiße Karten), Für Organisationen (Papier, zarte Karten). Bewusst andere Farben als "Über uns".
+     Die Leseprobe erscheint erst, wenn in data/magazin.yaml "leseprobe_aeltere" ausgefüllt ist. */}}
+{{ define "main" }}
+{{- $p := .Params }}
+{{- $mag := hugo.Data.magazin }}
+{{- $leseprobe := $mag.leseprobe_aeltere }}
+{{- $redaktion := "redaktioun@ctf.lu" }}
+
+<section class="page-head mz-head">
+<div class="wrap stack" style="gap:clamp(2rem,4vw,2.75rem)">
+<div class="mz-kopf">
+<div class="stack" style="gap:1.25rem">
+<p class="kicker">{{ $p.kicker }}</p>
+<h1 class="h2-lead"><i>Gaart &amp; Heem</i></h1>
+<p class="lede">{{ $p.intro }}</p>
+<div class="mz-knoepfe">
+<a href="{{ partial "formular.html" (dict "key" "mitglied_werden") }}" class="btn btn-primary btn-gross">{{ T "become_member" }}</a>
+{{- with $leseprobe }}<a href="{{ . }}" class="btn btn-outline">{{ $p.leseprobe }}</a>{{ end }}
+</div>
+</div>
+<div class="mz-faecher" aria-hidden="true">
+{{- range first 3 $mag.ausgaben }}{{ $b := partial "bild.html" (dict "src" .titelbild "w" 400) }}<img src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="">{{ end }}
+</div>
+</div>
+{{- with $p.zahlen }}
+<ul class="uu-zahlen">
+{{- range . }}<li><b class="num">{{ .zahl }}</b><span>{{ .text }}</span></li>{{ end }}
+</ul>
+{{- end }}
+</div>
+</section>
+
+{{- with $p.inhalt }}
+<section id="inhalt-heft" class="band mz-inhalt" aria-labelledby="inhalt-titel">
+<div class="wrap stack" style="gap:1.6rem">
+<div class="stack" style="gap:0.8rem">
+<h2 class="h2" id="inhalt-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+</div>
+<ul class="mz-gruppen">
+{{- range .gruppen }}<li><h3>{{ .titel }}</h3><p>{{ .text }}</p></li>{{ end }}
+</ul>
+<ul class="mz-haken">
+{{- range .haken }}<li>{{ . }}</li>{{ end }}
+</ul>
+</div>
+</section>
+{{- end }}
+
+{{- with $p.wege }}
+<section id="wege" class="band" aria-labelledby="wege-titel">
+<div class="wrap stack" style="gap:2rem">
+<h2 class="h2" id="wege-titel">{{ .titel }}</h2>
+<ul class="mz-wege">
+{{- range .liste }}
+{{- $url := "" }}
+{{- if eq .ziel "leseprobe" }}{{ $url = $leseprobe }}{{ else if .ziel }}{{ $url = partial "formular.html" (dict "key" .ziel) }}{{ end }}
+<li>
+<div class="mz-ill" aria-hidden="true">{{ partial "menue-bild.html" (dict "src" .bild "w" 220) }}</div>
+<h3>{{ .titel }}</h3>
+<p>{{ .text }}</p>
+{{- if and .link $url }}<a href="{{ $url }}" class="more"><span>{{ .link }}</span></a>{{ end }}
+</li>
+{{- end }}
+</ul>
+</div>
+</section>
+{{- end }}
+
+{{- with $p.mitmachen }}
+<section id="mitmachen" class="band mz-mitmachen" aria-labelledby="mitmachen-titel">
+<div class="wrap stack" style="gap:1.6rem">
+<div class="stack" style="gap:0.8rem">
+<div class="mz-titelzeile">
+<h2 class="h2" id="mitmachen-titel">{{ .titel }}</h2>
+<a href="{{ partial "menue-ziel.html" (dict "form" "artikel_einreichen" "seite" "/sektionen") }}" class="more"><span>{{ .verein }}</span></a>
+</div>
+<p class="lede">{{ .text }}</p>
+</div>
+<ul class="mz-karten">
+{{- range .liste }}
+<li>
+<div class="mz-ill" aria-hidden="true">{{ partial "menue-bild.html" (dict "src" .bild "w" 200) }}</div>
+<h3>{{ .titel }}</h3>
+<p>{{ .text }}</p>
+{{- if .mail }}<p class="mz-mail">{{ partial "email.html" (dict "mail" $redaktion) }}</p>
+{{- else }}<a href="{{ partial "formular.html" (dict "key" "tipp_einsenden") }}" class="more"><span>{{ .link }}</span></a>{{ end }}
+</li>
+{{- end }}
+</ul>
+</div>
+</section>
+{{- end }}
+
+{{- with $p.organisationen }}
+<section id="organisationen" class="band" aria-labelledby="org-titel">
+<div class="wrap stack" style="gap:1.6rem">
+<h2 class="h2" id="org-titel">{{ .titel }}</h2>
+<ul class="mz-karten mz-org">
+<li>
+<h3>{{ .thema.titel }}</h3>
+<p>{{ .thema.text }}</p>
+<p class="mz-mail">{{ partial "email.html" (dict "mail" $redaktion) }}</p>
+</li>
+<li>
+<h3>{{ .werben.titel | safeHTML }}</h3>
+<p>{{ .werben.text | safeHTML }}</p>
+<a href="/dokumente/mediadaten.pdf" class="more"><span>{{ .werben.link }}</span> <span class="muted">(PDF)</span></a>
+</li>
+</ul>
+</div>
+</section>
+{{- end }}
+{{ end }}

@@ -42,8 +42,8 @@ vorteile:
     - id: heft
       titel: "<i>Gaart & Heem</i>"
       text: "Viermal im Jahr das Magazin und einmal im Jahr das Taschenbuch, direkt zu dir nach Hause."
-      link: Lieber digital lesen?
-      form: digitale_ausgabe
+      link: Mehr über das Magazin
+      seite: magazin
     - id: kurse
       bild: images/giesskanne.png
       titel: Kurse und Feste

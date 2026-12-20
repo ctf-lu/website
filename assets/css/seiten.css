@@ -293,3 +293,43 @@
 .uu-datei{margin-top:auto;padding-top:0.3rem}
 .uu-datei + .uu-kontakt{margin-top:0!important;padding-top:0}
 .uu-sek-besuch{margin:-0.75rem 0 0;color:var(--muted)}
+
+/* Seite "Magazin" (layouts/magazin/section.html): Papier → Butter → Papier → Lavendel → Papier */
+.mz-head{background:none}
+.mz-kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem 3rem;align-items:center}
+.mz-kopf > .stack{max-width:44rem}
+.mz-knoepfe{display:flex;flex-wrap:wrap;gap:0.8rem 1rem;align-items:center;margin-top:0.4rem}
+.mz-faecher{position:relative;width:clamp(220px,28vw,340px);aspect-ratio:1/1.05}
+.mz-faecher img{position:absolute;width:62%;height:auto;border-radius:6px;box-shadow:0 14px 30px -12px rgba(43,38,34,0.45)}
+.mz-faecher img:nth-child(2){left:0;top:10%;transform:rotate(-8deg)}
+.mz-faecher img:nth-child(3){left:38%;top:12%;transform:rotate(7deg)}
+.mz-faecher img:nth-child(1){left:19%;top:0;z-index:2}
+.mz-inhalt{background:var(--cream)}
+.mz-gruppen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.5rem 2.5rem}
+.mz-gruppen li{border-top:2px dotted var(--rule);padding-top:1rem;display:flex;flex-direction:column;gap:0.4rem}
+.mz-gruppen h3{font-size:1.3rem}
+.mz-gruppen p{margin:0}
+.mz-haken{list-style:none;margin:0.4rem 0 0;padding:1.1rem 0 0;border-top:2px dotted var(--rule);display:flex;flex-wrap:wrap;gap:0.6rem 2.2rem;font-family:var(--display);font-weight:500}
+.mz-haken li{display:flex;align-items:center;gap:0.5rem}
+.mz-haken li::before{content:"";flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
+.mz-ill img{height:70px;width:auto}
+.mz-wege{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:2rem 2.5rem}
+.mz-wege li{display:flex;flex-direction:column;gap:0.5rem;padding-left:1.4rem;border-left:2px dotted var(--rule)}
+.mz-wege li:first-child{border-left:0;padding-left:0}
+.mz-wege .mz-ill img{height:90px}
+.mz-wege h3,.mz-karten h3{font-size:1.35rem}
+.mz-wege p,.mz-karten p{margin:0}
+.mz-wege .more,.mz-karten .more{margin-top:auto;align-self:flex-start}
+.mz-mitmachen{background:var(--lavender)}
+.mz-titelzeile{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem 2rem}
+.mz-karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.2rem}
+.mz-karten li{background:var(--white);border-radius:var(--r-ui);padding:1.6rem 1.6rem 1.2rem;display:flex;flex-direction:column;gap:0.5rem}
+.mz-mail{margin-top:auto !important;min-height:44px;display:flex;align-items:center;font-family:var(--display);font-weight:600}
+.mz-org{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.mz-org li:nth-child(1){background:var(--pink-soft)}
+.mz-org li:nth-child(2){background:var(--mint-soft)}
+@media (max-width:760px){
+  .mz-kopf{grid-template-columns:1fr}
+  .mz-faecher{justify-self:center}
+  .mz-wege li{border-left:0;padding-left:0}
+}
