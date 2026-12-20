@@ -37,7 +37,7 @@ privacy: Protection des données
 accessibility: Accessibilité
 contact_title_a: En personne
 contact_title_b: au téléphone ?
-contact_text: Notre secrétariat t’aide volontiers, en allemand, anglais, français et luxembourgeois.
+contact_text: Notre secrétariat t’aide volontiers.
 org_line1: Ligue CTF
 org_line2: Reconnue d’utilité publique
 f_about: À propos
@@ -210,3 +210,4 @@ b_sample: "Exemples : les vraies annonces suivront."
 # Page À propos
 uu_folgt: bientôt disponible
 partner_titel: Nos partenaires
+visit_hours: "Visite au bureau : lun–ven 8h–12h, l’après-midi sur rendez-vous"

@@ -276,3 +276,10 @@ a:hover{color:var(--rust-dark)}
 .partner a{display:inline-flex;align-items:center;min-height:44px}
 .partner img{display:block;height:28px;width:auto;max-width:140px;object-fit:contain;opacity:.8}
 .partner a:hover img,.partner a:focus-visible img{opacity:1}
+.foot-besuch{font-size:0.82rem;line-height:1.35;opacity:.7;margin-top:0.2rem}
+.foot-sprachen .sprachen{padding-top:0.2rem}
+.foot-sprachen .sprachen svg{box-shadow:0 0 0 1.5px rgba(255,255,255,0.55)}
+.foot-sprachen{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;font-size:1.08rem}
+.foot-sprachen .sprachen{padding-top:0}
+.foot-kontakt{font-size:1.08rem;line-height:1.5}
+.foot-kontakt .foot-phone{margin-bottom:0.3rem}

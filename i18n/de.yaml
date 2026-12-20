@@ -36,7 +36,7 @@ privacy: Datenschutz
 accessibility: Barrierefreiheit
 contact_title_a: Lieber persönlich
 contact_title_b: am Telefon?
-contact_text: Unser Sekretariat hilft dir gerne weiter, auf Deutsch, Englisch, Französisch und Luxemburgisch.
+contact_text: Unser Sekretariat hilft dir gerne weiter.
 org_line1: Ligue CTF
 org_line2: Gemeinnützig anerkannt
 f_about: Über uns
@@ -209,3 +209,4 @@ b_sample: "Beispieldaten: Die echten Anzeigen folgen."
 # Seite Über uns
 uu_folgt: folgt bald
 partner_titel: Unsere Partner
+visit_hours: "Besuch im Büro: Mo–Fr 8–12 Uhr, nachmittags nach Vereinbarung"

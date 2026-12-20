@@ -37,7 +37,7 @@ privacy: Privacy
 accessibility: Accessibility
 contact_title_a: In person
 contact_title_b: on the phone?
-contact_text: Our office is happy to help, in German, English, French and Luxembourgish.
+contact_text: Our office is happy to help.
 org_line1: Ligue CTF
 org_line2: Registered charity
 f_about: About us
@@ -210,3 +210,4 @@ b_sample: "Sample listings: the real ones will follow."
 # About us page
 uu_folgt: coming soon
 partner_titel: Our partners
+visit_hours: "Office visits: Mon–Fri 8am–12pm, afternoons by appointment"

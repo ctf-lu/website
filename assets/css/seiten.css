@@ -33,7 +33,7 @@
 .finder-result p{margin:0}
 
 /* E-Mail im Fuß */
-.site-foot .foot-mail{color:var(--white);font-family:var(--display);font-weight:600;font-size:1.15rem}
+.site-foot .foot-mail{color:var(--white);font-size:inherit}
 .leer{font-family:var(--display);font-size:1.1rem}
 @media (prefers-reduced-motion:reduce){.story{transition:none}.story:hover{transform:none}}
 /* Zurück-Link: Pfeil links und nach links */
@@ -281,8 +281,8 @@
 .uu-statuten{background:none}
 /* Über uns: Mehr über die Liga, ruhige Liste auf Papier */
 .uu-mehr{background:var(--pink)}
-.uu-kacheln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
-.uu-kacheln > li{display:flex;flex-direction:column;gap:0.5rem;padding:1.3rem 1.5rem 1.5rem;background:var(--white);border-radius:var(--r-ui);scroll-margin-top:6rem}
+.uu-kacheln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.25rem}
+.uu-kacheln > li{display:flex;flex-direction:column;gap:0.6rem;padding:1.75rem 1.9rem 1.85rem;background:var(--white);border-radius:var(--r-ui);scroll-margin-top:6rem}
 .uu-kacheln > li:target{box-shadow:0 0 0 3px var(--ink)}
 .uu-kacheln h3{font-size:1.25rem;line-height:1.2}
 .uu-kacheln p{margin:0}
@@ -292,3 +292,4 @@
 .uu-geschichte-band{background:var(--mint)}
 .uu-datei{margin-top:auto;padding-top:0.3rem}
 .uu-datei + .uu-kontakt{margin-top:0!important;padding-top:0}
+.uu-sek-besuch{margin:-0.75rem 0 0;color:var(--muted)}

@@ -233,7 +233,7 @@
 </div>
 <div class="kontakt">
 <div class="gruppe"><h3>{{ T "contact" }}</h3></div>
-<div class="zeile"><b>Liga Gaart an Heem</b>{{ range split site.Params.adresse " · " }}<br>{{ . }}{{ end }}</div>
+<div class="zeile"><b>Liga Gaart an Heem</b>{{ range split site.Params.adresse " · " }}<br>{{ . }}{{ end }}<span class="besuch">{{ T "visit_hours" }}</span></div>
 <div class="zeile"><a href="{{ site.Params.telefonLink | safeURL }}" class="num">{{ site.Params.telefon }}</a><br>{{ T "hours" }}</div>
 <div class="zeile">{{ partial "email.html" (dict) }}</div>
 {{ partial "sprachen.html" . }}

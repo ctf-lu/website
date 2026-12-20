@@ -78,8 +78,9 @@ try { if (localStorage.getItem('leicht') === '1') document.documentElement.class
 <div class="stack" style="flex:1 1 420px;min-width:0;gap:0.6rem">
 <h2 class="h2-lead">{{ T "contact_title_a" }} <span class="amp">&amp;</span> {{ T "contact_title_b" }}</h2>
 <p class="lede">{{ T "contact_text" }}</p>
+<div class="foot-sprachen"><span aria-hidden="true">{{ T "m_wir_sprechen" }}:</span>{{ partial "sprachen.html" . }}</div>
 </div>
-<div style="display:flex;flex-direction:column;gap:0.2rem"><a href="{{ site.Params.telefonLink | safeURL }}" class="foot-phone num">{{ site.Params.telefon }}</a>{{ partial "email.html" (dict "class" "foot-mail") }}<span>{{ site.Params.adresse }}</span><span>{{ T "hours" }}</span></div>
+<div class="foot-kontakt" style="display:flex;flex-direction:column;gap:0.1rem"><a href="{{ site.Params.telefonLink | safeURL }}" class="foot-phone num">{{ site.Params.telefon }}</a><span>{{ T "hours" }}</span>{{ partial "email.html" (dict "class" "foot-mail") }}<span style="margin-top:0.5rem">{{ site.Params.adresse }}</span><span class="foot-besuch">{{ T "visit_hours" }}</span></div>
 </div>
 <div class="foot-cols">
 {{- $ueber := site.GetPage "/ueber-uns" }}
