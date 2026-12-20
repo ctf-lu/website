@@ -85,7 +85,7 @@ try { if (localStorage.getItem('leicht') === '1') document.documentElement.class
 <div class="foot-cols">
 {{- $ueber := site.GetPage "/ueber-uns" }}
 <div><h3>Liga Gaart an Heem a.s.b.l.</h3><p>{{ T "org_line1" }}</p><p>{{ T "org_line2" }}</p></div>
-<div><h3>{{ T "f_about" }}</h3><ul><li><a href="{{ $ueber.RelPermalink }}">{{ T "f_history" }}</a></li><li><a href="{{ $ueber.RelPermalink }}">{{ T "f_board" }}</a></li><li><a href="{{ $ueber.RelPermalink }}">{{ T "f_neit_heem" }}</a></li><li><a href="{{ $ueber.RelPermalink }}">{{ T "f_press" }}</a></li></ul></div>
+<div><h3>{{ T "f_about" }}</h3><ul><li><a href="{{ $ueber.RelPermalink }}#geschichte">{{ T "f_history" }}</a></li><li><a href="{{ $ueber.RelPermalink }}#team">{{ T "f_board" }}</a></li><li><a href="{{ $ueber.RelPermalink }}#beggen">{{ T "f_neit_heem" }}</a></li><li><a href="{{ $ueber.RelPermalink }}#presse">{{ T "f_press" }}</a></li></ul></div>
 <div><h3>{{ T "f_join" }}</h3><ul><li><a href="{{ site.Home.RelPermalink }}#beitreten">{{ T "become_member" }}</a></li><li><a href="{{ (site.GetPage "/garten-finden").RelPermalink }}#finder">{{ T "f_find_club" }}</a></li><li><a href="{{ (site.GetPage "/garten-finden").RelPermalink }}">{{ T "f_find_garden" }}</a></li></ul></div>
 <div><h3>{{ T "f_follow" }}</h3><ul><li><a href="{{ hugo.Data.links.facebook }}">Facebook</a></li><li><a href="{{ hugo.Data.links.instagram }}">Instagram</a></li></ul></div>
 </div>
