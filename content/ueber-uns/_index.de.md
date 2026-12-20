@@ -111,14 +111,18 @@ statuten:
   titel: Statuten und Reglemente
   text: "Unsere Statuten, das Subsidien- und das Medaillenreglement sowie Modellstatuten für die Vereine."
   dokumente:
-    - titel: Statuten der Liga
-      datei: "#"
-    - titel: Subsidienreglement (FR)
-      datei: "#"
-    - titel: Medaillenreglement
-      datei: "#"
-    - titel: Modellstatuten für Vereine
-      datei: "#"
+    - titel: "Statuten der Liga"
+      datei: /dokumente/statuten-liga-fr.pdf
+      sprache: FR
+    - titel: "Subsidienreglement"
+      datei: /dokumente/subventionsreglement-fr.pdf
+      sprache: FR
+    - titel: "Medaillenreglement"
+      datei: /dokumente/medaillenreglement-de.pdf
+      sprache: DE
+    - titel: "Modellstatuten für Vereine"
+      datei: /dokumente/modellstatuten-vereine-fr.pdf
+      sprache: FR
 
 mehr:
   titel: Mehr über die Liga
@@ -128,7 +132,10 @@ mehr:
       text: "„Neit Heem“: In Beggen entsteht ein neues Zuhause für die Liga. [? kurz beschreiben: was, für wen, bis wann]"
     - id: netzwerk
       titel: Internationales Netzwerk
-      text: "Wir sind Teil des Office International du Coin de Terre et des Jardins Familiaux, des europäischen Verbands der Kleingärtner. [? prüfen]"
+      text: "Die Liga ist Mitglied der Fédération Internationale des Jardins Familiaux (FIJF), des internationalen Verbands der Kleingärtner. Er wurde 1926 in Luxemburg gegründet."
+      link:
+        text: jardins-familiaux.org
+        url: https://www.jardins-familiaux.org
     - id: schirmherrschaft
       titel: Schirmherrschaft
       text: "Die Liga Gaart an Heem steht unter der Hohen Schirmherrschaft Ihrer Königlichen Hoheit der Großherzogin."
@@ -138,7 +145,10 @@ mehr:
       kontakt: true
     - id: werben
       titel: "Werben in <i>Gaart & Heem</i>"
-      text: "Unser Magazin erreicht rund 12.000 Haushalte im ganzen Land. Die Mediadaten schicken wir dir gern."
+      text: "Unser Magazin erreicht rund 12.000 Haushalte im ganzen Land. Für Fragen zu Anzeigen schreib uns gern."
+      datei:
+        text: "Mediadaten herunterladen"
+        url: /dokumente/mediadaten.pdf
       kontakt: true
     - id: presse
       titel: Presse

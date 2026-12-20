@@ -290,3 +290,5 @@
 /* Über uns: Kopf auf Papier, Geschichte auf Salbei */
 .uu-kopf{background:none}
 .uu-geschichte-band{background:var(--mint)}
+.uu-datei{margin-top:auto;padding-top:0.3rem}
+.uu-datei + .uu-kontakt{margin-top:0!important;padding-top:0}

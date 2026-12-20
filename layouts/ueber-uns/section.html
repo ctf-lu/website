@@ -135,7 +135,7 @@
 <div class="tasks">
 {{- range .dokumente }}
 {{- if and .datei (ne .datei "#") }}
-<a href="{{ .datei }}" class="task"><span class="task-q">{{ .titel }}</span><span class="task-tag">PDF<span class="arrow" aria-hidden="true"></span></span></a>
+<a href="{{ .datei }}" class="task"><span class="task-q">{{ .titel }}</span><span class="task-tag">PDF{{ with .sprache }} · {{ . }}{{ end }}<span class="arrow" aria-hidden="true"></span></span></a>
 {{- else }}
 <div class="task"><span class="task-q">{{ .titel }}</span><span class="task-tag">{{ T "uu_folgt" }}</span></div>
 {{- end }}
@@ -155,7 +155,9 @@
 <li id="{{ .id }}">
 <h3>{{ .titel | safeHTML }}</h3>
 <p>{{ .text }}</p>
+{{- with .datei }}<a href="{{ .url }}" class="more uu-datei" style="align-self:flex-start"><span>{{ .text }}</span> <span class="muted">(PDF)</span></a>{{ end }}
 {{- if .kontakt }}<p class="uu-kontakt">{{ partial "email.html" (dict) }}</p>{{ end }}
+{{- with .link }}<a href="{{ .url }}" class="more" rel="noopener" style="align-self:flex-start"><span>{{ .text }}</span></a>{{ end }}
 </li>
 {{- end }}
 </ul>

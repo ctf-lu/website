@@ -111,14 +111,18 @@ statuten:
   titel: Statutes and regulations
   text: "Our statutes, the grants and medals regulations, and model statutes for clubs."
   dokumente:
-    - titel: Statutes of the Liga (DE)
-      datei: "#"
-    - titel: Grants regulation (FR)
-      datei: "#"
-    - titel: Medals regulation (DE)
-      datei: "#"
-    - titel: Model statutes for clubs
-      datei: "#"
+    - titel: "Statutes of the Liga"
+      datei: /dokumente/statuten-liga-fr.pdf
+      sprache: FR
+    - titel: "Grants regulation"
+      datei: /dokumente/subventionsreglement-fr.pdf
+      sprache: FR
+    - titel: "Medals regulation"
+      datei: /dokumente/medaillenreglement-de.pdf
+      sprache: DE
+    - titel: "Model statutes for clubs"
+      datei: /dokumente/modellstatuten-vereine-fr.pdf
+      sprache: FR
 
 mehr:
   titel: More about the Liga
@@ -128,7 +132,10 @@ mehr:
       text: "“Neit Heem”: a new home for the Liga is being built in Beggen. [? describe briefly: what, for whom, by when]"
     - id: netzwerk
       titel: International network
-      text: "We are part of the Office International du Coin de Terre et des Jardins Familiaux, the European federation of allotment gardeners. [? check]"
+      text: "The Liga is a member of the Fédération Internationale des Jardins Familiaux (FIJF), the international federation of allotment gardeners. It was founded in Luxembourg in 1926."
+      link:
+        text: jardins-familiaux.org
+        url: https://www.jardins-familiaux.org
     - id: schirmherrschaft
       titel: Patronage
       text: "The Liga Gaart an Heem is under the High Patronage of Her Royal Highness the Grand Duchess."
@@ -138,7 +145,10 @@ mehr:
       kontakt: true
     - id: werben
       titel: "Advertise in <i>Gaart & Heem</i>"
-      text: "Our magazine reaches around 12,000 households across the country. We’ll gladly send you our media kit."
+      text: "Our magazine reaches around 12,000 households across the country. For questions about ads, just write to us."
+      datei:
+        text: "Download the media kit"
+        url: /dokumente/mediadaten.pdf
       kontakt: true
     - id: presse
       titel: Presse

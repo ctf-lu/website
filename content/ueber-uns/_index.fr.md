@@ -111,14 +111,18 @@ statuten:
   titel: Statuts et règlements
   text: "Nos statuts, le règlement des subsides, le règlement des médailles et des statuts types pour les associations."
   dokumente:
-    - titel: Statuts de la Ligue
-      datei: "#"
-    - titel: Règlement des subsides
-      datei: "#"
-    - titel: Règlement des médailles (DE)
-      datei: "#"
-    - titel: Statuts types pour les associations
-      datei: "#"
+    - titel: "Statuts de la Ligue"
+      datei: /dokumente/statuten-liga-fr.pdf
+      sprache: FR
+    - titel: "Règlement des subsides"
+      datei: /dokumente/subventionsreglement-fr.pdf
+      sprache: FR
+    - titel: "Règlement des médailles"
+      datei: /dokumente/medaillenreglement-de.pdf
+      sprache: DE
+    - titel: "Statuts types pour les associations"
+      datei: /dokumente/modellstatuten-vereine-fr.pdf
+      sprache: FR
 
 mehr:
   titel: En savoir plus sur la Ligue
@@ -128,7 +132,10 @@ mehr:
       text: "« Neit Heem » : à Beggen, un nouveau foyer pour la Ligue voit le jour. [? à décrire : quoi, pour qui, pour quand]"
     - id: netzwerk
       titel: Réseau international
-      text: "Nous faisons partie de l’Office International du Coin de Terre et des Jardins Familiaux, la fédération européenne des jardins familiaux. [? à vérifier]"
+      text: "La Ligue est membre de la Fédération Internationale des Jardins Familiaux (FIJF), fondée en 1926 à Luxembourg."
+      link:
+        text: jardins-familiaux.org
+        url: https://www.jardins-familiaux.org
     - id: schirmherrschaft
       titel: Haut patronage
       text: "La Ligue Gaart an Heem est placée sous le Haut Patronage de Son Altesse Royale la Grande-Duchesse."
@@ -138,7 +145,10 @@ mehr:
       kontakt: true
     - id: werben
       titel: "Publicité dans <i>Gaart & Heem</i>"
-      text: "Notre magazine touche environ 12 000 foyers dans tout le pays. Nous t’envoyons volontiers nos tarifs."
+      text: "Notre magazine touche environ 12 000 foyers dans tout le pays. Pour toute question sur les annonces, écris-nous."
+      datei:
+        text: "Télécharger les tarifs"
+        url: /dokumente/mediadaten.pdf
       kontakt: true
     - id: presse
       titel: Presse
