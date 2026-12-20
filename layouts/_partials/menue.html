@@ -215,6 +215,7 @@
 </li>
 
 {{/* 6 Über uns */}}
+{{- $uu := dict "m_geschichte" "mission" "m_vorstand_team" "team" "m_statuten" "statuten" "m_beggen" "beggen" "m_sponsoring" "sponsoring" "m_netzwerk" "netzwerk" "m_schirm" "schirmherrschaft" "m_werben_kurz" "werben" "m_presse" "presse" }}
 <li{{ if $aktiv.ueber }} class="aktiv"{{ end }}>
 <button class="top-btn" type="button" aria-expanded="false" aria-controls="m-ueber">{{ T "m_ueber" }} {{ $pfeil }}</button>
 <div class="mega" id="m-ueber">
@@ -224,10 +225,10 @@
 <div class="gruppe">
 <h3 class="nur-desktop">{{ T "m_die_liga" }}</h3>
 <ul class="nur-desktop">
-{{ range slice "m_geschichte" "m_vorstand_team" "m_statuten" "m_beggen" "m_sponsoring" "m_netzwerk" "m_schirm" }}<li><a href="{{ $url.ueber }}">{{ T . }}</a></li>{{ end }}
+{{ range slice "m_geschichte" "m_vorstand_team" "m_statuten" "m_beggen" "m_sponsoring" "m_netzwerk" "m_schirm" }}<li><a href="{{ $url.ueber }}#{{ index $uu . }}">{{ T . }}</a></li>{{ end }}
 </ul>
 <ul class="nur-mobil">
-{{ range slice "m_geschichte" "m_vorstand_team" "m_statuten" "m_beggen" "m_sponsoring" "m_werben_kurz" "m_presse" "m_schirm" }}<li><a href="{{ $url.ueber }}">{{ T . }}</a></li>{{ end }}
+{{ range slice "m_geschichte" "m_vorstand_team" "m_statuten" "m_beggen" "m_sponsoring" "m_werben_kurz" "m_presse" "m_schirm" }}<li><a href="{{ $url.ueber }}#{{ index $uu . }}">{{ T . }}</a></li>{{ end }}
 </ul>
 </div>
 <div class="kontakt">
@@ -244,11 +245,11 @@
 </ul></div>
 </div>
 <div class="kacheln nur-desktop">
-<a href="{{ $url.ueber }}" class="kachel cover mint">
+<a href="{{ $url.ueber }}#werben" class="kachel cover mint">
 {{ partial "menue-bild.html" (dict "src" "images/magazin-06.jpg" "w" 240) }}
 <div class="k-text"><h4>{{ T "m_werben" | safeHTML }}</h4><p>{{ T "m_werben_t" }}</p><span class="go">{{ T "m_mediadaten" }}</span></div>
 </a>
-<a href="{{ $url.ueber }}" class="kachel mint">
+<a href="{{ $url.ueber }}#presse" class="kachel mint">
 <div class="k-text"><h4>{{ T "m_presse" }}</h4><p>{{ T "m_presse_t" }}</p><span class="go">{{ T "m_zur_presse" }}</span></div>
 </a>
 </div>

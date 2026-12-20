@@ -88,7 +88,7 @@ tag_none: Sans jardins propres
 m_mitmachen: Participer
 m_mitmachen_alle: Tout pour participer
 m_garten_finden: Trouver un jardin
-m_garten_finden_t: Nos associations attribuent des jardins dans tout le pays.
+m_garten_finden_t: Certaines de nos associations attribuent des jardins.
 m_mitglied_t: Magazine, cours et conseils, même sans jardin.
 m_mithelfen: Donner un coup de main
 m_mithelfen_t: Aux événements, comme animateur de cours ou dans une commission.
@@ -179,7 +179,7 @@ m_ueber: À propos
 m_ueber_alle: À propos de la Ligue
 m_die_liga: La Ligue
 m_geschichte: Histoire & mission
-m_vorstand_team: Comité & équipe
+m_vorstand_team: Comité
 m_statuten: Statuts & règlements
 m_beggen: Projet de construction à Beggen
 m_sponsoring: Sponsoring
@@ -207,3 +207,6 @@ b_verkauf: À vendre
 b_tausch: À échanger
 b_verschenken: À donner
 b_sample: "Exemples : les vraies annonces suivront."
+# Page À propos
+uu_folgt: bientôt disponible
+partner_titel: Nos partenaires

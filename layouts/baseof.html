@@ -61,6 +61,17 @@ try { if (localStorage.getItem('leicht') === '1') document.documentElement.class
 {{ block "main" . }}{{ end }}
 </main>
 
+{{- with hugo.Data.partner }}
+<aside class="partner" aria-labelledby="partner-titel">
+<div class="wrap partner-reihe">
+<p class="kicker" id="partner-titel">{{ T "partner_titel" }}</p>
+<ul>
+{{- range . }}<li><a href="{{ .url }}" rel="noopener"><img src="{{ .logo }}" alt="{{ .name }}" loading="lazy"></a></li>{{ end }}
+</ul>
+</div>
+</aside>
+{{- end }}
+
 <footer id="kontakt" class="site-foot on-dark">
 <div class="wrap stack" style="padding-block:4.5rem 1.5rem;gap:3rem">
 <div class="foot-top">

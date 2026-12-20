@@ -88,7 +88,7 @@ tag_none: No gardens of its own
 m_mitmachen: Get involved
 m_mitmachen_alle: All ways to get involved
 m_garten_finden: Find a garden
-m_garten_finden_t: Our clubs give out gardens all over the country.
+m_garten_finden_t: Some of our clubs give out gardens.
 m_mitglied_t: Magazine, courses and advice, even without a garden.
 m_mithelfen: Lend a hand
 m_mithelfen_t: At events, as a course leader or on a committee.
@@ -179,7 +179,7 @@ m_ueber: About us
 m_ueber_alle: About the Liga Gaart an Heem
 m_die_liga: The Liga
 m_geschichte: History & mission
-m_vorstand_team: Board & team
+m_vorstand_team: Board
 m_statuten: Statutes & rules
 m_beggen: Building project in Beggen
 m_sponsoring: Sponsorship
@@ -207,3 +207,6 @@ b_verkauf: For sale
 b_tausch: To swap
 b_verschenken: Free to a good home
 b_sample: "Sample listings: the real ones will follow."
+# About us page
+uu_folgt: coming soon
+partner_titel: Our partners

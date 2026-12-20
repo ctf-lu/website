@@ -1,0 +1,165 @@
+{{/* Seite "Über uns". Texte: content/ueber-uns/_index.<sprache>.md.
+     Reihenfolge: Kopf mit Zahlen (Papier), Wofür wir uns einsetzen (Aprikose), So funktioniert die Liga (Papier), Geschichte (Salbei), Vorstand (Papier, zarte Karten), Sekretariat (Lavendel), Statuten (Papier), Mehr über die Liga (Rosa, weiße Karten).
+     Farben nach dem Styleguide: Papier zuerst, Bänder berühren sich nie. Die Anker (#mission, #team, #statuten …) nutzt auch das Menü. */}}
+{{ define "main" }}
+{{- $p := .Params }}
+
+<section class="page-head uu-kopf">
+<div class="wrap stack" style="gap:clamp(2rem,4vw,2.75rem)">
+<div class="mg-kopf">
+<div class="stack" style="gap:1.25rem">
+<p class="kicker">{{ .Title }}</p>
+<h1 class="h2-lead">{{ or $p.ueberschrift .Title }}</h1>
+<p class="lede">{{ $p.intro }}</p>
+</div>
+{{- $b := partial "bild.html" (dict "src" "images/rotkehlchen.png" "w" 420) }}
+<img class="mg-kopf-bild" src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="">
+</div>
+{{- with $p.zahlen }}
+<ul class="uu-zahlen">
+{{- range . }}<li><b class="num">{{ .zahl }}</b><span>{{ .text }}</span></li>{{ end }}
+</ul>
+{{- end }}
+</div>
+</section>
+
+{{/* Wofür wir uns einsetzen: Aprikose-Band, weiße Karten */}}
+{{- with $p.mission }}
+<section id="mission" class="band uu-mission" aria-labelledby="mission-titel">
+<div class="wrap stack" style="gap:2rem">
+<div class="stack" style="gap:0.8rem">
+<h2 class="h2-lead" id="mission-titel">{{ .titel }}</h2>
+{{ with .intro }}<p class="lede uu-mission-intro">{{ . }}</p>{{ end }}
+</div>
+<ul class="uu-ziele">
+{{- range .liste }}
+<li>
+<div class="vt-bild" aria-hidden="true">{{ partial "menue-bild.html" (dict "src" .bild "w" 260) }}</div>
+<h3>{{ .titel }}</h3>
+<p>{{ .text }}</p>
+</li>
+{{- end }}
+</ul>
+</div>
+</section>
+{{- end }}
+
+{{/* So funktioniert die Liga: Du, dein Verein, die Liga */}}
+{{- with $p.dachverband }}
+<section id="dachverband" class="band" aria-labelledby="dv-titel">
+<div class="wrap uu-dv">
+<div class="stack" style="gap:1.2rem">
+<h2 class="h2" id="dv-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+<ol class="uu-leiter">
+{{- range .stufen }}
+<li><i class="uu-mk uu-mk-{{ .zeichen }}" aria-hidden="true"></i><div><h3>{{ .titel }}</h3><p>{{ .text }}</p></div></li>
+{{- end }}
+</ol>
+<a href="{{ (site.GetPage "/sektion").RelPermalink }}" class="more" style="align-self:flex-start"><span>{{ .link }}</span></a>
+</div>
+<figure class="uu-karte-box">
+{{ partial "liga-karte.html" .karte.beschreibung }}
+<figcaption>
+<ul class="uu-key">
+{{- range .karte.regionen }}
+<li><i class="sw f-{{ .id }}" aria-hidden="true"></i>{{ .name }}</li>
+{{- end }}
+</ul>
+<p class="uu-quelle">{{ .karte.quelle }}</p>
+</figcaption>
+</figure>
+</div>
+</section>
+{{- end }}
+
+{{/* Geschichte: kurze Zeitleiste */}}
+{{- with $p.geschichte }}
+<section id="geschichte" class="band uu-geschichte-band" aria-labelledby="gs-titel">
+<div class="wrap uu-geschichte">
+<div class="stack" style="gap:0.8rem">
+<h2 class="h2" id="gs-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+</div>
+<ol class="uu-zeit">
+{{- range .liste }}<li><b class="num">{{ .jahr }}</b><p>{{ .text }}</p></li>{{ end }}
+</ol>
+</div>
+</section>
+{{- end }}
+
+{{/* Vorstand: Papier, zarte Karten */}}
+{{- with $p.team }}
+<section id="team" class="band uu-team" aria-labelledby="team-titel">
+<div class="wrap stack" style="gap:2.5rem">
+<div class="split" style="align-items:flex-start">
+<div class="stack" style="gap:1.25rem;flex:1 1 24rem">
+<h2 class="h2" id="team-titel">{{ .titel }}</h2>
+<p>{{ .text }}</p>
+{{- with .alle }}<a href="{{ .url }}" class="more" style="align-self:flex-start"><span>{{ .text }}</span></a>{{ end }}
+</div>
+<ul class="uu-vorstand" style="flex:1 1 24rem">
+{{- range .vorstand }}
+<li><span class="uu-foto" aria-hidden="true"></span>
+<div><b>{{ .name }}</b><span>{{ .rolle }}</span>
+{{- with .link }}<a href="{{ (site.GetPage "/vereinsleben").RelPermalink }}" class="more"><span>{{ . }}</span></a>{{ end }}</div></li>
+{{- end }}
+</ul>
+</div>
+
+</div>
+</section>
+{{- end }}
+
+{{- with $p.sekretariat }}
+<section id="sekretariat" class="band uu-sekretariat" aria-labelledby="sek-titel">
+<div class="wrap stack" style="gap:1.5rem">
+<div class="stack" style="gap:0.8rem;max-width:40rem">
+<h2 class="h2" id="sek-titel">{{ .titel }}</h2>
+<p>{{ .text }}</p>
+</div>
+<ul class="uu-sek-liste">
+{{- range .personen }}<li><b>{{ .name }}</b><span>{{ .rolle }}</span><p class="uu-sek-mail"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 2.2 10 8.6l8.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{{ partial "email.html" (dict "mail" .mail) }}</p></li>{{ end }}
+</ul>
+<p class="uu-sek-tel"><a href="{{ site.Params.telefonLink }}" class="num">{{ site.Params.telefon }}</a> <span class="muted">({{ T "hours" }})</span></p>
+</div>
+</section>
+{{- end }}
+{{- with $p.statuten }}
+<section id="statuten" class="band uu-statuten" aria-labelledby="st-titel">
+<div class="wrap members">
+<div class="members-intro">
+<h2 class="h2-lead" id="st-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+</div>
+<div class="tasks">
+{{- range .dokumente }}
+{{- if and .datei (ne .datei "#") }}
+<a href="{{ .datei }}" class="task"><span class="task-q">{{ .titel }}</span><span class="task-tag">PDF<span class="arrow" aria-hidden="true"></span></span></a>
+{{- else }}
+<div class="task"><span class="task-q">{{ .titel }}</span><span class="task-tag">{{ T "uu_folgt" }}</span></div>
+{{- end }}
+{{- end }}
+</div>
+</div>
+</section>
+{{- end }}
+
+{{/* Mehr über die Liga: Rosa-Band, weiße Karten */}}
+{{- with $p.mehr }}
+<section id="mehr" class="band uu-mehr" aria-labelledby="mehr-titel">
+<div class="wrap stack" style="gap:2rem">
+<h2 class="h2" id="mehr-titel">{{ .titel }}</h2>
+<ul class="uu-kacheln">
+{{- range .liste }}
+<li id="{{ .id }}">
+<h3>{{ .titel | safeHTML }}</h3>
+<p>{{ .text }}</p>
+{{- if .kontakt }}<p class="uu-kontakt">{{ partial "email.html" (dict) }}</p>{{ end }}
+</li>
+{{- end }}
+</ul>
+</div>
+</section>
+{{- end }}
+{{ end }}

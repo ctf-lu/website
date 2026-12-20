@@ -202,3 +202,89 @@
 .sl-kontakt{font-family:var(--display);font-weight:600}
 .sl-kontakt a{display:inline-flex;min-height:36px;align-items:center}
 @media (prefers-reduced-motion:reduce){.fragen summary::after,.schnell a,.schnell a::after{transition:none}.schnell a:hover{transform:none}}
+
+/* Über uns */
+.uu-zahlen{list-style:none;margin:0;padding:1rem 0 0;display:flex;flex-wrap:wrap;gap:0.5rem clamp(1.5rem,4vw,3rem);border-top:2px dotted var(--ink)}
+.uu-zahlen li{display:flex;align-items:baseline;gap:0.45rem}
+.uu-zahlen b{font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.2;color:var(--green)}
+.uu-zahlen span{font-family:var(--display);font-weight:500;font-size:1rem;color:var(--muted)}
+.uu-ebenen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.25rem}
+.uu-ebenen{gap:2rem 2.5rem;padding-top:1.6rem;border-top:2px dotted var(--rule)}
+.uu-ebenen li{display:flex;flex-direction:column;gap:0.4rem}
+.uu-ebenen h3{font-size:1.35rem;line-height:1.2}
+.uu-ebenen p{margin:0}
+.uu-nr{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--green);color:var(--white);font-family:var(--display);font-weight:600;margin-bottom:0.3rem}
+.uu-mission{background:var(--peach-soft)}
+.uu-ziele{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.25rem}
+.uu-ziele li{display:flex;flex-direction:column;gap:0.5rem;padding:1.4rem 1.5rem 1.6rem;border-radius:var(--r-ui);background:var(--white)}
+.uu-ziele h3{font-size:1.3rem;line-height:1.2}
+.uu-ziele p{margin:0}
+.uu-mission-intro{margin:0;max-width:40rem}
+.uu-geschichte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem clamp(2rem,6vw,5rem);align-items:start}
+.uu-zeit{list-style:none;margin:0;padding:0;border-top:2px dotted var(--rule)}
+.uu-zeit li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:2px dotted var(--rule)}
+.uu-zeit b{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--green)}
+.uu-zeit p{margin:0}
+.uu-team{background:none}
+.uu-team p{margin:0;max-width:38rem}
+.uu-kontakt{margin-top:auto!important;padding-top:0.3rem;font-family:var(--display);font-weight:600}
+.uu-kontakt a{display:inline-flex;min-height:36px;align-items:center}
+
+/* Über uns: Karte "So funktioniert die Liga" (Variante 1, Ton in Ton) */
+.uu-dv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:2.5rem clamp(2rem,6vw,5rem);align-items:center}
+.uu-leiter{list-style:none;margin:0;padding:1.2rem 0 0;border-top:2px dotted var(--rule);display:flex;flex-direction:column;gap:1.1rem}
+.uu-leiter li{display:grid;grid-template-columns:1.6rem 1fr;gap:0.9rem;align-items:start}
+.uu-mk{display:block;margin:0.3rem auto 0;width:0.85rem;height:0.85rem;border-radius:50%;background:conic-gradient(#2F7A5E 0 25%,#B4692C 0 50%,#5F5AA8 0 75%,#A4465A 0)}
+.uu-mk-region{width:1.15rem;height:1.15rem;border-radius:4px;background:conic-gradient(#CFE6D7 0 25%,#F6DCC4 0 50%,#E1E0F3 0 75%,#F4D3D5 0)}
+.uu-mk-liga{width:1.15rem;height:1.15rem;background:none;border:2.4px solid var(--ink)}
+.uu-leiter h3{font-size:1.2rem;margin-bottom:0.15rem}.uu-leiter p{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.uu-karte-box{margin:0;display:flex;flex-direction:column;align-items:center;gap:0.9rem}
+.uu-karte{width:100%;max-width:360px;height:auto;display:block}
+.uu-karte .grenze{fill:none;stroke:var(--paper);stroke-width:2.5;stroke-linecap:round}
+.uu-karte .sitz{fill:none;stroke:var(--ink);stroke-width:2.4}
+.f-nord{fill:#CFE6D7;background:#CFE6D7}.f-ost{fill:#F6DCC4;background:#F6DCC4}.f-zentrum{fill:#E1E0F3;background:#E1E0F3}.f-sued{fill:#F4D3D5;background:#F4D3D5}
+.uu-karte path[class^="f-"]{stroke-width:0.8}
+.uu-karte .f-nord{stroke:#CFE6D7}.uu-karte .f-ost{stroke:#F6DCC4}.uu-karte .f-zentrum{stroke:#E1E0F3}.uu-karte .f-sued{stroke:#F4D3D5}
+.p-nord{fill:#2F7A5E}.p-ost{fill:#B4692C}.p-zentrum{fill:#5F5AA8}.p-sued{fill:#A4465A}
+.uu-karte-box figcaption{display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.uu-key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0.35rem 1.1rem;font-family:var(--display);font-size:1rem}
+.uu-key li{display:inline-flex;align-items:center;gap:0.45rem;white-space:nowrap}
+.uu-key span{color:var(--muted)}
+.uu-key .sw{width:1rem;height:1rem;border-radius:4px}
+.uu-key .pk{width:0.8rem;height:0.8rem;border-radius:50%;background:conic-gradient(#2F7A5E 0 25%,#B4692C 0 50%,#5F5AA8 0 75%,#A4465A 0)}
+.uu-key .rg{width:1.05rem;height:1.05rem;border-radius:50%;border:2.4px solid var(--ink)}
+.uu-quelle{margin:0.3rem 0 0;font-size:0.72rem;color:#8C857C;text-align:center}
+
+.uu-vorstand{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:2px dotted var(--ink)}
+.uu-vorstand li{display:flex;align-items:center;gap:1rem;padding:0.75rem 0;border-bottom:2px dotted var(--ink)}
+.uu-vorstand li>div{display:flex;flex-direction:column;gap:0.1rem}
+.uu-foto{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:#EFEAE0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='28' r='11' fill='%23D3CBBE'/%3E%3Cpath d='M15 62c2-12 10-19 21-19s19 7 21 19' fill='%23D3CBBE'/%3E%3C/svg%3E") center/100% no-repeat}
+.uu-vorstand b{font-family:var(--display);font-size:1.1rem}
+.uu-vorstand .more{margin-top:0.3rem;align-self:flex-start}
+
+@media (max-width:30rem){.uu-foto{width:3rem;height:3rem}.uu-vorstand li{gap:0.8rem}}
+
+/* Über uns: Sekretariat auf Papier, schlichte Einträge mit gepunkteten Linien */
+.uu-sekretariat{background:var(--lavender)}
+.uu-sek-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.uu-sek-liste li{display:flex;flex-direction:column;gap:0.2rem;padding:1.4rem 1.6rem;background:var(--white);border-radius:var(--r-ui)}
+.uu-sek-liste b{font-family:var(--display);font-size:1.15rem;line-height:1.25}
+.uu-sek-liste span{color:var(--muted);font-size:0.95rem;line-height:1.35}
+.uu-sek-mail{margin:0.75rem 0 0;display:flex;align-items:baseline;gap:0.45rem;font-size:0.95rem;line-height:1.35}
+.uu-sek-mail svg{flex:none;width:0.95em;height:0.72em;color:var(--ink)}
+.uu-sek-mail a{text-underline-offset:0.18em}
+.uu-sek-tel{margin:0;font-family:var(--display);font-weight:600}
+/* Über uns: Statuten auf Papier, Dokumente als Linkliste wie „Für Mitglieder“ auf der Startseite */
+.uu-statuten{background:none}
+/* Über uns: Mehr über die Liga, ruhige Liste auf Papier */
+.uu-mehr{background:var(--pink)}
+.uu-kacheln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.uu-kacheln > li{display:flex;flex-direction:column;gap:0.5rem;padding:1.3rem 1.5rem 1.5rem;background:var(--white);border-radius:var(--r-ui);scroll-margin-top:6rem}
+.uu-kacheln > li:target{box-shadow:0 0 0 3px var(--ink)}
+.uu-kacheln h3{font-size:1.25rem;line-height:1.2}
+.uu-kacheln p{margin:0}
+
+/* Über uns: Kopf auf Papier, Geschichte auf Salbei */
+.uu-kopf{background:none}
+.uu-geschichte-band{background:var(--mint)}

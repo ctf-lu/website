@@ -87,7 +87,7 @@ tag_none: Ohne eigene Gärten
 m_mitmachen: Mitmachen
 m_mitmachen_alle: Alles zum Mitmachen
 m_garten_finden: Garten finden
-m_garten_finden_t: Unsere Vereine vergeben Gärten im ganzen Land.
+m_garten_finden_t: Einige unserer Vereine vergeben Gärten.
 m_mitglied_t: Magazin, Kurse und Beratung, auch ohne eigenen Garten.
 m_mithelfen: Mithelfen
 m_mithelfen_t: Bei Events, als Kursleitung oder in einer Kommission.
@@ -178,7 +178,7 @@ m_ueber: Über uns
 m_ueber_alle: Über die Liga Gaart an Heem
 m_die_liga: Die Liga
 m_geschichte: Geschichte & Mission
-m_vorstand_team: Vorstand & Team
+m_vorstand_team: Vorstand
 m_statuten: Statuten & Reglemente
 m_beggen: Bauprojekt in Beggen
 m_sponsoring: Sponsoring
@@ -206,3 +206,6 @@ b_verkauf: Zu verkaufen
 b_tausch: Zum Tauschen
 b_verschenken: Zu verschenken
 b_sample: "Beispieldaten: Die echten Anzeigen folgen."
+# Seite Über uns
+uu_folgt: folgt bald
+partner_titel: Unsere Partner

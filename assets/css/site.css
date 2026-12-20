@@ -4,7 +4,7 @@
   --rust:#B5531F; --rust-dark:#94431A;
   --green:#005E4B; --green-dark:#004A3B; --lime:#D4D800;
   --mint:#A9D1B8; --mint-soft:#D6EADD; --peach:#F0C49B; --peach-soft:#F7DFC8;
-  --lavender:#DEDDF0; --lavender-soft:#ECEBF7; --cream:#F3F1D2;
+  --lavender:#DEDDF0; --lavender-soft:#ECEBF7; --cream:#F3F1D2; --pink:#EDB4B8; --pink-soft:#F8E1E1;
   --rule:#9A938A;
   --display:'Jost',system-ui,sans-serif;
   --body:'Literata',Georgia,serif;
@@ -267,3 +267,12 @@ a:hover{color:var(--rust-dark)}
 .foot-legal nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .site-foot .foot-legal a{display:inline-flex;align-items:center;min-height:44px;color:#DCE3DC}
 @media (pointer:coarse){.foot-cols li a{min-height:44px}}
+
+/* Partner-Streifen über dem Fuß: Papier, klein und zurückhaltend */
+.partner{background:var(--paper);padding-block:1.6rem}
+.partner-reihe{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.8rem 2.5rem}
+.partner .kicker{margin:0}
+.partner ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 2.5rem}
+.partner a{display:inline-flex;align-items:center;min-height:44px}
+.partner img{display:block;height:28px;width:auto;max-width:140px;object-fit:contain;opacity:.8}
+.partner a:hover img,.partner a:focus-visible img{opacity:1}

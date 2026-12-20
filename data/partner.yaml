@@ -1,0 +1,12 @@
+# Partner-Logos im schmalen Streifen über dem Fuß (alle Seiten).
+# logo: vorläufig die Adresse auf der alten Seite ctf.lu. Vor dem Umzug die Logos in static/images/partner/ ablegen
+# und hier z. B. "/images/partner/lalux.png" eintragen, sonst verschwinden sie mit der alten Seite.
+- name: Emile Weber
+  url: https://www.emile-weber.lu/
+  logo: https://www.ctf.lu/wp-content/uploads/2023/12/Logo_tagline_h-300x79.png
+- name: Lalux
+  url: https://www.lalux.lu/
+  logo: https://www.ctf.lu/wp-content/uploads/2023/02/LOGO-LALUX-orange-300x138.png
+- name: De Verband
+  url: https://www.de-verband.lu/
+  logo: https://www.ctf.lu/wp-content/uploads/2021/04/logo-de-verband-1.svg
