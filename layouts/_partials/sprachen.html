@@ -1,0 +1,8 @@
+{{/* Vier Sprach-Flaggen (lb, de, fr, en). Genutzt im Menü und im Sekretariat auf Über uns. */}}
+{{- $sp := split (T "m_sprachen") "|" }}
+<div class="sprachen"><ul aria-label="{{ T "m_wir_sprechen" }}">
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 0 }}"><title>{{ index $sp 0 }}</title><path fill="#EF3340" d="M0 0h36v12H0z"/><path fill="#fff" d="M0 12h36v12H0z"/><path fill="#00A3E0" d="M0 24h36v12H0z"/></svg></li>
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 1 }}"><title>{{ index $sp 1 }}</title><path fill="#000" d="M0 0h36v12H0z"/><path fill="#D00" d="M0 12h36v12H0z"/><path fill="#FFCE00" d="M0 24h36v12H0z"/></svg></li>
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 2 }}"><title>{{ index $sp 2 }}</title><path fill="#002654" d="M0 0h12v36H0z"/><path fill="#fff" d="M12 0h12v36H12z"/><path fill="#CE1126" d="M24 0h12v36H24z"/></svg></li>
+<li><svg viewBox="0 0 36 36" role="img" aria-label="{{ index $sp 3 }}"><title>{{ index $sp 3 }}</title><path fill="#012169" d="M0 0h36v36H0z"/><path stroke="#fff" stroke-width="7" d="M0 0l36 36M36 0L0 36"/><path stroke="#C8102E" stroke-width="2.6" d="M0 0l36 36M36 0L0 36"/><path stroke="#fff" stroke-width="11" d="M18 0v36M0 18h36"/><path stroke="#C8102E" stroke-width="6.5" d="M18 0v36M0 18h36"/></svg></li>
+</ul></div>

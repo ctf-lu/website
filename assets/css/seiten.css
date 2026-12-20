@@ -274,7 +274,9 @@
 .uu-sek-mail{margin:0.75rem 0 0;display:flex;align-items:baseline;gap:0.45rem;font-size:0.95rem;line-height:1.35}
 .uu-sek-mail svg{flex:none;width:0.95em;height:0.72em;color:var(--ink)}
 .uu-sek-mail a{text-underline-offset:0.18em}
-.uu-sek-tel{margin:0;font-family:var(--display);font-weight:600}
+.uu-sek-tel{display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem 1rem;font-family:var(--display);font-weight:600}
+.uu-sek-tel p{margin:0}
+.uu-sek-tel .sprachen{padding-top:0}
 /* Über uns: Statuten auf Papier, Dokumente als Linkliste wie „Für Mitglieder“ auf der Startseite */
 .uu-statuten{background:none}
 /* Über uns: Mehr über die Liga, ruhige Liste auf Papier */

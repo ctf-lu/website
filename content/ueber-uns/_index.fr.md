@@ -131,7 +131,7 @@ mehr:
       text: "Nous faisons partie de l’Office International du Coin de Terre et des Jardins Familiaux, la fédération européenne des jardins familiaux. [? à vérifier]"
     - id: schirmherrschaft
       titel: Haut patronage
-      text: "[? texte officiel du haut patronage]"
+      text: "La Ligue Gaart an Heem est placée sous le Haut Patronage de Son Altesse Royale la Grande-Duchesse."
     - id: sponsoring
       titel: Sponsoring
       text: "Tu souhaites soutenir, avec ton entreprise ou ta commune, plus de verdure au Luxembourg ? Parlons-en."

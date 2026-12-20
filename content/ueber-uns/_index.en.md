@@ -131,7 +131,7 @@ mehr:
       text: "We are part of the Office International du Coin de Terre et des Jardins Familiaux, the European federation of allotment gardeners. [? check]"
     - id: schirmherrschaft
       titel: Patronage
-      text: "[? official patronage wording]"
+      text: "The Liga Gaart an Heem is under the High Patronage of Her Royal Highness the Grand Duchess."
     - id: sponsoring
       titel: Sponsoring
       text: "Would you like your business or municipality to support more green spaces in Luxembourg? Get in touch."

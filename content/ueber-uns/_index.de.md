@@ -131,7 +131,7 @@ mehr:
       text: "Wir sind Teil des Office International du Coin de Terre et des Jardins Familiaux, des europäischen Verbands der Kleingärtner. [? prüfen]"
     - id: schirmherrschaft
       titel: Schirmherrschaft
-      text: "[? offizieller Wortlaut der Schirmherrschaft]"
+      text: "Die Liga Gaart an Heem steht unter der Hohen Schirmherrschaft Ihrer Königlichen Hoheit der Großherzogin."
     - id: sponsoring
       titel: Sponsoring
       text: "Du möchtest mit deinem Betrieb oder deiner Gemeinde mehr Grün in Luxemburg unterstützen? Sprich uns an."

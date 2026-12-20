@@ -15,6 +15,7 @@ html{container:seite / inline-size}
 .top-list{list-style:none;margin:0;padding:0;display:flex;gap:0.25rem 1.35rem;align-items:center}
 .top-btn{display:inline-flex;align-items:center;gap:0.3rem;min-height:44px;padding:0;background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-weight:500;font-size:1.05rem;color:var(--ink);cursor:pointer;white-space:nowrap}
 .top-btn svg{width:0.85rem;height:0.85rem;transition:transform .2s ease-out}
+.top-btn svg{display:none} /* Desktop: keine Pfeile, ruhiger. Im Handy-Menü wieder sichtbar. */
 .top-btn:hover{border-bottom-color:var(--rust)}
 .top-btn[aria-expanded="true"],.aktiv > .top-btn{border-bottom-color:var(--rust);font-weight:600}
 .top-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -135,6 +136,7 @@ html{container:seite / inline-size}
   .top-list{flex-direction:column;align-items:stretch;gap:0;max-width:var(--wrap);margin:0 auto;padding:0.25rem var(--gutter) 1.25rem}
   .top-list > li{border-bottom:1px dotted var(--rule)}
   .top-btn{width:100%;justify-content:space-between;min-height:60px;font-size:1.25rem;border-bottom:0}
+  .top-btn svg{display:block}
   .top-btn[aria-expanded="true"],.aktiv > .top-btn{border-bottom:0}
   .mega{position:static;box-shadow:none;border-top:0;max-height:none;overflow:visible;background:transparent}
   .mega-inner{padding:0 0 1.25rem}
