@@ -196,7 +196,6 @@ content:
       - { name: subvention, label: "subvention", type: string }
       - { name: mitglied_uebertragen, label: "mitglied_uebertragen", type: string }
       - { name: shop, label: "shop", type: string }
-      - { name: mitgliederreise, label: "mitgliederreise", type: string }
       - { name: kleingaertnerboerse, label: "kleingaertnerboerse", type: string }
       - { name: facebook, label: "facebook", type: string }
       - { name: instagram, label: "instagram", type: string }

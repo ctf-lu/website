@@ -1,0 +1,139 @@
+{{/* Seite "Mitgliederreise". Texte: content/mitgliederreise/_index.<sprache>.md. Fotos: assets/images/reise/.
+     Reihenfolge und Farben (bewusst anders als "Über uns" und "Magazin"): Kopf mit Foto (Papier),
+     Termine und Preise (zartes Salbei, weiße Karten), Programm mit Fotos (Papier), Hotel und Leistungen (Butter),
+     Anmeldung in drei Schritten (zartes Rosa). Das Anmeldeformular ist ein PDF zum Ausdrucken. */}}
+{{ define "main" }}
+{{- $p := .Params }}
+{{- $pdf := $p.formular }}
+
+<section class="page-head mr-head">
+<div class="wrap stack" style="gap:clamp(2rem,4vw,2.75rem)">
+<div class="mr-kopf">
+<div class="stack" style="gap:1.25rem">
+<p class="kicker">{{ $p.kicker }}</p>
+<h1 class="h2-lead">{{ $p.titel }}</h1>
+<p class="lede">{{ $p.intro }}</p>
+<div class="mr-knoepfe">
+<a href="{{ $pdf }}" class="btn btn-green btn-gross" download>{{ $p.formular_link }}</a>
+<a href="#programm" class="more"><span>{{ $p.programm_link }}</span></a>
+</div>
+</div>
+{{- with $p.bild }}{{ $b := partial "bild.html" (dict "src" . "w" 1000) }}
+<img class="mr-foto" src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="{{ $p.bild_alt }}">
+{{- end }}
+</div>
+{{- with $p.zahlen }}
+<ul class="uu-zahlen">
+{{- range . }}<li><b class="num">{{ .zahl }}</b><span>{{ .text }}</span></li>{{ end }}
+</ul>
+{{- end }}
+</div>
+</section>
+
+{{- with $p.termine }}
+<section id="termine" class="band mr-termine" aria-labelledby="termine-titel">
+<div class="wrap stack" style="gap:1.6rem">
+<div class="stack" style="gap:0.8rem">
+<h2 class="h2" id="termine-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+</div>
+<div class="mr-termin-raster">
+<ul class="mr-daten">
+{{- $oder := .oder }}
+{{- range $i, $d := .daten }}
+{{- if $i }}<li class="mr-oder" aria-hidden="true">{{ $oder }}</li>{{ end }}
+<li class="mr-datum"><span class="num">{{ $d.von }}</span><span class="mr-bis num">– {{ $d.bis }}</span></li>
+{{- end }}
+</ul>
+<div class="mr-preise">
+<h3>{{ .preise_titel }}</h3>
+<dl>
+{{- range .preise }}<div><dt>{{ .was }}</dt><dd class="num">{{ .preis }}</dd></div>{{ end }}
+</dl>
+</div>
+</div>
+</div>
+</section>
+{{- end }}
+
+{{- with $p.programm }}
+<section id="programm" class="band" aria-labelledby="programm-titel">
+<div class="wrap stack" style="gap:1.6rem">
+<div class="stack" style="gap:0.8rem">
+<h2 class="h2" id="programm-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+</div>
+<div class="mr-programm">
+<ol class="mr-tage">
+{{- range $i, $t := .tage }}
+<li><span class="mr-tag num" aria-hidden="true">{{ add $i 1 }}</span><div><h3><span class="mr-vh">{{ T "mr_tag" }} {{ add $i 1 }}: </span>{{ $t.titel }}</h3><p>{{ $t.text }}</p></div></li>
+{{- end }}
+</ol>
+<div class="mr-fotos">
+{{- range .fotos }}{{ $b := partial "bild.html" (dict "src" .bild "w" 800) }}
+<figure><img src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="{{ .alt }}" loading="lazy"><figcaption>{{ .text }}</figcaption></figure>
+{{- end }}
+</div>
+</div>
+</div>
+</section>
+{{- end }}
+
+{{- with $p.hotel }}
+<section id="hotel" class="band mr-hotel" aria-labelledby="hotel-titel">
+<div class="wrap stack" style="gap:2.25rem">
+<div class="mr-hotel-kopf">
+{{- with .bild }}{{ $b := partial "bild.html" (dict "src" . "w" 900) }}<img class="mr-foto" src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="{{ $.Params.hotel.bild_alt }}" loading="lazy">{{ end }}
+<div class="stack" style="gap:0.8rem">
+<h2 class="h2" id="hotel-titel">{{ .titel }}</h2>
+<p class="mr-hotel-name">{{ .name }}</p>
+<p>{{ .text }}</p>
+</div>
+</div>
+<div class="mr-leistungen">
+<div>
+<h3>{{ .drin_titel }}</h3>
+<ul class="mr-drin">{{ range .drin }}<li>{{ . }}</li>{{ end }}</ul>
+</div>
+<div>
+<h3>{{ .nicht_titel }}</h3>
+<ul class="mr-nicht">{{ range .nicht }}<li>{{ . }}</li>{{ end }}</ul>
+</div>
+</div>
+</div>
+</section>
+{{- end }}
+
+{{- with $p.anmeldung }}
+<section id="anmeldung" class="band mr-anmeldung" aria-labelledby="anmeldung-titel">
+<div class="wrap stack" style="gap:1.8rem">
+<div class="stack" style="gap:0.8rem">
+<h2 class="h2" id="anmeldung-titel">{{ .titel }}</h2>
+<p class="lede">{{ .text }}</p>
+</div>
+<ol class="mr-schritte">
+{{- range $i, $s := .schritte }}
+<li><span class="uu-nr num" aria-hidden="true">{{ add $i 1 }}</span><h3>{{ $s.titel }}</h3><p>{{ $s.text }}</p>
+{{- if eq $i 0 }}<a href="{{ $pdf }}" class="more" download><span>{{ $p.formular_kurz }}</span> <span class="muted mr-pdf">(PDF)</span></a>{{ end }}</li>
+{{- end }}
+</ol>
+<div class="mr-unten">
+<div class="stack" style="gap:0.6rem">
+<h3>{{ .wichtig_titel }}</h3>
+<ul class="mr-wichtig">{{ range .wichtig }}<li>{{ . }}</li>{{ end }}</ul>
+</div>
+<div class="mr-kontakt">
+<h3>{{ .kontakt_titel }}</h3>
+<p><b>{{ .kontakt_name }}</b><br><span class="muted">{{ .kontakt_firma }}</span></p>
+<p class="mr-kontakt-wege"><a href="tel:{{ .kontakt_tel_link }}" class="num">{{ .kontakt_tel }}</a><br>{{ partial "email.html" (dict "mail" .kontakt_mail) }}</p>
+<p class="mr-post"><span class="muted">{{ .post_titel }}:</span><br>{{ .kontakt_post }}</p>
+</div>
+</div>
+</div>
+</section>
+{{- end }}
+
+{{- with $p.fotos_credit }}
+<div class="wrap"><p class="mr-credit">{{ . }}</p></div>
+{{- end }}
+{{ end }}

@@ -57,9 +57,9 @@ vorteile:
     - id: reise
       bild: images/schmetterling.png
       titel: Members’ trip
-      text: "Once a year we travel together to special gardens, often across the border."
+      text: "Once a year we go on a trip together. In 2027 it’s eight days on the Slovenian Adriatic coast."
       link: About the trip
-      form: mitgliederreise
+      seite: mitgliederreise
 
 fragen:
   titel: Questions & answers

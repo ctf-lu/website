@@ -57,9 +57,9 @@ vorteile:
     - id: reise
       bild: images/schmetterling.png
       titel: Voyage des membres
-      text: "Une fois par an, nous partons ensemble découvrir de beaux jardins, souvent au-delà des frontières."
+      text: "Une fois par an, nous partons ensemble. En 2027, direction la côte adriatique slovène pour huit jours."
       link: Voir le voyage
-      form: mitgliederreise
+      seite: mitgliederreise
 
 fragen:
   titel: Questions fréquentes

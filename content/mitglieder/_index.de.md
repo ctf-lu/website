@@ -59,9 +59,9 @@ vorteile:
     - id: reise
       bild: images/schmetterling.png
       titel: Mitgliederreise
-      text: "Einmal im Jahr fahren wir zusammen zu besonderen Gärten, oft auch über die Grenze."
+      text: "Einmal im Jahr verreisen wir gemeinsam. 2027 geht es für acht Tage an die slowenische Adria."
       link: Zur Reise
-      form: mitgliederreise
+      seite: mitgliederreise
 
 fragen:
   titel: Häufige Fragen
