@@ -36,7 +36,7 @@
 <div class="ber-bild"><img src="{{ $b.url }}" width="{{ $b.w }}" height="{{ $b.h }}" alt="" loading="lazy"></div>
 <div class="stack ber-text">
 <p class="kicker">{{ .kicker }}</p>
-<h2 class="h2-lead" id="beratung-titel">{{ .titel }}</h2>
+<h2 class="h2" id="beratung-titel">{{ .titel }}</h2>
 <p class="lede">{{ .text }}</p>
 <div class="join-cta"><a href="{{ partial "formular.html" (dict "key" "gartenberatung") }}" class="btn btn-green btn-gross">{{ .knopf }}</a><span class="tel">{{ T "rather_phone" }}&nbsp;{{ $tel }}</span></div>
 </div>
